@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>All 20 Categories — Aura Store</title>
+  <title>Browse Categories — Aura Store</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body id="top">
@@ -34,15 +34,18 @@
     <div class="subnav-bar">
       <div class="container subnav-inner">
         <a href="index.html" class="subnav-link">Home</a>
-        <a href="#smartphones" class="subnav-link">Mobiles</a>
-        <a href="#laptops" class="subnav-link">Computers</a>
-        <a href="#tablets" class="subnav-link">Tablets</a>
-        <a href="#audio" class="subnav-link">Audio</a>
-        <a href="#fashion" class="subnav-link">Fashion</a>
-        <a href="#footwear" class="subnav-link">Footwear</a>
-        <a href="#beauty" class="subnav-link">Beauty</a>
-        <a href="#kitchen" class="subnav-link">Kitchen</a>
-        <a href="#sports" class="subnav-link">Sports</a>
+        <div class="mega-wrap">
+          <button type="button" class="subnav-link active" data-mega-toggle aria-expanded="false">All Categories &#9662;</button>
+          <div class="mega-menu" id="global-mega-menu"></div>
+        </div>
+        <a href="categories.html?cat=smartphones" class="subnav-link">Mobiles</a>
+        <a href="categories.html?cat=laptops" class="subnav-link">Computers</a>
+        <a href="categories.html?cat=audio" class="subnav-link">Audio</a>
+        <a href="categories.html?cat=fashion" class="subnav-link">Fashion</a>
+        <a href="categories.html?cat=footwear" class="subnav-link">Footwear</a>
+        <a href="categories.html?cat=beauty" class="subnav-link">Beauty</a>
+        <a href="categories.html?cat=kitchen" class="subnav-link">Kitchen</a>
+        <a href="categories.html?cat=sports" class="subnav-link">Sports</a>
       </div>
     </div>
   </header>
@@ -58,17 +61,23 @@
     </nav>
   </aside>
 
-  <main class="container" style="padding: 36px 24px 72px;">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">Complete 20-Category Catalogue</div>
-        <h1>All Product Categories</h1>
-        <p>Every category now contains real product cards with working Quick View, Wishlist, Product Details, and Add to Cart.</p>
+  <main class="container" style="padding: 30px 24px 72px;">
+    <!-- Interactive Horizontal Category Switcher (loads one focused category view at a time!) -->
+    <div id="categories-pills" class="glass-panel cat-switcher-bar" role="tablist" aria-label="Switch category"></div>
+    <div id="categories-hero"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+      <div id="cat-view-count" style="font-size:0.86rem;font-weight:600;color:var(--ink-secondary);"></div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <label for="cat-sort-select" style="font-size:0.8rem;font-weight:600;color:var(--ink-muted);">Sort</label>
+        <select id="cat-sort-select" class="input" style="width:auto;border-radius:var(--r-pill);padding:7px 14px;">
+          <option value="popular">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
       </div>
     </div>
-
-    <div id="categories-pills" class="glass-panel" style="padding:16px;margin-bottom:32px;display:flex;flex-wrap:wrap;gap:8px;"></div>
-    <div id="categories-root"></div>
+    <div id="categories-root" class="product-grid"></div>
   </main>
 
   <footer class="site-footer">
