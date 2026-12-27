@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart &amp; Checkout — Aura Store</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="top">
+  <input class="state-input" type="radio" name="pay" id="pay-upi" checked />
+  <input class="state-input" type="radio" name="pay" id="pay-card" />
+  <input class="state-input" type="radio" name="pay" id="pay-nb" />
+  <input class="state-input" type="radio" name="pay" id="pay-cod" />
+  <input class="state-input" type="checkbox" id="nav-toggle" />
+
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="index.html" class="brand"><span class="brand-mark">A</span><span>Aura</span></a>
+      <div class="search-shell">
+        <form class="search-form" action="search.html" method="get">
+          <input type="search" name="q" placeholder="Add more items to your cart..." aria-label="Search" />
+          <button type="submit" class="search-submit" aria-label="Search">&#128269;</button>
+        </form>
+        <div class="search-suggestions"></div>
+      </div>
+      <div class="header-actions">
+        <a href="account.html" class="icon-btn hide-md">Account</a>
+        <a href="account.html#wishlist" class="icon-btn hide-md">Wishlist <span class="count-pill" data-wish-badge>0</span></a>
+        <a href="categories.html" class="icon-btn dark">Continue Shopping</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 36px 24px 72px;">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Persistent Shopping Cart</div>
+        <h1>Cart &amp; Express Checkout</h1>
+        <p>Add, adjust quantities, or remove items right here without losing your cart across page refreshes.</p>
+      </div>
+    </div>
+
+    <div class="cart-layout">
+      <div style="display:grid;gap:24px;">
+        <section class="glass-panel">
+          <h2 style="font-size:1.15rem;font-weight:700;padding-bottom:12px;border-bottom:1px solid var(--hairline);">
+            Cart Items (<span data-cart-badge>0</span>)
+          </h2>
+          <div id="cart-items-root"></div>
+        </section>
+
+        <section class="glass-panel">
+          <h2 style="font-size:1.15rem;font-weight:700;margin-bottom:14px;">Delivery Address</h2>
+          <div class="field-row" style="margin-bottom:16px;">
+            <label class="review-card" style="cursor:pointer;margin:0;border-color:var(--accent-blue);">
+              <input type="radio" name="addr" checked /> <strong>Home &bull; Bengaluru</strong>
+              <p style="font-size:0.8rem;color:var(--ink-secondary);margin-top:4px;">221B Indiranagar, 100 Feet Road, Bengaluru 560038</p>
+            </label>
+            <label class="review-card" style="cursor:pointer;margin:0;">
+              <input type="radio" name="addr" /> <strong>Campus / Work</strong>
+              <p style="font-size:0.8rem;color:var(--ink-secondary);margin-top:4px;">42 Residency Road, Shanthala Nagar, Bengaluru 560025</p>
+            </label>
+          </div>
+
+          <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:12px;">Payment Method</h3>
+          <div class="tab-bar">
+            <label for="pay-upi" class="tab-pill">UPI</label>
+            <label for="pay-card" class="tab-pill">Card</label>
+            <label for="pay-nb" class="tab-pill">Net Banking</label>
+            <label for="pay-cod" class="tab-pill">Cash on Delivery</label>
+          </div>
+
+          <div class="tab-panel pp-upi">
+            <div class="field"><label for="upi">Enter UPI ID (Demo)</label><input id="upi" class="input" type="text" placeholder="yourname@okaxis" /></div>
+          </div>
+          <div class="tab-panel pp-card">
+            <div class="field"><label for="cc">Card Number (Demo)</label><input id="cc" class="input" type="text" placeholder="4532 •••• •••• 1234" /></div>
+            <div class="field-row">
+              <div class="field"><label>Expiry</label><input class="input" type="text" placeholder="MM / YY" /></div>
+              <div class="field"><label>CVV</label><input class="input" type="text" placeholder="123" /></div>
+            </div>
+          </div>
+          <div class="tab-panel pp-nb">
+            <div class="field">
+              <label>Select Bank</label>
+              <select class="input"><option>HDFC Bank</option><option>ICICI Bank</option><option>State Bank of India</option><option>Axis Bank</option></select>
+            </div>
+          </div>
+          <div class="tab-panel pp-cod">
+            <p style="font-size:0.86rem;color:var(--ink-secondary);">Pay via Cash or UPI QR upon delivery. Zero handling fee.</p>
+          </div>
+        </section>
+      </div>
+
+      <aside id="cart-summary-root" class="glass-panel" style="position:sticky;top:110px;"></aside>
+    </div>
+
+    <section class="glass-panel" id="tracking" style="margin-top:32px;">
+      <div class="section-head" style="margin-bottom:8px;">
+        <div>
+          <div class="section-kicker">Order Tracking Preview</div>
+          <h2>Sample Shipment Timeline</h2>
+        </div>
+        <span class="pill-tag success">Demo Preview</span>
+      </div>
+      <div class="tracking-steps">
+        <div class="track-step done">&#10003; Order Placed</div>
+        <div class="track-step done">&#10003; Packed</div>
+        <div class="track-step done">&#10003; Shipped</div>
+        <div class="track-step">Out for Delivery</div>
+        <div class="track-step">Delivered</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="order-confirmed" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Order Confirmed">
+    <div class="modal-dismiss" data-close-overlay="order-confirmed"></div>
+    <div class="modal-card compact" style="text-align:center;">
+      <div class="success-ring">&#10003;</div>
+      <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:8px;">Order Confirmed!</h2>
+      <p id="confirmed-order-summary" style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:18px;"></p>
+      <div style="display:flex;gap:10px;">
+        <button type="button" class="btn btn-glass btn-full" data-close-overlay="order-confirmed">Close</button>
+        <a href="categories.html" class="btn btn-accent btn-full">Shop More</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:0;">
+      <span>&copy; 2026 Aura Store &mdash; INR (&#8377;)</span>
+      <a href="index.html">Back to Home</a>
+    </div>
+  </footer>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

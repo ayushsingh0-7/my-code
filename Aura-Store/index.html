@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura — Modern Flagship Shopping</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="top">
+  <input class="state-input" type="checkbox" id="nav-toggle" />
+  <input class="state-input" type="radio" name="auth-tab" id="at-login" checked />
+  <input class="state-input" type="radio" name="auth-tab" id="at-register" />
+  <input class="state-input" type="radio" name="auth-tab" id="at-forgot" />
+
+  <!-- Announcement Strip -->
+  <div class="top-strip">
+    <span>Festive Tech Season &bull; Express India Delivery &amp; Official GST Invoice on every order.</span>
+    <a href="#deals">View Deals &rarr;</a>
+  </div>
+
+  <!-- Sticky Translucent Glass Navbar -->
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">A</span>
+        <span>Aura</span>
+      </a>
+
+      <div class="search-shell">
+        <form class="search-form" action="search.html" method="get" role="search">
+          <input type="search" name="q" placeholder="Search iPhone 17 Pro, Galaxy S25, Cetaphil, Sony..." aria-label="Search products" />
+          <button type="submit" class="search-submit" aria-label="Submit search">&#128269;</button>
+        </form>
+        <div class="search-suggestions">
+          <div class="suggest-label">Popular Searches</div>
+          <a href="product.html?id=iphone-17-pro" class="suggest-item">Apple iPhone 17 Pro <span>&#8377;1,26,990</span></a>
+          <a href="product.html?id=galaxy-s25-ultra" class="suggest-item">Samsung Galaxy S25 Ultra <span>&#8377;1,26,999</span></a>
+          <a href="product.html?id=macbook-air-m4" class="suggest-item">MacBook Air 13" M4 <span>&#8377;89,910</span></a>
+          <a href="categories.html#beauty" class="suggest-item">Beauty &amp; Skincare <span>8+ brands</span></a>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="account.html" class="icon-btn hide-md">Account</a>
+        <a href="account.html#wishlist" class="icon-btn hide-md">Wishlist <span class="count-pill" data-wish-badge>0</span></a>
+        <button type="button" class="icon-btn dark" data-open-cart aria-label="Open Cart">Cart <span class="count-pill" data-cart-badge>0</span></button>
+        <label for="nav-toggle" class="hamburger-btn" aria-label="Open navigation menu">&#9776;</label>
+      </div>
+    </div>
+
+    <!-- Secondary Navigation with Pure CSS Mega-Dropdown -->
+    <nav class="subnav-bar" aria-label="Categories navigation">
+      <div class="container subnav-inner">
+        <a href="index.html" class="subnav-link active">Home</a>
+        <div class="mega-wrap">
+          <a href="categories.html" class="subnav-link">All Categories &#9662;</a>
+          <div class="mega-menu">
+            <div class="mega-col">
+              <h4>Tech &amp; Mobile</h4>
+              <a href="categories.html#smartphones">Smartphones &amp; Accessories</a>
+              <a href="categories.html#laptops">Laptops &amp; Computers</a>
+              <a href="categories.html#tablets">Tablets &amp; iPads</a>
+              <a href="categories.html#wearables">Smartwatches &amp; Wearables</a>
+              <a href="categories.html#audio">Headphones &amp; Audio</a>
+            </div>
+            <div class="mega-col">
+              <h4>Entertainment</h4>
+              <a href="categories.html#cameras">Cameras &amp; Photography</a>
+              <a href="categories.html#gaming">Gaming Consoles</a>
+              <a href="categories.html#tvs">Televisions &amp; Monitors</a>
+              <a href="categories.html#toys">Toys &amp; Gaming Gear</a>
+              <a href="categories.html#books">Books &amp; Stationery</a>
+            </div>
+            <div class="mega-col">
+              <h4>Style &amp; Wellness</h4>
+              <a href="categories.html#fashion">Fashion &amp; Clothing</a>
+              <a href="categories.html#footwear">Footwear</a>
+              <a href="categories.html#bags">Bags &amp; Accessories</a>
+              <a href="categories.html#beauty">Beauty &amp; Skincare</a>
+              <a href="categories.html#personal-care">Personal Care</a>
+            </div>
+            <div class="mega-col">
+              <h4>Home &amp; Living</h4>
+              <a href="categories.html#appliances">Home Appliances</a>
+              <a href="categories.html#furniture">Furniture &amp; Decor</a>
+              <a href="categories.html#kitchen">Kitchen Appliances</a>
+              <a href="categories.html#sports">Sports &amp; Fitness</a>
+              <a href="categories.html#auto">Automotive Accessories</a>
+            </div>
+          </div>
+        </div>
+        <a href="categories.html#cameras" class="subnav-link">Electronics</a>
+        <a href="categories.html#fashion" class="subnav-link">Fashion</a>
+        <a href="categories.html#smartphones" class="subnav-link">Mobiles</a>
+        <a href="categories.html#laptops" class="subnav-link">Computers</a>
+        <a href="categories.html#kitchen" class="subnav-link">Home &amp; Kitchen</a>
+        <a href="categories.html#beauty" class="subnav-link">Beauty</a>
+        <a href="search.html" class="subnav-link">Search &amp; Filters</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <label for="nav-toggle" class="mobile-backdrop"></label>
+  <aside class="mobile-drawer" aria-label="Mobile navigation">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="brand"><span class="brand-mark">A</span><span>Aura</span></span>
+      <label for="nav-toggle" class="close-btn" aria-label="Close">&times;</label>
+    </div>
+    <nav class="mobile-nav-list">
+      <a href="index.html">Home</a>
+      <a href="categories.html">All 20 Categories</a>
+      <a href="categories.html#smartphones">Mobiles &amp; Tablets</a>
+      <a href="categories.html#laptops">Computers</a>
+      <a href="categories.html#beauty">Beauty &amp; Skincare</a>
+      <a href="categories.html#fashion">Fashion &amp; Footwear</a>
+      <a href="categories.html#kitchen">Home &amp; Kitchen</a>
+      <a href="search.html">Search &amp; Filters</a>
+      <a href="cart.html">Cart &amp; Checkout</a>
+      <a href="account.html">Account &amp; Wishlist</a>
+    </nav>
+  </aside>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-orb one" aria-hidden="true"></div>
+      <div class="hero-orb two" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="pill-tag dark" style="padding:2px 8px;font-size:0.68rem;">2026</span>
+            <span>Apple &bull; Samsung &bull; Google &bull; Sony &bull; Beauty &amp; More</span>
+          </div>
+          <h1>
+            Discover flagship tech in <span class="gradient-text">pure frosted glass.</span>
+          </h1>
+          <p>
+            A refined shopping platform pairing Amazon-grade discovery with Apple minimalism,
+            macOS/iOS translucent layers, Indian Rupee (&#8377;) pricing, persistent cart, and 20 complete categories.
+          </p>
+          <div class="hero-cta">
+            <a href="#trending" class="btn btn-primary">Shop Now &rarr;</a>
+            <a href="categories.html" class="btn btn-glass">Explore All 20 Categories</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>20</strong><span>Complete Departments</span></div>
+            <div><strong>60+</strong><span>Listed Products</span></div>
+            <div><strong>24–48 hr</strong><span>Express India Shipping</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <a href="product.html?id=iphone-17-pro" class="hero-card main" aria-label="View Apple iPhone 17 Pro">
+            <div>
+              <span class="pill-tag discount">6% OFF</span>
+              <h2 style="font-size:1.25rem;font-weight:800;margin:8px 0 4px;">iPhone 17 Pro</h2>
+              <p style="font-size:0.82rem;color:var(--ink-secondary);margin-bottom:8px;">256GB &bull; Natural Titanium</p>
+              <div class="price-row"><span class="price-now">&#8377;1,26,990</span><span class="price-mrp">&#8377;1,34,900</span></div>
+              <div class="skeleton-bar" aria-hidden="true"></div>
+            </div>
+            <div class="hero-img-box"><img src="assets/images/iphone-16-pro.jpg" alt="Apple iPhone 17 Pro" /></div>
+          </a>
+
+          <a href="product.html?id=galaxy-s25-ultra" class="hero-card">
+            <div class="hero-img-box" style="margin-bottom:10px;"><img src="assets/images/galaxy-s25-ultra.jpg" alt="Samsung Galaxy S25 Ultra" /></div>
+            <div class="card-brand">Samsung</div>
+            <strong style="font-size:0.9rem;">Galaxy S25 Ultra</strong>
+            <div style="font-size:0.82rem;font-weight:700;color:var(--ink-secondary);">&#8377;1,26,999</div>
+          </a>
+
+          <a href="product.html?id=macbook-air-m4" class="hero-card">
+            <div class="hero-img-box" style="margin-bottom:10px;"><img src="assets/images/macbook-pro-m4.jpg" alt="Apple MacBook Air M4" /></div>
+            <div class="card-brand">Apple</div>
+            <strong style="font-size:0.9rem;">MacBook Air 13" M4</strong>
+            <div style="font-size:0.82rem;font-weight:700;color:var(--ink-secondary);">&#8377;89,910</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Categories -->
+    <section class="section" id="popular-categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Browse Departments</div>
+            <h2>Popular Categories</h2>
+          </div>
+          <a href="categories.html" class="btn btn-glass btn-sm">See all 20 &rarr;</a>
+        </div>
+        <div class="category-strip">
+          <a href="categories.html#smartphones" class="cat-tile"><div class="cat-tile-icon">&#128241;</div><strong>Smartphones</strong><span>Apple, Samsung, Pixel</span></a>
+          <a href="categories.html#laptops" class="cat-tile"><div class="cat-tile-icon">&#128187;</div><strong>Laptops</strong><span>MacBook, Lenovo, ASUS</span></a>
+          <a href="categories.html#beauty" class="cat-tile"><div class="cat-tile-icon">&#10024;</div><strong>Beauty</strong><span>CeraVe, Cetaphil, Plum</span></a>
+          <a href="categories.html#fashion" class="cat-tile"><div class="cat-tile-icon">&#128085;</div><strong>Fashion</strong><span>Nike, Adidas, Levi's</span></a>
+          <a href="categories.html#footwear" class="cat-tile"><div class="cat-tile-icon">&#128095;</div><strong>Footwear</strong><span>Pegasus, Ultraboost</span></a>
+          <a href="categories.html#audio" class="cat-tile"><div class="cat-tile-icon">&#127911;</div><strong>Audio</strong><span>Sony, AirPods, JBL</span></a>
+          <a href="categories.html#gaming" class="cat-tile"><div class="cat-tile-icon">&#127918;</div><strong>Gaming</strong><span>PlayStation 5 &amp; Gear</span></a>
+          <a href="categories.html#appliances" class="cat-tile"><div class="cat-tile-icon">&#127968;</div><strong>Home</strong><span>Purifiers &amp; Kitchen</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Products (Rendered dynamically from unified catalog!) -->
+    <section class="section" id="trending">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">What's Hot</div>
+            <h2>Trending Products</h2>
+          </div>
+          <a href="search.html" class="btn btn-glass btn-sm">Filter &amp; Sort &rarr;</a>
+        </div>
+        <div id="home-trending-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- Limited-Time Deals -->
+    <section class="section" id="deals">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Best Sellers &bull; Flash Markdowns</div>
+            <h2>Limited-Time Deals</h2>
+          </div>
+          <span class="pill-tag discount">Up to 24% OFF</span>
+        </div>
+        <div id="home-deals-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- Dark Contrast Apple-Style Feature Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="dark-banner">
+          <div>
+            <span class="pill-tag" style="background:rgba(255,255,255,0.14);color:#c7d2fe;margin-bottom:14px;">New Arrival &bull; Pro Studio</span>
+            <h2 style="font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:12px;">
+              Apple MacBook Air 13" M4
+            </h2>
+            <p style="margin-bottom:22px;font-size:0.96rem;">
+              16GB unified memory standard, silent fanless aluminum chassis, and all-day 18-hour endurance. Starting at &#8377;89,910.
+            </p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-accent" data-quick-view="macbook-air-m4">Quick View &rarr;</button>
+              <a href="product.html?id=macbook-air-m4" class="btn btn-glass">Full Details</a>
+            </div>
+          </div>
+          <div class="hero-img-box" style="border-radius:var(--r-lg);">
+            <img src="assets/images/macbook-pro-m4.jpg" alt="Apple MacBook Air 13 M4" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommended & Top-Rated -->
+    <section class="section" id="recommended">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Recommended &bull; Top-Rated</div>
+            <h2>Picked for You</h2>
+          </div>
+          <a href="categories.html" class="btn btn-glass btn-sm">All 20 Categories &rarr;</a>
+        </div>
+        <div id="home-recommended-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- Featured Brands -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Official Partners</div>
+            <h2>Featured Brands</h2>
+          </div>
+        </div>
+        <div class="brands-grid">
+          <a href="search.html?q=Apple" class="brand-card">Apple</a>
+          <a href="search.html?q=Samsung" class="brand-card">Samsung</a>
+          <a href="search.html?q=Google" class="brand-card">Google</a>
+          <a href="search.html?q=OnePlus" class="brand-card">OnePlus</a>
+          <a href="search.html?q=Motorola" class="brand-card">Motorola</a>
+          <a href="search.html?q=Lenovo" class="brand-card">Lenovo</a>
+          <a href="search.html?q=ASUS" class="brand-card">ASUS</a>
+          <a href="search.html?q=Sony" class="brand-card">Sony</a>
+          <a href="search.html?q=JBL" class="brand-card">JBL</a>
+          <a href="search.html?q=Nike" class="brand-card">Nike</a>
+          <a href="search.html?q=CeraVe" class="brand-card">CeraVe</a>
+          <a href="search.html?q=Cetaphil" class="brand-card">Cetaphil</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Subscription -->
+    <section class="section" style="padding-bottom:64px;">
+      <div class="container">
+        <div class="glass-panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;">
+          <div>
+            <div class="section-kicker">Stay Updated</div>
+            <h2 style="font-size:1.5rem;font-weight:800;">Get launch alerts &amp; festive &#8377; price drops.</h2>
+          </div>
+          <form id="newsletter-form" data-demo-auth-form data-success-msg="Subscribed to Aura demo alerts!" style="display:flex;gap:10px;flex:1;max-width:440px;flex-wrap:wrap;">
+            <input class="input" type="email" placeholder="you@example.com" required aria-label="Newsletter email" style="border-radius:var(--r-pill);flex:1;min-width:200px;" />
+            <button type="submit" class="btn btn-accent">Subscribe</button>
+            <div class="auth-msg" style="width:100%;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detailed Multi-Column Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand" style="margin-bottom:10px;"><span class="brand-mark">A</span><span>Aura Store</span></a>
+          <p style="font-size:0.82rem;color:var(--ink-secondary);max-width:260px;">
+            Modern responsive e-commerce platform inspired by Apple Store, Linear, Stripe, and macOS/iOS.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Tech</h4>
+          <ul>
+            <li><a href="categories.html#smartphones">Smartphones</a></li>
+            <li><a href="categories.html#laptops">Laptops &amp; Computers</a></li>
+            <li><a href="categories.html#tablets">Tablets &amp; iPads</a></li>
+            <li><a href="categories.html#audio">Headphones &amp; Audio</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Lifestyle</h4>
+          <ul>
+            <li><a href="categories.html#beauty">Beauty &amp; Skincare</a></li>
+            <li><a href="categories.html#fashion">Fashion &amp; Clothing</a></li>
+            <li><a href="categories.html#footwear">Footwear</a></li>
+            <li><a href="categories.html#sports">Sports &amp; Fitness</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="account.html">Login &amp; Register</a></li>
+            <li><a href="account.html#wishlist">Wishlist</a></li>
+            <li><a href="cart.html">Cart &amp; Checkout</a></li>
+            <li><a href="cart.html#tracking">Track Sample Order</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Discovery</h4>
+          <ul>
+            <li><a href="categories.html">All 20 Categories</a></li>
+            <li><a href="search.html">Search &amp; Filters</a></li>
+            <li><a href="product.html?id=iphone-17-pro">Featured Product</a></li>
+            <li><a href="#top">Back to Top &uarr;</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aura Store &mdash; All prices in Indian Rupees (&#8377;)</span>
+        <span>Demo frontend storefront &bull; Persistent localStorage cart &amp; wishlist</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

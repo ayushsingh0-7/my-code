@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — Aura Store</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="top">
+  <input class="state-input" type="checkbox" id="nav-toggle" />
+
+  <div class="top-strip">
+    <span>Official warranty &amp; GST invoice on every order across India.</span>
+    <a href="categories.html">Explore 20 categories &rarr;</a>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="index.html" class="brand"><span class="brand-mark">A</span><span>Aura</span></a>
+      <div class="search-shell">
+        <form class="search-form" action="search.html" method="get">
+          <input type="search" name="q" placeholder="Search products, brands, categories..." aria-label="Search products" />
+          <button type="submit" class="search-submit" aria-label="Search">&#128269;</button>
+        </form>
+        <div class="search-suggestions"></div>
+      </div>
+      <div class="header-actions">
+        <a href="account.html" class="icon-btn hide-md">Account</a>
+        <a href="account.html#wishlist" class="icon-btn hide-md">Wishlist <span class="count-pill" data-wish-badge>0</span></a>
+        <button type="button" class="icon-btn dark" data-open-cart>Cart <span class="count-pill" data-cart-badge>0</span></button>
+        <label for="nav-toggle" class="hamburger-btn" aria-label="Open menu">&#9776;</label>
+      </div>
+    </div>
+    <div class="subnav-bar">
+      <div class="container subnav-inner">
+        <a href="index.html" class="subnav-link">Home</a>
+        <a href="categories.html" class="subnav-link">All Categories</a>
+        <a href="categories.html#smartphones" class="subnav-link">Mobiles</a>
+        <a href="categories.html#laptops" class="subnav-link">Computers</a>
+        <a href="categories.html#audio" class="subnav-link">Audio</a>
+        <a href="categories.html#beauty" class="subnav-link">Beauty</a>
+        <a href="search.html" class="subnav-link">Search &amp; Filters</a>
+      </div>
+    </div>
+  </header>
+
+  <label for="nav-toggle" class="mobile-backdrop"></label>
+  <aside class="mobile-drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><span class="brand"><span class="brand-mark">A</span><span>Aura</span></span><label for="nav-toggle" class="close-btn">&times;</label></div>
+    <nav class="mobile-nav-list">
+      <a href="index.html">Home</a>
+      <a href="categories.html">All 20 Categories</a>
+      <a href="search.html">Search &amp; Filters</a>
+      <a href="cart.html">Cart &amp; Checkout</a>
+      <a href="account.html">Account</a>
+    </nav>
+  </aside>
+
+  <main class="container" style="padding: 28px 24px 72px;">
+    <nav id="pdp-breadcrumb" aria-label="Breadcrumb" style="font-size:0.8rem;color:var(--ink-muted);margin-bottom:20px;"></nav>
+    <section id="pdp-root" class="glass-panel pdp-grid" style="margin-bottom: 36px;"></section>
+
+    <section class="glass-panel" style="margin-bottom: 36px;">
+      <div class="section-head" style="margin-bottom:14px;">
+        <div>
+          <div class="section-kicker">Demonstration Feedback UI</div>
+          <h2>Product Reviews</h2>
+          <p>Sample layout shown for UI demonstration — no fabricated verified-purchase claims.</p>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div>
+          <div class="rating-bar-row"><span>5 ★</span><div class="rating-track"><div class="rating-fill" style="width:82%;"></div></div><span>82%</span></div>
+          <div class="rating-bar-row"><span>4 ★</span><div class="rating-track"><div class="rating-fill" style="width:12%;"></div></div><span>12%</span></div>
+          <div class="rating-bar-row"><span>3 ★</span><div class="rating-track"><div class="rating-fill" style="width:4%;"></div></div><span>4%</span></div>
+          <div class="rating-bar-row"><span>2 ★</span><div class="rating-track"><div class="rating-fill" style="width:2%;"></div></div><span>2%</span></div>
+          <div class="rating-bar-row"><span>1 ★</span><div class="rating-track"><div class="rating-fill" style="width:0%;"></div></div><span>0%</span></div>
+        </div>
+        <div class="review-card" style="margin:0;">
+          <strong>Sample Review Placeholder <span class="pill-tag" style="margin-left:6px;font-size:0.65rem;">Demo UI</span></strong>
+          <p style="font-size:0.86rem;color:var(--ink-secondary);margin-top:6px;">
+            Connect a backend database to enable real verified buyer reviews, ratings, and customer photo uploads.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Related Items</div>
+          <h2>Similar Products</h2>
+        </div>
+      </div>
+      <div id="pdp-similar-grid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:0;">
+      <span>&copy; 2026 Aura Store &mdash; INR (&#8377;)</span>
+      <a href="index.html">Back to Home</a>
+    </div>
+  </footer>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
