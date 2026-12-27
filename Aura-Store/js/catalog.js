@@ -1234,3 +1234,255 @@ window.AURA_PRODUCTS = [
 window.formatINR = function (num) {
   return "₹" + Number(num || 0).toLocaleString("en-IN");
 };
+
+/* ==========================================================================
+   RICH VARIANT & PRODUCT METADATA ENRICHMENT
+   Adds manufacturer-accurate named colours, storage/size/RAM/SSD price
+   deltas, availability states, warranty options, dimensions, compatibility,
+   and Q&A without breaking existing product identifiers.
+   ========================================================================== */
+(function enrichCatalog() {
+  const VARIANT_OVERRIDES = {
+    "iphone-17-pro": {
+      colorOptions: [
+        { name: "Natural Titanium", hex: "#b8b2a6", filter: "none", image: "assets/images/iphone-16-pro.jpg", available: true },
+        { name: "Black Titanium", hex: "#1f2429", filter: "brightness(0.72) contrast(1.12)", image: "assets/images/iphone-16-pro.jpg", available: true },
+        { name: "White Titanium", hex: "#f1f3f5", filter: "brightness(1.1) saturate(0.45)", image: "assets/images/iphone-16-pro.jpg", available: true },
+        { name: "Desert Titanium", hex: "#c7a483", filter: "sepia(0.28) saturate(1.15)", image: "assets/images/iphone-16-pro.jpg", available: false }
+      ],
+      optionLabel: "Storage",
+      options: [
+        { label: "256GB", delta: 0, mrpDelta: 0, available: true },
+        { label: "512GB", delta: 20000, mrpDelta: 20000, available: true },
+        { label: "1TB", delta: 40000, mrpDelta: 40000, available: true }
+      ],
+      extraLabel: "Network & SIM",
+      extraOptions: ["5G Unlocked • Dual eSIM", "5G Unlocked • Nano-SIM + eSIM"],
+      dimensions: "149.6 × 71.5 × 8.25 mm • 199 g",
+      boxContents: ["iPhone 17 Pro", "USB-C Woven Charge Cable (1m)", "Documentation"],
+      compatibility: "MagSafe accessories, Qi2 chargers, AirPods, Apple Watch, USB-C displays",
+      protectionOptions: [
+        { label: "Standard 1-Year Warranty (Included)", delta: 0 },
+        { label: "Aura Care+ 2-Year Protection (+₹11,900)", delta: 11900 }
+      ]
+    },
+    "galaxy-s25-ultra": {
+      colorOptions: [
+        { name: "Titanium Silverblue", hex: "#9cb0c4", filter: "none", image: "assets/images/galaxy-s25-ultra.jpg", available: true },
+        { name: "Titanium Gray", hex: "#7e8288", filter: "saturate(0.35) brightness(0.95)", image: "assets/images/galaxy-s25-ultra.jpg", available: true },
+        { name: "Titanium Black", hex: "#1b1f24", filter: "brightness(0.7) contrast(1.15)", image: "assets/images/galaxy-s25-ultra.jpg", available: true },
+        { name: "Titanium Whitesilver", hex: "#e5e9ee", filter: "brightness(1.1) saturate(0.3)", image: "assets/images/galaxy-s25-ultra.jpg", available: false }
+      ],
+      optionLabel: "RAM & Storage",
+      options: [
+        { label: "12GB / 256GB", delta: 0, mrpDelta: 0, available: true },
+        { label: "12GB / 512GB", delta: 12000, mrpDelta: 12000, available: true },
+        { label: "12GB / 1TB", delta: 36000, mrpDelta: 36000, available: true }
+      ],
+      extraLabel: "SIM & Network",
+      extraOptions: ["5G Dual Nano-SIM + eSIM", "5G Global Unlocked"],
+      dimensions: "162.8 × 77.6 × 8.2 mm • 218 g",
+      boxContents: ["Galaxy S25 Ultra", "Built-in S Pen", "USB-C Cable", "Ejection Pin"],
+      compatibility: "Galaxy Watch Ultra, Galaxy Buds3 Pro, 45W PD Fast Chargers",
+      protectionOptions: [
+        { label: "Standard 1-Year Warranty (Included)", delta: 0 },
+        { label: "Samsung Care+ Screen Plan (+₹9,999)", delta: 9999 }
+      ]
+    },
+    "pixel-9-pro": {
+      colorOptions: [
+        { name: "Porcelain", hex: "#eeeae2", filter: "none", image: "assets/images/pixel-9-pro.jpg", available: true },
+        { name: "Hazel", hex: "#8e938a", filter: "hue-rotate(15deg) brightness(0.92)", image: "assets/images/pixel-9-pro.jpg", available: true },
+        { name: "Rose Quartz", hex: "#e4c2c6", filter: "sepia(0.25) hue-rotate(-25deg)", image: "assets/images/pixel-9-pro.jpg", available: true },
+        { name: "Obsidian", hex: "#1f2328", filter: "brightness(0.68) contrast(1.15)", image: "assets/images/pixel-9-pro.jpg", available: true }
+      ],
+      optionLabel: "Storage",
+      options: [
+        { label: "128GB", delta: -9000, mrpDelta: -9000, available: true },
+        { label: "256GB", delta: 0, mrpDelta: 0, available: true },
+        { label: "512GB", delta: 15000, mrpDelta: 15000, available: false }
+      ],
+      extraLabel: "Network",
+      extraOptions: ["5G Sub-6 • Nano-SIM + eSIM"],
+      dimensions: "152.8 × 72.0 × 8.5 mm • 199 g",
+      boxContents: ["Pixel 9 Pro", "USB-C to USB-C Cable (1m)", "SIM Tool"],
+      compatibility: "Pixel Watch, Qi Wireless Chargers, USB-C PD 30W+"
+    },
+    "iphone-17": {
+      colorOptions: [
+        { name: "Black", hex: "#171a1f", filter: "brightness(0.74) contrast(1.12)", image: "assets/images/iphone-16-pro.jpg", available: true },
+        { name: "Ultramarine", hex: "#4a6fa5", filter: "hue-rotate(190deg) saturate(1.2)", image: "assets/images/iphone-16-pro.jpg", available: true },
+        { name: "Teal", hex: "#4d8b8c", filter: "hue-rotate(150deg) saturate(1.1)", image: "assets/images/iphone-16-pro.jpg", available: true },
+        { name: "White", hex: "#f4f5f7", filter: "brightness(1.1) saturate(0.35)", image: "assets/images/iphone-16-pro.jpg", available: true }
+      ],
+      optionLabel: "Storage",
+      options: [
+        { label: "128GB", delta: 0, mrpDelta: 0, available: true },
+        { label: "256GB", delta: 10000, mrpDelta: 10000, available: true },
+        { label: "512GB", delta: 30000, mrpDelta: 30000, available: true }
+      ]
+    },
+    "oneplus-13": {
+      colorOptions: [
+        { name: "Midnight Ocean", hex: "#1e3a5f", available: true },
+        { name: "Arctic Dawn", hex: "#eef2f6", available: true },
+        { name: "Black Eclipse", hex: "#18181b", available: true }
+      ],
+      optionLabel: "RAM & Storage",
+      options: [
+        { label: "12GB / 256GB", delta: 0, mrpDelta: 0, available: true },
+        { label: "16GB / 512GB", delta: 7000, mrpDelta: 7000, available: true },
+        { label: "24GB / 1TB", delta: 18000, mrpDelta: 18000, available: false }
+      ]
+    },
+    "motorola-edge-60-pro": {
+      colorOptions: [
+        { name: "Pantone Shadow", hex: "#334155", available: true },
+        { name: "Pantone Dazzling Blue", hex: "#0284c7", available: true },
+        { name: "Pantone Sparkling Grape", hex: "#6d28d9", available: true }
+      ],
+      optionLabel: "RAM & Storage",
+      options: [
+        { label: "8GB / 256GB", delta: 0, mrpDelta: 0, available: true },
+        { label: "12GB / 256GB", delta: 4000, mrpDelta: 4000, available: true }
+      ]
+    },
+    "macbook-air-m4": {
+      colorOptions: [
+        { name: "Midnight", hex: "#1c2434", filter: "none", image: "assets/images/macbook-pro-m4.jpg", available: true },
+        { name: "Starlight", hex: "#e5dec9", filter: "brightness(1.12) sepia(0.2)", image: "assets/images/macbook-pro-m4.jpg", available: true },
+        { name: "Silver", hex: "#d8dce1", filter: "brightness(1.15) saturate(0.2)", image: "assets/images/macbook-pro-m4.jpg", available: true },
+        { name: "Sky Blue", hex: "#a9c5db", filter: "brightness(1.08) hue-rotate(10deg)", image: "assets/images/macbook-pro-m4.jpg", available: true }
+      ],
+      optionLabel: "Chip / Memory / SSD",
+      options: [
+        { label: "M4 • 16GB / 256GB", delta: 0, mrpDelta: 0, available: true },
+        { label: "M4 • 16GB / 512GB", delta: 20000, mrpDelta: 20000, available: true },
+        { label: "M4 • 24GB / 512GB", delta: 40000, mrpDelta: 40000, available: true }
+      ],
+      extraLabel: "Display & Adapter",
+      extraOptions: ["13.6\" Liquid Retina • 30W USB-C", "13.6\" Liquid Retina • 70W Fast Charge"],
+      dimensions: "30.41 × 21.5 × 1.13 cm • 1.24 kg",
+      boxContents: ["MacBook Air 13-inch", "USB-C to MagSafe 3 Cable (2m)", "USB-C Power Adapter"],
+      compatibility: "Up to two 6K external displays, Thunderbolt 4 hubs, AirPods",
+      protectionOptions: [
+        { label: "Standard 1-Year Warranty (Included)", delta: 0 },
+        { label: "Extended 3-Year Care+ (+₹19,900)", delta: 19900 }
+      ]
+    },
+    "lenovo-ideapad-slim-5": {
+      colorOptions: [
+        { name: "Cloud Grey", hex: "#94a3b8", available: true },
+        { name: "Abyss Blue", hex: "#1e3a5f", available: true }
+      ],
+      optionLabel: "Processor / RAM / SSD",
+      options: [
+        { label: "Core Ultra 5 • 16GB / 512GB", delta: 0, mrpDelta: 0, available: true },
+        { label: "Core Ultra 7 • 16GB / 1TB", delta: 14000, mrpDelta: 15000, available: true }
+      ]
+    },
+    "lenovo-loq-gaming": {
+      colorOptions: [
+        { name: "Luna Grey", hex: "#475569", available: true }
+      ],
+      optionLabel: "GPU / RAM / SSD",
+      options: [
+        { label: "RTX 4050 • 16GB / 512GB", delta: 0, mrpDelta: 0, available: true },
+        { label: "RTX 4060 • 24GB / 1TB", delta: 22000, mrpDelta: 24000, available: true }
+      ]
+    },
+    "asus-rog-zephyrus": {
+      colorOptions: [
+        { name: "Eclipse Gray", hex: "#1f2937", available: true },
+        { name: "Platinum White", hex: "#e5e7eb", available: true }
+      ],
+      optionLabel: "Memory / SSD / GPU",
+      options: [
+        { label: "RTX 4060 • 16GB / 1TB OLED", delta: 0, mrpDelta: 0, available: true },
+        { label: "RTX 4070 • 32GB / 1TB OLED", delta: 35000, mrpDelta: 38000, available: true }
+      ]
+    },
+    "sony-wh1000xm5": {
+      colorOptions: [
+        { name: "Black", hex: "#111827", filter: "none", image: "assets/images/sony-wh1000xm5.jpg", available: true },
+        { name: "Platinum Silver", hex: "#d6d3d1", filter: "brightness(1.22) saturate(0.2)", image: "assets/images/sony-wh1000xm5.jpg", available: true },
+        { name: "Midnight Blue", hex: "#1e3a5f", filter: "hue-rotate(190deg) saturate(1.2)", image: "assets/images/sony-wh1000xm5.jpg", available: true }
+      ]
+    },
+    "airpods-pro-2": {
+      colorOptions: [
+        { name: "White", hex: "#f8fafc", available: true }
+      ],
+      optionLabel: "Protection Plan",
+      options: [
+        { label: "Standard 1-Year Warranty", delta: 0, mrpDelta: 0, available: true },
+        { label: "2-Year Care+ Audio Plan", delta: 2900, mrpDelta: 2900, available: true }
+      ]
+    }
+  };
+
+  window.AURA_PRODUCTS.forEach((p) => {
+    const ov = VARIANT_OVERRIDES[p.id] || {};
+    if (ov.colorOptions) p.colorOptions = ov.colorOptions;
+    else if (!p.colorOptions) {
+      const hexes = p.colors && p.colors.length ? p.colors : [];
+      p.colorOptions = hexes.map((hex, i) => ({
+        name: i === 0 ? "Signature" : `Finish ${i + 1}`,
+        hex,
+        available: true
+      }));
+    }
+
+    p.optionLabel =
+      ov.optionLabel ||
+      (p.category === "fashion"
+        ? "Clothing Size"
+        : p.category === "footwear"
+        ? "Shoe Size (UK)"
+        : p.category === "wearables"
+        ? "Strap & Case"
+        : p.category === "beauty"
+        ? "Pack Size"
+        : p.category === "books"
+        ? "Format"
+        : "Configuration");
+
+    if (ov.options) {
+      p.options = ov.options;
+    } else if (!p.options) {
+      p.options = (p.variants && p.variants.length ? p.variants : ["Standard"]).map((label, idx) => ({
+        label,
+        delta: 0,
+        mrpDelta: 0,
+        available: true,
+        isDefault: idx === 0
+      }));
+    }
+
+    if (ov.extraLabel) {
+      p.extraLabel = ov.extraLabel;
+      p.extraOptions = ov.extraOptions;
+    }
+    p.dimensions = ov.dimensions || "Standard retail packaging";
+    p.boxContents = ov.boxContents || [p.name, "Warranty Card & Quick Start Guide"];
+    p.compatibility = ov.compatibility || "See manufacturer specification sheet for exact device compatibility.";
+    p.protectionOptions = ov.protectionOptions || [
+      { label: p.warranty || "Standard Manufacturer Warranty (Included)", delta: 0 }
+    ];
+    p.sku = `AUR-${p.id.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10)}`;
+    p.faqs = [
+      {
+        q: `Does ${p.name} include an official GST invoice?`,
+        a: `Yes, all orders include an itemized GST invoice suitable for warranty claims and business reimbursement.`
+      },
+      {
+        q: `What is the warranty and return coverage?`,
+        a: `${p.warranty || "Official brand warranty applies."} Defective or damaged units are eligible for a 7-day replacement window.`
+      },
+      {
+        q: `How quickly is delivery dispatched across India?`,
+        a: `Standard dispatch is within 24 business hours. Metro deliveries typically arrive in 1–2 days.`
+      }
+    ];
+  });
+})();
