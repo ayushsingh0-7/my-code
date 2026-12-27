@@ -8,36 +8,36 @@
    1. DESIGN TOKENS (CSS Variables)
    -------------------------------------------------------------------------- */
 :root {
-  /* Color Palette */
-  --bg-canvas: #f4f6fb;
+  /* Color Palette: Royal Purple × Soft Lilac × Frosted SaaS Glass */
+  --bg-canvas: #f5f1ff;
   --bg-elevated: #ffffff;
-  --bg-dark: #0b1120;
-  --bg-dark-card: rgba(15, 23, 42, 0.78);
+  --bg-dark: #1b0f33;
+  --bg-dark-card: rgba(30, 16, 56, 0.82);
 
-  --glass-surface: rgba(255, 255, 255, 0.68);
-  --glass-surface-strong: rgba(255, 255, 255, 0.86);
-  --glass-surface-soft: rgba(255, 255, 255, 0.48);
-  --glass-border: rgba(255, 255, 255, 0.82);
-  --hairline: rgba(15, 23, 42, 0.08);
-  --hairline-strong: rgba(15, 23, 42, 0.14);
+  --glass-surface: rgba(255, 255, 255, 0.72);
+  --glass-surface-strong: rgba(255, 255, 255, 0.88);
+  --glass-surface-soft: rgba(245, 240, 255, 0.56);
+  --glass-border: rgba(216, 180, 254, 0.55);
+  --hairline: rgba(109, 40, 217, 0.1);
+  --hairline-strong: rgba(109, 40, 217, 0.2);
 
-  --ink-primary: #0f172a;
-  --ink-secondary: #475569;
-  --ink-muted: #64748b;
-  --ink-light: #f8fafc;
+  --ink-primary: #1a102e;
+  --ink-secondary: #4c3d6b;
+  --ink-muted: #70628c;
+  --ink-light: #faf5ff;
 
-  --accent-blue: #0071e3;
-  --accent-indigo: #5e5ce6;
-  --accent-violet: #7c3aed;
-  --accent-cyan: #0ea5e9;
-  --accent-gradient: linear-gradient(135deg, #0071e3 0%, #5e5ce6 52%, #7c3aed 100%);
-  --accent-soft: rgba(94, 92, 230, 0.1);
+  --accent-blue: #7c3aed;
+  --accent-indigo: #6d28d9;
+  --accent-violet: #a855f7;
+  --accent-cyan: #c084fc;
+  --accent-gradient: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 52%, #c084fc 100%);
+  --accent-soft: rgba(139, 92, 246, 0.13);
 
   --success: #15803d;
   --success-soft: rgba(22, 163, 74, 0.12);
   --danger: #be123c;
   --danger-soft: rgba(225, 29, 72, 0.1);
-  --warning: #d97706;
+  --warning: #b45309;
   --star: #f59e0b;
 
   /* Typography */
@@ -64,18 +64,18 @@
   --r-xl: 30px;
   --r-pill: 999px;
 
-  /* Layered Shadows */
-  --shadow-xs: 0 2px 6px rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 18px 44px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(15, 23, 42, 0.05);
-  --shadow-lg: 0 32px 76px rgba(15, 23, 42, 0.2), 0 8px 24px rgba(15, 23, 42, 0.08);
-  --glow-card: 0 22px 48px rgba(94, 92, 230, 0.16), 0 0 0 1px rgba(94, 92, 230, 0.24);
-  --glow-btn: 0 12px 28px rgba(0, 113, 227, 0.3);
+  /* Layered Lilac-Tinted Shadows */
+  --shadow-xs: 0 2px 8px rgba(76, 29, 149, 0.05);
+  --shadow-sm: 0 10px 28px rgba(76, 29, 149, 0.08), 0 1px 2px rgba(76, 29, 149, 0.05);
+  --shadow-md: 0 20px 48px rgba(76, 29, 149, 0.14), 0 4px 14px rgba(109, 40, 217, 0.08);
+  --shadow-lg: 0 32px 80px rgba(46, 16, 101, 0.24), 0 8px 24px rgba(109, 40, 217, 0.12);
+  --glow-card: 0 24px 52px rgba(124, 58, 237, 0.18), 0 0 0 1px rgba(168, 85, 247, 0.34);
+  --glow-btn: 0 12px 30px rgba(124, 58, 237, 0.34);
 
   /* Animation Timings */
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
   --t-fast: 0.22s;
-  --t-mid: 0.38s;
+  --t-mid: 0.4s;
   --t-slow: 0.56s;
 }
 
@@ -101,10 +101,10 @@ body {
   color: var(--ink-primary);
   background-color: var(--bg-canvas);
   background-image:
-    radial-gradient(ellipse 80% 50% at 12% 4%, rgba(94, 92, 230, 0.13), transparent 60%),
-    radial-gradient(ellipse 65% 48% at 90% 8%, rgba(0, 113, 227, 0.13), transparent 58%),
-    radial-gradient(ellipse 70% 55% at 80% 90%, rgba(168, 85, 247, 0.09), transparent 60%),
-    radial-gradient(ellipse 55% 42% at 10% 86%, rgba(14, 165, 233, 0.1), transparent 58%);
+    radial-gradient(ellipse 80% 55% at 12% 4%, rgba(168, 85, 247, 0.2), transparent 60%),
+    radial-gradient(ellipse 68% 50% at 90% 10%, rgba(124, 58, 237, 0.18), transparent 58%),
+    radial-gradient(ellipse 72% 55% at 78% 88%, rgba(216, 180, 254, 0.32), transparent 60%),
+    radial-gradient(ellipse 58% 45% at 10% 86%, rgba(192, 132, 252, 0.2), transparent 58%);
   background-attachment: fixed;
   line-height: 1.5;
   min-height: 100vh;
@@ -2794,6 +2794,272 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
   .account-sidebar {
     position: static;
   }
+}
+
+/* ==========================================================================
+   16. PURPLE & LILAC THEME, FLASH SALES, FLIPKART STRIP & PIN CHECKER
+   ========================================================================== */
+@keyframes pulseLilac {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.45); }
+  50% { box-shadow: 0 0 0 8px rgba(168, 85, 247, 0); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Override Brand Mark & Dark Banner to Royal Lilac/Plum */
+.brand-mark {
+  background: linear-gradient(135deg, #4c1d95 0%, #8b5cf6 55%, #c084fc 100%);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.36);
+}
+
+.top-strip {
+  background: linear-gradient(90deg, #2e1065 0%, #5b21b6 50%, #7e22ce 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 10s ease infinite;
+}
+
+.dark-banner {
+  background: linear-gradient(135deg, #1e1136 0%, #4c1d95 55%, #7e22ce 100%);
+}
+
+/* Hero Ambient Lilac Orbs */
+.hero-orb.one {
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.72) 0%, transparent 70%);
+}
+
+.hero-orb.two {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.55) 0%, transparent 70%);
+}
+
+/* Flipkart-Style Quick Category Icon Strip */
+.fk-cat-strip {
+  margin-top: 18px;
+}
+
+.fk-cat-inner {
+  background: var(--glass-surface-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.fk-cat-inner::-webkit-scrollbar { display: none; }
+
+.fk-cat-item {
+  flex: 1;
+  min-width: 82px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px;
+  border-radius: var(--r-sm);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  text-align: center;
+  transition: transform var(--t-fast) var(--ease-spring), background var(--t-fast), color var(--t-fast);
+}
+
+.fk-cat-item:hover {
+  transform: translateY(-4px);
+  background: rgba(139, 92, 246, 0.12);
+  color: var(--accent-indigo);
+}
+
+.fk-cat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  box-shadow: 0 6px 14px rgba(124, 58, 237, 0.1);
+}
+
+/* Flash Sales Banner & Progress Bars */
+.flash-banner {
+  background: linear-gradient(135deg, #3b0764 0%, #6d28d9 52%, #a855f7 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 9s ease infinite;
+  color: #fff;
+  border-radius: var(--r-xl);
+  padding: 28px 30px;
+  box-shadow: 0 24px 54px rgba(76, 29, 149, 0.25);
+}
+
+.flash-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.flash-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.82rem;
+  font-weight: 700;
+  animation: pulseLilac 2.4s ease-in-out infinite;
+}
+
+.flash-progress {
+  margin-top: 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-indigo);
+}
+
+.flash-track {
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: rgba(139, 92, 246, 0.18);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.flash-fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, #7c3aed 0%, #d946ef 100%);
+}
+
+/* Flipkart-Style SaaS Multi-Box Bento Row */
+.fk-bento-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.fk-bento-box {
+  background: var(--glass-surface-strong);
+  backdrop-filter: blur(22px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t-mid) var(--ease-spring), box-shadow var(--t-mid) var(--ease-spring);
+}
+
+.fk-bento-box:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--glow-card);
+}
+
+.fk-bento-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.fk-bento-head h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.fk-quad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.fk-mini {
+  background: #fff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-sm);
+  padding: 10px;
+  text-align: center;
+  transition: transform var(--t-fast) var(--ease-spring), border-color var(--t-fast);
+}
+
+.fk-mini:hover {
+  transform: translateY(-3px);
+  border-color: rgba(139, 92, 246, 0.45);
+}
+
+.fk-mini img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  margin-bottom: 6px;
+}
+
+.fk-mini strong {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-primary);
+}
+
+.fk-mini span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--success);
+}
+
+/* Out-of-Stock & Delivery PIN Checker */
+.stock-out {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.stock-low {
+  color: var(--warning);
+  font-weight: 700;
+}
+
+.product-card.is-out-of-stock .card-media img {
+  opacity: 0.55;
+  filter: grayscale(0.45);
+}
+
+.add-btn:disabled {
+  background: #cbd5e1;
+  color: #475569;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.pin-checker {
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(168, 85, 247, 0.28);
+  border-radius: var(--r-md);
+  padding: 14px;
+  margin: 14px 0;
+}
+
+.pin-status {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pin-status.ok { color: var(--success); }
+.pin-status.bad { color: var(--danger); }
+
+@media (max-width: 960px) {
+  .fk-bento-row { grid-template-columns: 1fr; }
 }
 
 /* --------------------------------------------------------------------------
