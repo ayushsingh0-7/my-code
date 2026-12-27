@@ -344,12 +344,15 @@
     const cmp = getCompare().includes(p.id);
     const dots = (p.colorOptions || []).slice(0, 4);
     const stars = "★".repeat(Math.round(p.rating || 4));
+    const isOut = p.stock === "Out of Stock";
+    const isLow = (p.stock || "").toLowerCase().includes("only");
+    const stockCls = isOut ? "stock-out" : (isLow ? "stock-low" : "stock-ok");
     return `
-      <article class="product-card" data-product-id="${p.id}">
+      <article class="product-card ${isOut ? "is-out-of-stock" : ""}" data-product-id="${p.id}">
         <button type="button" class="wish-label ${wish ? "is-active" : ""}" data-wish-btn="${p.id}" aria-label="Toggle wishlist for ${p.name}" aria-pressed="${wish}">${wish ? "&#9829;" : "&#9825;"}</button>
         <button type="button" class="compare-chip ${cmp ? "is-active" : ""}" data-compare-btn="${p.id}" aria-label="Compare ${p.name}">&#8646;</button>
         <a href="product.html?id=${encodeURIComponent(p.id)}" class="card-media">
-          ${pct > 0 ? `<span class="card-badge">${pct}% OFF</span>` : ""}
+          ${isOut ? `<span class="card-badge dark">Out of Stock</span>` : (pct > 0 ? `<span class="card-badge">${pct}% OFF</span>` : "")}
           <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
         </a>
         <div>
@@ -365,12 +368,15 @@
             ${p.mrp > p.price ? `<span class="price-mrp">${fmt(p.mrp)}</span>` : ""}
           </div>
           <div class="stock-delivery">
-            <span class="stock-ok">${p.stock || "In Stock"}</span>
-            <span>${p.delivery || "Free Delivery"}</span>
+            <span class="${stockCls}">${p.stock || "In Stock"}</span>
+            <span>${isOut ? "Restocking soon" : (p.delivery || "Free Delivery")}</span>
           </div>
+          ${p.flashSale ? `<div class="flash-progress">${p.flashClaimed || 70}% claimed<div class="flash-track"><div class="flash-fill" style="width:${p.flashClaimed || 70}%;"></div></div></div>` : ""}
           <div class="card-hover-hint">${p.warranty || "Official manufacturer warranty"}</div>
-          <div class="card-actions">
-            <button type="button" class="add-btn" data-add-cart="${p.id}">Add to Cart</button>
+          <div class="card-actions" style="${p.flashSale ? "margin-top:10px;" : ""}">
+            ${isOut
+              ? `<button type="button" class="add-btn" disabled>Sold Out</button>`
+              : `<button type="button" class="add-btn" data-add-cart="${p.id}">Add to Cart</button>`}
             <button type="button" class="btn btn-glass btn-sm" data-quick-view="${p.id}">Quick View</button>
           </div>
         </div>
@@ -463,10 +469,8 @@
 
       if (imgEl && sel.colorObj) {
         if (sel.colorObj.image) imgEl.src = sel.colorObj.image;
-        imgEl.style.filter = sel.colorObj.filter || "none";
-        if (stageEl && sel.colorObj.hex) {
-          stageEl.style.background = `radial-gradient(circle at 50% 45%, #ffffff 42%, ${sel.colorObj.hex}24 100%)`;
-        }
+        imgEl.style.filter = "none";
+        if (stageEl) stageEl.style.background = "#ffffff";
       }
 
       container.querySelectorAll("[data-select-color]").forEach((b) => b.classList.toggle("is-selected", Number(b.dataset.selectColor) === state.colorIdx));
@@ -597,8 +601,10 @@
             <select id="qv-qty-select" class="qty-select"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
           </div>
           <div style="display:flex;gap:10px;">
-            <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-qv-add="${p.id}">Add to Cart</button>
-            <button type="button" class="btn btn-accent btn-sm" style="flex:1;" data-qv-buy="${p.id}">Buy Now</button>
+            ${p.stock === "Out of Stock"
+              ? `<button type="button" class="btn btn-primary btn-sm" style="flex:1;" disabled>Currently Out of Stock</button>`
+              : `<button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-qv-add="${p.id}">Add to Cart</button>
+                 <button type="button" class="btn btn-accent btn-sm" style="flex:1;" data-qv-buy="${p.id}">Buy Now</button>`}
           </div>
           <a href="product.html?id=${encodeURIComponent(p.id)}" style="display:block;text-align:center;font-size:0.8rem;color:var(--accent-blue);font-weight:600;margin-top:12px;">View Full Product Details &rarr;</a>
         </div>
@@ -660,12 +666,57 @@
 
   function renderHomeGrids() {
     const bind = (id, list) => { const el = document.getElementById(id); if (el) el.innerHTML = list.map((p) => productCardHTML(p)).join(""); };
+    bind("home-flash-grid", PRODUCTS.filter((p) => p.flashSale).slice(0, 4));
     bind("home-trending-grid", PRODUCTS.filter((p) => p.featured === "trending").slice(0, 4));
     bind("home-deals-grid", PRODUCTS.filter((p) => p.featured === "deals").slice(0, 4));
     bind("home-recommended-grid", PRODUCTS.filter((p) => p.featured === "recommended").slice(0, 4));
     bind("home-bestsellers-grid", PRODUCTS.filter((p) => p.featured === "bestseller").slice(0, 4));
     bind("home-new-arrivals-grid", PRODUCTS.filter((p) => p.featured === "new").slice(0, 4));
+
+    const renderBento = (id, catIds) => {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const items = PRODUCTS.filter((p) => catIds.includes(p.category)).slice(0, 4);
+      box.innerHTML = items.map((p) => `
+        <a href="product.html?id=${encodeURIComponent(p.id)}" class="fk-mini">
+          <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
+          <strong>${p.brand}</strong>
+          <span>${calcDiscountPct(p.price, p.mrp) > 0 ? `Up to ${calcDiscountPct(p.price, p.mrp)}% off` : fmt(p.price)}</span>
+        </a>`).join("");
+    };
+    renderBento("fk-bento-electronics", ["smartphones", "laptops", "cameras", "gaming"]);
+    renderBento("fk-bento-beauty", ["beauty", "personal-care"]);
+    renderBento("fk-bento-home", ["appliances", "furniture", "kitchen", "sports"]);
+
     renderRecentSection("home-recent-root");
+    initFlashTimer();
+  }
+
+  function initFlashTimer() {
+    const el = document.getElementById("flash-countdown");
+    if (!el) return;
+    let secs = 4 * 3600 + 22 * 60 + 18;
+    const tick = () => {
+      const h = String(Math.floor(secs / 3600)).padStart(2, "0");
+      const m = String(Math.floor((secs % 3600) / 60)).padStart(2, "0");
+      const s = String(secs % 60).padStart(2, "0");
+      el.textContent = `${h}h : ${m}m : ${s}s`;
+      secs = secs > 0 ? secs - 1 : 4 * 3600;
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  function checkPinDeliverability(pin, productId) {
+    const clean = (pin || "").trim();
+    if (!/^[1-9][0-9]{5}$/.test(clean)) return { ok: false, msg: "Please enter a valid 6-digit Indian PIN code." };
+    const restrictedPrefixes = ["79", "19", "403", "744", "17", "18"];
+    const sum = (clean + productId).split("").reduce((a, ch) => a + ch.charCodeAt(0), 0);
+    if (restrictedPrefixes.some((pf) => clean.startsWith(pf)) || sum % 5 === 0) {
+      return { ok: false, msg: `Currently not deliverable to PIN ${clean}. Try another address or nearby hub.` };
+    }
+    const metro = ["11", "40", "56", "50", "60", "70", "30", "38", "41", "12", "20"].some((pf) => clean.startsWith(pf));
+    return { ok: true, msg: metro ? `Express delivery available to ${clean} — Arrives in 1–2 days.` : `Standard delivery available to ${clean} — Arrives in 3–5 days.` };
   }
 
   function renderCategoriesPage() {
@@ -761,11 +812,22 @@
           <label for="pdp-qty">Quantity</label>
           <select id="pdp-qty" class="qty-select"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
-          <button type="button" class="btn btn-primary" style="flex:1;min-width:140px;" data-pdp-add="${p.id}">Add to Cart</button>
-          <button type="button" class="btn btn-accent" style="flex:1;min-width:140px;" data-pdp-buy="${p.id}">Buy Now &rarr;</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          ${p.stock === "Out of Stock"
+            ? `<button type="button" class="btn btn-primary" style="flex:1;min-width:140px;" disabled>Currently Out of Stock</button>`
+            : `<button type="button" class="btn btn-primary" style="flex:1;min-width:140px;" data-pdp-add="${p.id}">Add to Cart</button>
+               <button type="button" class="btn btn-accent" style="flex:1;min-width:140px;" data-pdp-buy="${p.id}">Buy Now &rarr;</button>`}
           <button type="button" class="wish-label ${wish ? "is-active" : ""}" style="position:static;width:44px;height:44px;" data-wish-btn="${p.id}">${wish ? "&#9829;" : "&#9825;"}</button>
           <button type="button" class="btn btn-glass btn-sm" data-compare-btn="${p.id}">&#8646; Compare</button>
+        </div>
+
+        <div class="pin-checker">
+          <div style="font-size:0.8rem;font-weight:700;margin-bottom:6px;">&#128205; Check Delivery Availability</div>
+          <form id="pdp-pin-form" style="display:flex;gap:8px;">
+            <input id="pdp-pin-input" class="input" type="text" maxlength="6" placeholder="Enter 6-digit PIN (e.g. 560038)" style="padding:8px 12px;font-size:0.82rem;" />
+            <button type="submit" class="btn btn-primary btn-sm">Check</button>
+          </form>
+          <div id="pdp-pin-result" class="pin-status"></div>
         </div>
         <details class="pdp-accordion" open><summary>Technical Specifications</summary><div class="pdp-accordion-body">${specRows ? `<table class="spec-table" style="margin-top:0;">${specRows}</table>` : `<p>Standard retail specification.</p>`}</div></details>
         <details class="pdp-accordion"><summary>Dimensions, In the Box &amp; Compatibility</summary><div class="pdp-accordion-body"><p><strong>Dimensions:</strong> ${p.dimensions}</p><p><strong>In the box:</strong> ${(p.boxContents || []).join(", ")}</p><p><strong>Compatibility:</strong> ${p.compatibility}</p></div></details>
@@ -774,6 +836,13 @@
       </div>`;
 
     activePDPSelection = mountVariantConfigurator(document.getElementById("pdp-variant-scope"), p, { mainImgId: "pdp-main-img" });
+    document.getElementById("pdp-pin-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("pdp-pin-input")?.value || "";
+      const res = checkPinDeliverability(val, p.id);
+      const out = document.getElementById("pdp-pin-result");
+      if (out) { out.className = `pin-status ${res.ok ? "ok" : "bad"}`; out.textContent = res.msg; }
+    });
     const similar = PRODUCTS.filter((i) => i.category === p.category && i.id !== p.id).slice(0, 4);
     const simEl = document.getElementById("pdp-similar-grid");
     if (simEl) simEl.innerHTML = (similar.length ? similar : PRODUCTS.slice(0, 4)).map((x) => productCardHTML(x)).join("");
