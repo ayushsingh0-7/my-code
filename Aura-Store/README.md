@@ -1,16 +1,17 @@
-# Aura Store — Modern E-Commerce Platform
+# Aura Store — Lilac Glassmorphic E-Commerce Platform
 
 Live URL: https://ayushsingh0-7.github.io/my-code/Aura-Store/
 
-## Features
-- **20 Interactive Product Categories** (`categories.html?cat=<slug>`): Focused single-category view switcher with hero banner, product count, sort selector, and URL sync — plus an `All` view.
-- **74 Products in Indian Rupees (`₹`)** (`js/catalog.js`): Single source of truth with real commercial names, specifications, variants, warranty info, dimensions, and real product photography across smartphones, laptops, tablets, wearables, audio, cameras, gaming, TVs, footwear, bags, appliances, furniture, kitchen, sports, toys & gaming, and personal care.
-- **Fixed Product Galleries & Per-Colour Finish Previews**: Removed unrelated accessory mixes from phone/laptop galleries and added distinct per-colour finish backdrops and filter previews for colour swatches.
-- **Interactive Variants**: Selectable colour swatches (with unavailable states disabled), storage/RAM/SSD/size/strap configurations with live INR price & SKU deltas, and optional coverage plans.
-- **Apply Coupon Section**: Available in both the slide-over Cart Drawer and `cart.html`, supporting `AURA10` (10% off), `FESTIVE500` (₹500 off above ₹5,000), and `WELCOME15` (15% off above ₹25,000) with quick-apply chips.
-- **Smart Search & Filters (`search.html`)**: Live `"Showing results for ..."` banner, highlighted matches, removable active filter chips, max price range slider, quick price pills, multi-select brand checkboxes, minimum discount `% OFF` pills, rating filter, stock toggle, and sorting.
-- **Flipkart-Inspired Account Dashboard (`account.html`)**: Sidebar navigation for Profile Information, Manage Addresses, My Orders & Tracking, PAN / GST Information, Gift Cards, Saved UPI, Saved Cards, My Coupons, Wishlist, Recently Viewed, Notifications, Reviews, and Login / Register / Forgot Password.
-- **Refined 3D Animations & Mobile Dock**: Restrained perspective tilt + layered `translateZ` elevation without distracting hover glare sweeps, staggered card reveals, back-to-top button, comparison modal (up to 3 products), and responsive mobile bottom navigation dock.
+## Latest Upgrades
+- **Cohesive Purple & Lilac SaaS Glass Theme**: Soft lavender mesh background, royal violet/orchid gradients, deep plum-indigo contrast banners, ambient lilac orbs, and smooth 3D perspective card tilt with zero distracting hover glare sweeps.
+- **Real Downloaded Per-Colour Product Photos (`assets/images/variants/`)**: Genuine separate photos downloaded locally for each colour — zero fake CSS hue/tint filters:
+  - **Apple iPhone 17 Pro / 17:** Cosmic Orange (`iphone-orange.jpg`), Black Titanium (`iphone-black.jpg`), White Titanium (`iphone-white.jpg`), Desert Titanium (`iphone-desert.png`).
+  - **Samsung Galaxy S25 Ultra:** Titanium Silverblue (`s25-silverblue.jpg`), Titanium Gray (`s25-gray.jpg`), Titanium Black (`s25-black.jpg`).
+  - **Apple MacBook Air 13" M4:** Midnight (`macbook-midnight.jpg`), Starlight (`macbook-starlight.jpg`), Silver (`macbook-silver.jpg`).
+  - **Google Pixel 9 Pro:** Porcelain (`pixel-9-pro.jpg`), Hazel (`pixel-back.jpg`).
+- **Out-of-Stock, Low Stock & PIN-Code Deliverability Checker**: Selected products display `Out of Stock` (disabled button) or `Only 2 left`, and `product.html` includes a live 6-digit Indian PIN deliverability checker (metro vs. restricted/undeliverable PINs).
+- **Flipkart-Inspired SaaS Homepage**: Quick-category icon strip below the navbar, **Flash Sales** banner with live countdown timer and `% claimed` progress bars, **3-column SaaS Bento Deal Showcase**, Trending, Best Sellers, New Arrivals, Deals, Picked for You, Featured Brands, and Recently Viewed.
+- **All 20 Categories (74 Products in INR `₹`)**: Interactive category switcher, Apply Coupon widget (`AURA10`, `FESTIVE500`, `WELCOME15`), smart search & filters with removable chips, and Flipkart-style Account Dashboard.
 
-## Running Locally
-Open `index.html` in any modern browser or serve with a static server (`npx serve .`).
+## Architecture Note
+`Aura-Store` uses HTML5, CSS3, and the existing vanilla JavaScript engine (`js/catalog.js`, `js/app.js`) that powers persistent `localStorage` cart, wishlist, variant switching, PIN checking, search filtering, and coupons.
