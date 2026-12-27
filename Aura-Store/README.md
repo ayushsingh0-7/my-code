@@ -1,44 +1,16 @@
-# Aura Store — Complete Modern E-Commerce Platform
+# Aura Store — Modern E-Commerce Platform
 
-A responsive, glassmorphic e-commerce storefront with **20 complete product categories**, **66 products priced in Indian Rupees (`₹`)**, persistent **`localStorage` shopping cart & wishlist**, **working Quick View modals**, **dynamic product detail pages**, and **live search & multi-filter discovery**.
+Live URL: https://ayushsingh0-7.github.io/my-code/Aura-Store/
 
-## Source & Backup
-- **Live project:** `C:\Users\curio\.gemini\antigravity\scratch\veloce-store`
-- **Original backup:** `C:\Users\curio\.gemini\antigravity\scratch\veloce-store-backup`
+## Features
+- **20 Interactive Product Categories** (`categories.html?cat=<slug>`): Focused single-category view switcher with hero banner, product count, sort selector, and URL sync — plus an `All` view.
+- **74 Products in Indian Rupees (`₹`)** (`js/catalog.js`): Single source of truth with real commercial names, specifications, variants, warranty info, dimensions, and real product photography across smartphones, laptops, tablets, wearables, audio, cameras, gaming, TVs, footwear, bags, appliances, furniture, kitchen, sports, toys & gaming, and personal care.
+- **Fixed Product Galleries & Per-Colour Finish Previews**: Removed unrelated accessory mixes from phone/laptop galleries and added distinct per-colour finish backdrops and filter previews for colour swatches.
+- **Interactive Variants**: Selectable colour swatches (with unavailable states disabled), storage/RAM/SSD/size/strap configurations with live INR price & SKU deltas, and optional coverage plans.
+- **Apply Coupon Section**: Available in both the slide-over Cart Drawer and `cart.html`, supporting `AURA10` (10% off), `FESTIVE500` (₹500 off above ₹5,000), and `WELCOME15` (15% off above ₹25,000) with quick-apply chips.
+- **Smart Search & Filters (`search.html`)**: Live `"Showing results for ..."` banner, highlighted matches, removable active filter chips, max price range slider, quick price pills, multi-select brand checkboxes, minimum discount `% OFF` pills, rating filter, stock toggle, and sorting.
+- **Flipkart-Inspired Account Dashboard (`account.html`)**: Sidebar navigation for Profile Information, Manage Addresses, My Orders & Tracking, PAN / GST Information, Gift Cards, Saved UPI, Saved Cards, My Coupons, Wishlist, Recently Viewed, Notifications, Reviews, and Login / Register / Forgot Password.
+- **Refined 3D Animations & Mobile Dock**: Restrained perspective tilt + layered `translateZ` elevation without distracting hover glare sweeps, staggered card reveals, back-to-top button, comparison modal (up to 3 products), and responsive mobile bottom navigation dock.
 
-## Key Fixes & Features
-- **Single Source of Truth (`js/catalog.js`)**: All 20 categories and 66 products share unique IDs, consistent INR prices, specs, variants, delivery info, and image fallbacks (`assets/images/fallback.svg`).
-- **Event Delegation & Propagation Control (`js/app.js`)**: Clicking **Add to Cart**, **Wishlist**, **Quick View**, **+ / -**, or **Remove** never accidentally triggers product card navigation or page jumps.
-- **Persistent Cart (`localStorage`)**: Add multiple products, increase/decrease quantity, remove individual items in place without navigating back, apply demo coupon `AURA10`, and persist cart state across page navigation and refreshes.
-- **Persistent Wishlist (`localStorage`)**: Live header counter across all pages and saved items panel in `account.html#wishlist`.
-- **Search & Smart Filters (`search.html`)**: Live header suggestions, full-text search, Category/Brand/Price/Rating filters, Sorting, empty-search handling, and Clear All.
-- **All 20 Categories Completed (`categories.html`)**: Including Fashion & Clothing, Footwear, Bags & Accessories, Beauty & Skincare (Cetaphil, CeraVe, Minimalist, The Ordinary, Neutrogena, Dot & Key, Nivea, Plum), Home Appliances, Furniture & Decor, Kitchen Appliances, Sports & Fitness, Books & Stationery, Toys & Gaming, Automotive Accessories, and Personal Care.
-- **Deployment Ready**: Includes `netlify.toml`, `vercel.json`, `.nojekyll`, and `.gitignore`.
-
-## Deploy for Free (HTTPS)
-
-### Option 1: Netlify Drop (Fastest — Zero CLI Needed)
-1. Go to https://app.netlify.com/drop
-2. Drag and drop the `veloce-store` folder (`C:\Users\curio\.gemini\antigravity\scratch\veloce-store`).
-3. Netlify immediately gives you a live free `https://*.netlify.app` URL.
-
-### Option 2: GitHub Pages
-1. Create a new empty repository on GitHub.
-2. Inside `veloce-store`, run:
-   ```powershell
-   git init
-   git add .
-   git commit -m "Deploy Aura Store"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<repo-name>.git
-   git push -u origin main
-   ```
-3. In the GitHub repo, open **Settings → Pages → Source: Deploy from a branch (`main` / `/root`)**.
-4. Your site goes live at `https://<your-username>.github.io/<repo-name>/`.
-
-### Option 3: Vercel Hobby / Cloudflare Pages
-Import the GitHub repository into https://vercel.com or https://pages.cloudflare.com with Framework Preset = **Other** and Output Directory = `.`.
-
-## Honest Limitations
-- Authentication (`account.html`), password reset, coupon `AURA10`, checkout confirmation, and demo review layouts are client-side demonstrations without a connected backend database or payment gateway.
-- Non-photo categories (09–14, 16–20) use clean minimalist generated SVG artwork rather than unrelated photos; hardware categories use local studio renders (`assets/images/*.jpg`) plus verified Wikimedia Commons links (`PlayStation 5`, `DualSense Edge`, `Samsung TV`, `Lenovo IdeaPad`).
+## Running Locally
+Open `index.html` in any modern browser or serve with a static server (`npx serve .`).
