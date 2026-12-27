@@ -1390,10 +1390,10 @@ window.formatINR = function (num) {
   const VARIANT_OVERRIDES = {
     "iphone-17-pro": {
       colorOptions: [
-        { name: "Natural Titanium", hex: "#b8b2a6", filter: "none", image: "assets/images/iphone-16-pro.jpg", available: true },
-        { name: "Black Titanium", hex: "#1f2429", filter: "brightness(0.72) contrast(1.12)", image: "assets/images/iphone-16-pro.jpg", available: true },
-        { name: "White Titanium", hex: "#f1f3f5", filter: "brightness(1.1) saturate(0.45)", image: "assets/images/iphone-16-pro.jpg", available: true },
-        { name: "Desert Titanium", hex: "#c7a483", filter: "sepia(0.28) saturate(1.15)", image: "assets/images/iphone-16-pro.jpg", available: false }
+        { name: "Cosmic Orange", hex: "#e87032", filter: "none", image: "assets/images/variants/iphone-orange.jpg", available: true },
+        { name: "Black Titanium", hex: "#1f2429", filter: "none", image: "assets/images/variants/iphone-black.jpg", available: true },
+        { name: "White Titanium", hex: "#f1f3f5", filter: "none", image: "assets/images/variants/iphone-white.jpg", available: true },
+        { name: "Desert Titanium", hex: "#c7a483", filter: "none", image: "assets/images/variants/iphone-desert.png", available: true }
       ],
       optionLabel: "Storage",
       options: [
@@ -1413,10 +1413,9 @@ window.formatINR = function (num) {
     },
     "galaxy-s25-ultra": {
       colorOptions: [
-        { name: "Titanium Silverblue", hex: "#9cb0c4", filter: "none", image: "assets/images/galaxy-s25-ultra.jpg", available: true },
-        { name: "Titanium Gray", hex: "#7e8288", filter: "saturate(0.35) brightness(0.95)", image: "assets/images/galaxy-s25-ultra.jpg", available: true },
-        { name: "Titanium Black", hex: "#1b1f24", filter: "brightness(0.7) contrast(1.15)", image: "assets/images/galaxy-s25-ultra.jpg", available: true },
-        { name: "Titanium Whitesilver", hex: "#e5e9ee", filter: "brightness(1.1) saturate(0.3)", image: "assets/images/galaxy-s25-ultra.jpg", available: false }
+        { name: "Titanium Silverblue", hex: "#9cb0c4", filter: "none", image: "assets/images/variants/s25-silverblue.jpg", available: true },
+        { name: "Titanium Gray", hex: "#7e8288", filter: "none", image: "assets/images/variants/s25-gray.jpg", available: true },
+        { name: "Titanium Black", hex: "#1b1f24", filter: "none", image: "assets/images/variants/s25-black.jpg", available: true }
       ],
       optionLabel: "RAM & Storage",
       options: [
@@ -1437,9 +1436,7 @@ window.formatINR = function (num) {
     "pixel-9-pro": {
       colorOptions: [
         { name: "Porcelain", hex: "#eeeae2", filter: "none", image: "assets/images/pixel-9-pro.jpg", available: true },
-        { name: "Hazel", hex: "#8e938a", filter: "hue-rotate(15deg) brightness(0.92)", image: "assets/images/pixel-9-pro.jpg", available: true },
-        { name: "Rose Quartz", hex: "#e4c2c6", filter: "sepia(0.25) hue-rotate(-25deg)", image: "assets/images/pixel-9-pro.jpg", available: true },
-        { name: "Obsidian", hex: "#1f2328", filter: "brightness(0.68) contrast(1.15)", image: "assets/images/pixel-9-pro.jpg", available: true }
+        { name: "Hazel", hex: "#8e938a", filter: "none", image: "assets/images/variants/pixel-back.jpg", available: true }
       ],
       optionLabel: "Storage",
       options: [
@@ -1455,10 +1452,9 @@ window.formatINR = function (num) {
     },
     "iphone-17": {
       colorOptions: [
-        { name: "Black", hex: "#171a1f", filter: "brightness(0.74) contrast(1.12)", image: "assets/images/iphone-16-pro.jpg", available: true },
-        { name: "Ultramarine", hex: "#4a6fa5", filter: "hue-rotate(190deg) saturate(1.2)", image: "assets/images/iphone-16-pro.jpg", available: true },
-        { name: "Teal", hex: "#4d8b8c", filter: "hue-rotate(150deg) saturate(1.1)", image: "assets/images/iphone-16-pro.jpg", available: true },
-        { name: "White", hex: "#f4f5f7", filter: "brightness(1.1) saturate(0.35)", image: "assets/images/iphone-16-pro.jpg", available: true }
+        { name: "Cosmic Orange", hex: "#e87032", filter: "none", image: "assets/images/variants/iphone-orange.jpg", available: true },
+        { name: "Black", hex: "#171a1f", filter: "none", image: "assets/images/variants/iphone-black.jpg", available: true },
+        { name: "White", hex: "#f4f5f7", filter: "none", image: "assets/images/variants/iphone-white.jpg", available: true }
       ],
       optionLabel: "Storage",
       options: [
@@ -1494,10 +1490,9 @@ window.formatINR = function (num) {
     },
     "macbook-air-m4": {
       colorOptions: [
-        { name: "Midnight", hex: "#1c2434", filter: "none", image: "assets/images/macbook-pro-m4.jpg", available: true },
-        { name: "Starlight", hex: "#e5dec9", filter: "brightness(1.12) sepia(0.2)", image: "assets/images/macbook-pro-m4.jpg", available: true },
-        { name: "Silver", hex: "#d8dce1", filter: "brightness(1.15) saturate(0.2)", image: "assets/images/macbook-pro-m4.jpg", available: true },
-        { name: "Sky Blue", hex: "#a9c5db", filter: "brightness(1.08) hue-rotate(10deg)", image: "assets/images/macbook-pro-m4.jpg", available: true }
+        { name: "Midnight", hex: "#1c2434", filter: "none", image: "assets/images/variants/macbook-midnight.jpg", available: true },
+        { name: "Starlight", hex: "#e5dec9", filter: "none", image: "assets/images/variants/macbook-starlight.jpg", available: true },
+        { name: "Silver", hex: "#d8dce1", filter: "none", image: "assets/images/variants/macbook-silver.jpg", available: true }
       ],
       optionLabel: "Chip / Memory / SSD",
       options: [
@@ -1549,9 +1544,7 @@ window.formatINR = function (num) {
     },
     "sony-wh1000xm5": {
       colorOptions: [
-        { name: "Black", hex: "#111827", filter: "none", image: "assets/images/sony-wh1000xm5.jpg", available: true },
-        { name: "Platinum Silver", hex: "#d6d3d1", filter: "brightness(1.22) saturate(0.2)", image: "assets/images/sony-wh1000xm5.jpg", available: true },
-        { name: "Midnight Blue", hex: "#1e3a5f", filter: "hue-rotate(190deg) saturate(1.2)", image: "assets/images/sony-wh1000xm5.jpg", available: true }
+        { name: "Black", hex: "#111827", filter: "none", image: "assets/images/sony-wh1000xm5.jpg", available: true }
       ]
     },
     "airpods-pro-2": {
@@ -1567,6 +1560,24 @@ window.formatINR = function (num) {
   };
 
   window.AURA_PRODUCTS.forEach((p) => {
+    const outOfStockIds = new Set(["xbox-series-x", "motorola-edge-60-pro", "dualsense-edge", "samsung-odyssey-g7", "adidas-ultraboost-5"]);
+    const lowStockIds = new Set(["sony-alpha-a7-iv", "asus-rog-zephyrus", "iphone-17-pro"]);
+    const flashMap = {
+      "airpods-pro-2": 82,
+      "sony-wh1000xm5": 74,
+      "galaxy-watch-ultra": 68,
+      "jbl-charge-5": 91
+    };
+    if (outOfStockIds.has(p.id)) p.stock = "Out of Stock";
+    else if (lowStockIds.has(p.id)) p.stock = "Only 2 left";
+    if (flashMap[p.id]) {
+      p.flashSale = true;
+      p.flashClaimed = flashMap[p.id];
+    }
+    if (p.id === "iphone-17-pro") p.image = "assets/images/variants/iphone-orange.jpg";
+    if (p.id === "galaxy-s25-ultra") p.image = "assets/images/variants/s25-silverblue.jpg";
+    if (p.id === "macbook-air-m4") p.image = "assets/images/variants/macbook-silver.jpg";
+
     const ov = VARIANT_OVERRIDES[p.id] || {};
     if (ov.colorOptions) p.colorOptions = ov.colorOptions;
     else if (!p.colorOptions) {
