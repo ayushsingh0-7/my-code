@@ -2064,41 +2064,59 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
   --ry: 0deg;
 }
 
-/* Dynamic Light Reflection Sweep on Hover */
-.product-card::after,
-.hero-card::after {
-  content: "";
-  position: absolute;
-  inset: -40%;
-  background: linear-gradient(
-    115deg,
-    transparent 36%,
-    rgba(255, 255, 255, 0.42) 50%,
-    transparent 64%
-  );
-  transform: translateX(-85%) rotate(8deg);
-  pointer-events: none;
-  transition: transform 0.78s var(--ease-spring);
-  z-index: 3;
-}
-
-.product-card:hover::after,
-.hero-card:hover::after {
-  transform: translateX(85%) rotate(8deg);
-}
-
+/* Restrained, ultra-smooth 3D lift & shadow depth (no shiny glare sweep) */
 .product-card:hover {
-  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-8px) scale(1.015);
-  box-shadow: var(--glow-card), 0 26px 52px rgba(15, 23, 42, 0.12);
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px) scale(1.012);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(94, 92, 230, 0.22);
+  border-color: rgba(94, 92, 230, 0.28);
 }
 
 .product-card .card-media {
-  transform: translateZ(14px);
+  transform: translateZ(16px);
+  transition: transform 0.42s var(--ease-spring), box-shadow 0.42s var(--ease-spring);
+}
+
+.product-card:hover .card-media {
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
 }
 
 .product-card:hover .card-media img {
-  transform: scale(1.07) translateZ(18px);
+  transform: scale(1.055) translateZ(20px);
 }
+
+.product-card .card-badge,
+.product-card .wish-label,
+.product-card .compare-chip {
+  transform: translateZ(28px);
+}
+
+.hero-card:hover {
+  transform: perspective(1100px) translateY(-5px) translateZ(8px);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(94, 92, 230, 0.2);
+}
+
+/* Smooth staggered card reveal animation */
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.product-grid .product-card {
+  animation: cardReveal 0.46s var(--ease-spring) both;
+}
+.product-grid .product-card:nth-child(2) { animation-delay: 0.04s; }
+.product-grid .product-card:nth-child(3) { animation-delay: 0.08s; }
+.product-grid .product-card:nth-child(4) { animation-delay: 0.12s; }
+.product-grid .product-card:nth-child(5) { animation-delay: 0.16s; }
+.product-grid .product-card:nth-child(6) { animation-delay: 0.20s; }
+.product-grid .product-card:nth-child(7) { animation-delay: 0.24s; }
+.product-grid .product-card:nth-child(8) { animation-delay: 0.28s; }
 
 /* 3D Modal Entrance */
 .modal-overlay {
