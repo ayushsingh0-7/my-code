@@ -73,6 +73,46 @@
     });
   }
 
+  function bindFreeNewsletterEndpoint() {
+    var form = document.getElementById("newsletter-form");
+    if (!form) return;
+    var endpoint = FUNCTIONS_BASE ? FUNCTIONS_BASE + "/subscribeNewsletter" : "/api/newsletter";
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var emailInput = form.querySelector('input[type="email"]');
+      var consentEl = document.getElementById("newsletter-consent");
+      var btn = form.querySelector('button[type="submit"]');
+      var msg = form.querySelector(".auth-msg");
+      var email = String(emailInput && emailInput.value || "").trim().toLowerCase();
+      if (!consentEl || !consentEl.checked) {
+        showMsg(msg, "err", "Please tick the consent box to receive promotional emails.");
+        return;
+      }
+      btn.disabled = true;
+      var prev = btn.textContent;
+      btn.textContent = "Subscribing...";
+      try {
+        var res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email, consentGiven: true })
+        });
+        var data = await res.json();
+        if (res.ok) {
+          showMsg(msg, "ok", data.message || "Confirmation email sent. Check your inbox!");
+          form.reset();
+        } else {
+          showMsg(msg, "err", data.error || "Could not complete subscription.");
+        }
+      } catch {
+        showMsg(msg, "err", "Unable to reach the subscription service right now.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prev;
+      }
+    });
+  }
+
   function showSubscriptionBannerFromUrl() {
     var params = new URLSearchParams(window.location.search);
     var subState = params.get("subscription");
@@ -87,8 +127,8 @@
     showSubscriptionBannerFromUrl();
 
     if (!CONFIGURED) {
-      bindUnconfiguredNewsletter();
       bindUnconfiguredAuth();
+      bindFreeNewsletterEndpoint();
       return;
     }
 
@@ -141,7 +181,8 @@
         var prevLabel = btn.textContent;
         btn.textContent = "Subscribing...";
         try {
-          var res = await fetch(FUNCTIONS_BASE + "/subscribeNewsletter", {
+          var targetEndpoint = FUNCTIONS_BASE ? FUNCTIONS_BASE + "/subscribeNewsletter" : "/api/newsletter";
+          var res = await fetch(targetEndpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email: email, consentGiven: true })
