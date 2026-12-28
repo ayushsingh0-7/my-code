@@ -1,0 +1,17 @@
+{
+  "name": "aura-store-firebase-functions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firebase Cloud Functions v2 for Aura Store — Auth RBAC, Newsletter Subscriptions, Double Opt-In & Promotional Email Delivery",
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "scripts": {
+    "check": "node --check index.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.1.0",
+    "firebase-functions": "^6.3.2"
+  }
+}
