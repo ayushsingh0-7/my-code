@@ -59,7 +59,6 @@
           <div class="account-nav-group">
             <div class="account-nav-title">Payments</div>
             <button type="button" class="account-nav-btn" data-acc-tab="giftcards"><span>&#127873; Gift Cards</span><span>&rsaquo;</span></button>
-            <button type="button" class="account-nav-btn" data-acc-tab="upi"><span>&#9889; Saved UPI</span><span>&rsaquo;</span></button>
             <button type="button" class="account-nav-btn" data-acc-tab="cards"><span>&#128179; Saved Cards</span><span>&rsaquo;</span></button>
           </div>
 
@@ -161,16 +160,11 @@
           <div id="account-recent-root"></div>
         </div>
 
-        <!-- Gift Cards / UPI / Cards / Notifications / Reviews -->
+        <!-- Gift Cards / Cards / Notifications / Reviews -->
         <div class="account-pane" data-acc-pane="giftcards">
           <h2 style="font-size:1.35rem;font-weight:800;margin-bottom:10px;">Gift Cards</h2>
           <p style="font-size:0.86rem;color:var(--ink-secondary);margin-bottom:14px;">Aura Wallet Balance: <strong>&#8377;0</strong></p>
           <form data-demo-auth-form data-success-msg="Gift card code validated. Live wallet redemption requires a backend."><div class="auth-msg"></div><div style="display:flex;gap:10px;max-width:420px;"><input class="input" type="text" placeholder="Enter 16-digit Gift Card code" required /><button type="submit" class="btn btn-primary btn-sm">Redeem</button></div></form>
-        </div>
-
-        <div class="account-pane" data-acc-pane="upi">
-          <h2 style="font-size:1.35rem;font-weight:800;margin-bottom:10px;">Saved UPI IDs</h2>
-          <p style="font-size:0.84rem;color:var(--ink-secondary);">No saved UPI IDs yet. Enter a UPI ID during checkout for instant payment options.</p>
         </div>
 
         <div class="account-pane" data-acc-pane="cards">

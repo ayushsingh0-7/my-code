@@ -1141,7 +1141,7 @@
     if (ordEl) {
       const orders = readJSON(ORDERS_KEY, []);
       ordEl.innerHTML = orders.length
-        ? orders.map((o) => `<div class="review-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;"><div><strong>#${o.ref}</strong><div style="font-size:0.8rem;color:var(--ink-secondary);">${o.date} &bull; ${o.count} item${o.count > 1 ? "s" : ""}${o.paymentStatus ? ` &bull; ${o.paymentStatus}` : ""}${o.utr ? ` (UTR: ${esc(o.utr)})` : ""}</div></div><strong>${fmt(o.total)}</strong></div>`).join("")
+        ? orders.map((o) => `<div class="review-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;"><div><strong>#${esc(o.ref)}</strong><div style="font-size:0.8rem;color:var(--ink-secondary);">${esc(o.date)} &bull; ${Number(o.count || 0)} item${o.count > 1 ? "s" : ""}${o.paymentStatus ? ` &bull; ${esc(o.paymentStatus)}` : ""}</div></div><strong>${fmt(o.total)}</strong></div>`).join("")
         : `<p style="font-size:0.86rem;color:var(--ink-secondary);">No orders placed yet in this browser.</p>`;
     }
   }

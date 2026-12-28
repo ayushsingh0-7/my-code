@@ -7,10 +7,6 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body id="top">
-  <input class="state-input" type="radio" name="pay" id="pay-upi" checked />
-  <input class="state-input" type="radio" name="pay" id="pay-card" />
-  <input class="state-input" type="radio" name="pay" id="pay-nb" />
-  <input class="state-input" type="radio" name="pay" id="pay-cod" />
   <input class="state-input" type="checkbox" id="nav-toggle" />
 
   <header class="site-header">
@@ -58,16 +54,16 @@
           </div>
 
           <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:12px;">Payment Method (Razorpay Secure Checkout)</h3>
-          <div class="upi-pay-box" id="razorpay-checkout-box">
-            <div class="upi-pay-head">
+          <div class="checkout-gateway-box" id="razorpay-checkout-box">
+            <div class="checkout-gateway-head">
               <div>
-                <strong style="font-size:0.92rem;">UPI, Cards, Net Banking &amp; Wallets</strong>
-                <div style="font-size:0.78rem;color:var(--ink-secondary);margin-top:2px;">Processed securely via Razorpay server-side order creation &amp; signature verification</div>
+                <strong style="font-size:0.94rem;">Cards, Net Banking &amp; Wallets</strong>
+                <div style="font-size:0.8rem;color:var(--ink-secondary);margin-top:3px;">Processed securely via Razorpay server-side order creation &amp; signature verification</div>
               </div>
               <span class="pill-tag">Gateway Pending Setup</span>
             </div>
-            <p style="font-size:0.78rem;color:var(--ink-muted);line-height:1.5;">
-              Direct manual UPI transfers and unverified UTR entries have been disabled for security. Configure Supabase Edge Function secrets (<code>RAZORPAY_KEY_ID</code>, <code>RAZORPAY_KEY_SECRET</code>, <code>RAZORPAY_WEBHOOK_SECRET</code>) to enable live checkout. No card details or CVVs are ever stored on Aura Store.
+            <p style="font-size:0.8rem;color:var(--ink-muted);line-height:1.55;">
+              Connect your Supabase Edge Function secrets (<code>RAZORPAY_KEY_ID</code>, <code>RAZORPAY_KEY_SECRET</code>, <code>RAZORPAY_WEBHOOK_SECRET</code>) to enable live checkout. No card numbers or CVVs are ever stored on Aura Store.
             </p>
           </div>
         </section>
