@@ -3196,3 +3196,162 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
 .product-card .card-media {
   background: #ffffff;
 }
+
+
+/* ==========================================================================
+   17. SMOOTH LOADING ENTRANCE & OFFLINE SUPPORT OVERLAY
+   ========================================================================== */
+#aura-load-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ink-primary) 0%, var(--accent-blue) 60%, var(--accent-cyan) 100%);
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 1;
+  animation: auraLoadProgress 0.9s var(--ease-spring) forwards;
+  transition: opacity 0.35s ease;
+}
+
+#aura-load-bar.is-done {
+  width: 100%;
+  opacity: 0;
+}
+
+@keyframes auraLoadProgress {
+  0% { width: 0%; }
+  45% { width: 58%; }
+  85% { width: 88%; }
+  100% { width: 96%; }
+}
+
+@keyframes auraPageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main {
+  animation: auraPageReveal 0.45s var(--ease-spring) both;
+}
+
+main section:nth-of-type(2) {
+  animation: auraPageReveal 0.52s var(--ease-spring) 0.04s both;
+}
+
+main section:nth-of-type(3) {
+  animation: auraPageReveal 0.58s var(--ease-spring) 0.08s both;
+}
+
+/* Smooth fade-in for product images once decoded */
+.card-media img,
+.gallery-main img {
+  transition: transform var(--t-mid) var(--ease-spring), opacity 0.32s ease;
+}
+
+/* Offline Support Overlay */
+#aura-offline-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(16, 17, 20, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s var(--ease-spring), visibility 0.28s var(--ease-spring);
+}
+
+#aura-offline-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.offline-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-xl);
+  padding: 28px 26px;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  transform: translateY(12px) scale(0.97);
+  transition: transform 0.32s var(--ease-spring);
+}
+
+#aura-offline-overlay.is-open .offline-card {
+  transform: translateY(0) scale(1);
+}
+
+.offline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.offline-info-box {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 16px;
+  margin: 18px 0;
+  text-align: left;
+  display: grid;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.offline-info-row {
+  display: grid;
+  gap: 2px;
+}
+
+.offline-info-row span {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.offline-info-row a,
+.offline-info-row strong {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.footer-support-meta {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+  margin-top: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #aura-load-bar,
+  main,
+  main section {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

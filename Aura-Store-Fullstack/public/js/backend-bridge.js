@@ -1,6 +1,15 @@
-/* Aura Store Fullstack Bridge — Firebase Auth (Google, Microsoft, Email) + Supabase + UPI ([REMOVED-UPI]) */
+/* Aura Store Fullstack Bridge — Hardened XSS escaping, Firebase Auth (Google/Microsoft/Email), Supabase & UPI */
 (function () {
   "use strict";
+
+  function esc(val) {
+    return String(val == null ? "" : val)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
   async function loadRuntimeConfig() {
     try {
@@ -35,9 +44,11 @@
 
     if (noticeEl) {
       noticeEl.className = "auth-msg ok";
-      noticeEl.innerHTML = `Signed in as <strong>${user.email}</strong> via Firebase Auth &nbsp; <button type="button" id="fb-logout-btn" class="remove-btn" style="font-size:0.75rem;">Sign out</button>`;
+      noticeEl.innerHTML = `Signed in as <strong>${esc(user.email)}</strong> via Firebase Auth &nbsp; <button type="button" id="fb-logout-btn" class="remove-btn" style="font-size:0.75rem;">Sign out</button>`;
       document.getElementById("fb-logout-btn")?.addEventListener("click", async () => {
         await fetch("/auth/logout", { method: "POST", credentials: "same-origin" });
+        const pwInputs = document.querySelectorAll('input[type="password"]');
+        pwInputs.forEach((el) => { el.value = ""; });
         window.location.href = "/account.html";
       });
     }
@@ -60,14 +71,19 @@
       <div class="auth-divider">or continue with email</div>`;
     notice.after(oauthStack);
 
-    // Check existing signed HTTP-only session first
+    // Ensure password inputs advertise proper browser password manager semantics
+    const liPw = document.getElementById("li-pw");
+    const rgPw = document.getElementById("rg-pw");
+    if (liPw) liPw.setAttribute("autocomplete", "current-password");
+    if (rgPw) rgPw.setAttribute("autocomplete", "new-password");
+
     try {
       const meRes = await fetch("/auth/me", { credentials: "same-origin" });
       if (meRes.ok) {
         const me = await meRes.json();
         if (me.user) applySignedInUI(me.user, notice);
       }
-    } catch { /* ignore */ }
+    } catch { /* offline handled by global offline support overlay */ }
 
     if (!cfg?.firebaseConfigured || !cfg.firebase) {
       const warn = (e) => {
@@ -114,7 +130,6 @@
         handlePopup(new authMod.OAuthProvider("microsoft.com"));
       });
 
-      // Wire Email Login, Register, and Forgot Password forms to real Firebase Auth
       const loginForm = authPane.querySelector(".ap-login");
       const regForm = authPane.querySelector(".ap-register");
       const forgotForm = authPane.querySelector(".ap-forgot");
@@ -123,16 +138,18 @@
         e.preventDefault();
         e.stopPropagation();
         const email = document.getElementById("li-em")?.value.trim();
-        const pw = document.getElementById("li-pw")?.value;
+        const pwInput = document.getElementById("li-pw");
+        const pw = pwInput?.value;
         const msg = loginForm.querySelector(".auth-msg");
         try {
           const cred = await authMod.signInWithEmailAndPassword(auth, email, pw);
+          if (pwInput) pwInput.value = "";
           const token = await cred.user.getIdToken();
           const data = await syncFirebaseSession(token, cred.user.displayName || "");
           if (msg) { msg.className = "auth-msg ok"; msg.textContent = `Welcome back, ${email}!`; }
           if (data.user) applySignedInUI(data.user, notice);
         } catch (err) {
-          if (msg) { msg.className = "auth-msg err"; msg.textContent = err.message; }
+          if (msg) { msg.className = "auth-msg err"; msg.textContent = err.message || "Sign-in failed."; }
         }
       }, true);
 
@@ -140,16 +157,18 @@
         e.preventDefault();
         e.stopPropagation();
         const email = document.getElementById("rg-em")?.value.trim();
-        const pw = document.getElementById("rg-pw")?.value;
+        const pwInput = document.getElementById("rg-pw");
+        const pw = pwInput?.value;
         const msg = regForm.querySelector(".auth-msg");
         try {
           const cred = await authMod.createUserWithEmailAndPassword(auth, email, pw);
+          if (pwInput) pwInput.value = "";
           const token = await cred.user.getIdToken();
           const data = await syncFirebaseSession(token, "");
-          if (msg) { msg.className = "auth-msg ok"; msg.textContent = "Account created successfully!"; }
+          if (msg) { msg.className = "auth-msg ok"; msg.textContent = "Account created securely with Firebase Auth!"; }
           if (data.user) applySignedInUI(data.user, notice);
         } catch (err) {
-          if (msg) { msg.className = "auth-msg err"; msg.textContent = err.message; }
+          if (msg) { msg.className = "auth-msg err"; msg.textContent = err.message || "Registration failed."; }
         }
       }, true);
 
@@ -162,7 +181,7 @@
           await authMod.sendPasswordResetEmail(auth, email);
           if (msg) { msg.className = "auth-msg ok"; msg.textContent = `Password reset email sent to ${email}.`; }
         } catch (err) {
-          if (msg) { msg.className = "auth-msg err"; msg.textContent = err.message; }
+          if (msg) { msg.className = "auth-msg err"; msg.textContent = err.message || "Could not send reset email."; }
         }
       }, true);
     } catch (err) {
@@ -212,14 +231,14 @@
 
         qrContainer.innerHTML = `
           <div class="upi-qr-wrap" style="margin-top:8px;">
-            <img src="${data.qrDataUrl}" alt="UPI QR for ${data.order.upiVpa}" class="upi-qr-img" />
+            <img src="${esc(data.qrDataUrl)}" alt="UPI QR for ${esc(data.order.upiVpa)}" class="upi-qr-img" />
             <div style="flex:1;min-width:190px;display:grid;gap:6px;font-size:0.8rem;">
-              <div><strong>Order Ref:</strong> ${data.order.id}</div>
+              <div><strong>Order Ref:</strong> ${esc(data.order.id)}</div>
               <div><strong>Amount:</strong> &#8377;${Number(data.order.amount).toLocaleString("en-IN")}</div>
-              <div><strong>UPI ID:</strong> ${data.order.upiVpa}</div>
+              <div><strong>UPI ID:</strong> ${esc(data.order.upiVpa)}</div>
               <div><strong>Database:</strong> ${data.storage === "supabase" ? "Supabase Postgres" : "Temporary Storage"}</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
-                <a href="${data.order.upiUrl}" class="btn btn-primary btn-sm">Open UPI App</a>
+                <a href="${esc(data.order.upiUrl)}" class="btn btn-primary btn-sm">Open UPI App</a>
                 <button type="button" id="submit-utr-server-btn" class="btn btn-accent btn-sm">Submit UTR</button>
               </div>
               <div id="utr-server-status" style="font-size:0.75rem;color:var(--ink-secondary);"></div>
@@ -244,7 +263,7 @@
           }
         });
       } catch (err) {
-        qrContainer.innerHTML = `<p style="font-size:0.8rem;color:var(--danger);">${err.message}</p>`;
+        qrContainer.innerHTML = `<p style="font-size:0.8rem;color:var(--danger);">${esc(err.message)}</p>`;
       } finally {
         btn.disabled = false;
         btn.textContent = "Regenerate Live UPI QR";

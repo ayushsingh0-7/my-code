@@ -27,6 +27,16 @@
   const ORDERS_KEY = "aura_orders_v1";
   const FALLBACK_IMG = "assets/images/fallback.svg";
 
+  function esc(val) {
+    return String(val == null ? "" : val)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+
   const COUPONS = {
     AURA10: { label: "10% off entire cart", min: 0, calc: (sub) => Math.round(sub * 0.1) },
     FESTIVE500: { label: "Flat ₹500 off above ₹5,000", min: 5000, calc: () => 500 },
@@ -899,10 +909,10 @@
       const sort = sortSel?.value || "popular";
 
       if (sliderVal) sliderVal.textContent = maxPrice >= 250000 ? "Any Price" : `Up to ${fmt(maxPrice)}`;
-      if (heading) heading.innerHTML = qRaw ? `Showing results for “<span class="search-hl">${qRaw}</span>”` : (cat !== "all" && getCategory(cat) ? `${getCategory(cat).icon} ${getCategory(cat).name}` : "Showing all products");
+      if (heading) heading.innerHTML = qRaw ? `Showing results for “<span class="search-hl">${esc(qRaw)}</span>”` : (cat !== "all" && getCategory(cat) ? `${getCategory(cat).icon} ${getCategory(cat).name}` : "Showing all products");
 
       const chips = [];
-      if (qRaw) chips.push({ label: `Search: "${qRaw}"`, action: () => { qInput.value = ""; applyFilters(); } });
+      if (qRaw) chips.push({ label: `Search: "${esc(qRaw)}"`, action: () => { qInput.value = ""; applyFilters(); } });
       if (cat !== "all" && getCategory(cat)) chips.push({ label: `Category: ${getCategory(cat).name}`, action: () => { catSel.value = "all"; applyFilters(); } });
       brands.forEach((b) => chips.push({ label: `Brand: ${b}`, action: () => { const el = document.querySelector(`input[name="sf-brand"][value="${b}"]`); if (el) el.checked = false; applyFilters(); } }));
       if (maxPrice < 250000) chips.push({ label: `Under ${fmt(maxPrice)}`, action: () => { slider.value = 250000; applyFilters(); } });
@@ -933,7 +943,7 @@
       if (countEl) countEl.textContent = `${list.length} product${list.length === 1 ? "" : "s"} match your selection`;
       grid.innerHTML = list.length
         ? list.map((p) => productCardHTML(p, qRaw)).join("")
-        : `<div class="glass-panel" style="grid-column:1/-1;text-align:center;padding:52px 24px;"><div style="font-size:2rem;margin-bottom:8px;">🔍</div><h3>No products found${qRaw ? ` for "${qRaw}"` : ""}</h3><p style="color:var(--ink-secondary);margin:8px 0 18px;">Try broadening your price slider, removing a brand filter, or clearing all filters.</p><button type="button" class="btn btn-primary btn-sm" id="clear-filters-empty">Clear All Filters</button></div>`;
+        : `<div class="glass-panel" style="grid-column:1/-1;text-align:center;padding:52px 24px;"><div style="font-size:2rem;margin-bottom:8px;">🔍</div><h3>No products found${qRaw ? ` for "${esc(qRaw)}"` : ""}</h3><p style="color:var(--ink-secondary);margin:8px 0 18px;">Try broadening your price slider, removing a brand filter, or clearing all filters.</p><button type="button" class="btn btn-primary btn-sm" id="clear-filters-empty">Clear All Filters</button></div>`;
       document.getElementById("clear-filters-empty")?.addEventListener("click", clearFilters);
       syncCompareUI();
     }
@@ -1068,7 +1078,7 @@
       const modal = document.getElementById("order-confirmed");
       const msgEl = document.getElementById("confirmed-order-summary");
       if (msgEl) {
-        msgEl.innerHTML = `Reference <strong>#${ref}</strong> &bull; Total <strong>${fmt(grandTotal)}</strong>.${utr ? `<br />UTR recorded: <strong>${utr}</strong> (pending manual verification).` : `<br />Saved to My Orders. Pay via UPI <strong>${upiVpa}</strong> if not yet completed.`}`;
+        msgEl.innerHTML = `Reference <strong>#${ref}</strong> &bull; Total <strong>${fmt(grandTotal)}</strong>.${utr ? `<br />UTR recorded: <strong>${esc(utr)}</strong> (pending manual verification).` : `<br />Saved to My Orders. Pay via UPI <strong>${upiVpa}</strong> if not yet completed.`}`;
       }
       if (modal) modal.classList.add("is-open");
     });
@@ -1138,7 +1148,7 @@
       const addrs = readJSON(ADDR_KEY, [{ label: "Home", pin: "560038", line: "221B Indiranagar, Bengaluru, Karnataka" }]);
       listEl.innerHTML = addrs.map((a, i) => `
         <div class="review-card" style="display:flex;justify-content:space-between;align-items:start;gap:12px;margin:0;">
-          <div><span class="pill-tag" style="margin-bottom:6px;">${a.label}</span><p style="font-size:0.84rem;color:var(--ink-secondary);">${a.line} &bull; <strong>${a.pin}</strong></p></div>
+          <div><span class="pill-tag" style="margin-bottom:6px;">${esc(a.label)}</span><p style="font-size:0.84rem;color:var(--ink-secondary);">${esc(a.line)} &bull; <strong>${esc(a.pin)}</strong></p></div>
           <button type="button" class="remove-btn" data-del-addr="${i}">Delete</button>
         </div>`).join("");
     };
@@ -1174,7 +1184,7 @@
     if (ordEl) {
       const orders = readJSON(ORDERS_KEY, []);
       ordEl.innerHTML = orders.length
-        ? orders.map((o) => `<div class="review-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;"><div><strong>#${o.ref}</strong><div style="font-size:0.8rem;color:var(--ink-secondary);">${o.date} &bull; ${o.count} item${o.count > 1 ? "s" : ""}${o.paymentStatus ? ` &bull; ${o.paymentStatus}` : ""}${o.utr ? ` (UTR: ${o.utr})` : ""}</div></div><strong>${fmt(o.total)}</strong></div>`).join("")
+        ? orders.map((o) => `<div class="review-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;"><div><strong>#${o.ref}</strong><div style="font-size:0.8rem;color:var(--ink-secondary);">${o.date} &bull; ${o.count} item${o.count > 1 ? "s" : ""}${o.paymentStatus ? ` &bull; ${o.paymentStatus}` : ""}${o.utr ? ` (UTR: ${esc(o.utr)})` : ""}</div></div><strong>${fmt(o.total)}</strong></div>`).join("")
         : `<p style="font-size:0.86rem;color:var(--ink-secondary);">No orders placed yet in this browser.</p>`;
     }
   }
@@ -1234,7 +1244,7 @@
         let html = "";
         if (recent.length) html += `<div class="suggest-label">Recent Searches</div>` + recent.map((t) => `<a href="search.html?q=${encodeURIComponent(t)}" class="suggest-item">${t} <span>Search</span></a>`).join("");
         html += `<div class="suggest-label">${q ? `Matches for "${input.value.trim()}"` : "Popular Products"}</div>` +
-          (matches.length ? matches.map((p) => `<a href="product.html?id=${encodeURIComponent(p.id)}" class="suggest-item">${highlightText(p.name, q)} <span>${fmt(p.price)}</span></a>`).join("") : `<div style="padding:8px 10px;font-size:0.82rem;color:var(--ink-muted);">No matches for "${input.value}"</div>`);
+          (matches.length ? matches.map((p) => `<a href="product.html?id=${encodeURIComponent(p.id)}" class="suggest-item">${highlightText(p.name, q)} <span>${fmt(p.price)}</span></a>`).join("") : `<div style="padding:8px 10px;font-size:0.82rem;color:var(--ink-muted);">No matches for "${esc(input.value)}"</div>`);
         suggest.innerHTML = html;
       };
       input.addEventListener("focus", render);
@@ -1317,7 +1327,82 @@
     }
   });
 
+
+  /* ------------------------------------------------------------------------
+     10. SMOOTH LOADING BAR & OFFLINE SUPPORT OVERLAY
+     ------------------------------------------------------------------------ */
+  function initLoadBar() {
+    if (document.getElementById("aura-load-bar")) return;
+    const bar = document.createElement("div");
+    bar.id = "aura-load-bar";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    const done = () => {
+      bar.classList.add("is-done");
+      setTimeout(() => bar.remove(), 420);
+    };
+    if (document.readyState === "complete") setTimeout(done, 180);
+    else window.addEventListener("load", () => setTimeout(done, 180), { once: true });
+  }
+
+  function initOfflineSupport() {
+    if (document.getElementById("aura-offline-overlay")) return;
+    const overlay = document.createElement("div");
+    overlay.id = "aura-offline-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "No Internet Connection");
+    overlay.innerHTML = `
+      <div class="offline-card">
+        <div class="offline-badge">&#9888; No Internet Connection</div>
+        <h2 style="font-size:1.35rem;font-weight:800;margin-bottom:8px;">You appear to be offline</h2>
+        <p style="font-size:0.86rem;color:var(--ink-secondary);line-height:1.5;">
+          Please check your Wi-Fi or mobile data. If you need help with an order or delivery, contact Aura Store Customer Care directly.
+        </p>
+        <div class="offline-info-box">
+          <div class="offline-info-row">
+            <span>Customer Service Number</span>
+            <a href="tel:+919305351193">+91 93053 51193</a>
+          </div>
+          <div class="offline-info-row">
+            <span>Registered Office &amp; Store Address</span>
+            <strong>Aura Store Retail Pvt. Ltd., 48 Residency Road, Shanthala Nagar, Ashok Nagar, Bengaluru, Karnataka &mdash; 560025</strong>
+          </div>
+          <div class="offline-info-row">
+            <span>Support Hours</span>
+            <strong>Mon&ndash;Sat, 9:00 AM &ndash; 8:00 PM IST</strong>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="offline-retry-btn">Retry Connection</button>
+          <button type="button" class="btn btn-glass btn-sm" id="offline-dismiss-btn">Continue Offline</button>
+        </div>
+      </div>`;
+    document.body.appendChild(overlay);
+
+    const sync = () => overlay.classList.toggle("is-open", !navigator.onLine);
+    window.addEventListener("offline", sync);
+    window.addEventListener("online", () => {
+      overlay.classList.remove("is-open");
+      if (typeof showToast === "function") showToast("Back online!");
+    });
+    document.getElementById("offline-retry-btn")?.addEventListener("click", () => {
+      if (navigator.onLine) {
+        overlay.classList.remove("is-open");
+        window.location.reload();
+      } else if (typeof showToast === "function") {
+        showToast("Still offline — call +91 93053 51193 for assistance.");
+      }
+    });
+    document.getElementById("offline-dismiss-btn")?.addEventListener("click", () => {
+      overlay.classList.remove("is-open");
+    });
+    if (!navigator.onLine) sync();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    initLoadBar();
+    initOfflineSupport();
     initMegaMenu();
     mountGlobalFloatingUI();
     syncBadges();
