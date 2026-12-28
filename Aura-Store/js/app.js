@@ -834,7 +834,7 @@
         <div class="pin-checker">
           <div style="font-size:0.8rem;font-weight:700;margin-bottom:6px;">&#128205; Check Delivery Availability</div>
           <form id="pdp-pin-form" style="display:flex;gap:8px;">
-            <input id="pdp-pin-input" class="input" type="text" maxlength="6" placeholder="Enter 6-digit PIN (e.g. 560038)" style="padding:8px 12px;font-size:0.82rem;" />
+            <input id="pdp-pin-input" class="input" type="text" maxlength="6" placeholder="Enter 6-digit Indian PIN" style="padding:8px 12px;font-size:0.82rem;" />
             <button type="submit" class="btn btn-primary btn-sm">Check</button>
           </form>
           <div id="pdp-pin-result" class="pin-status"></div>
@@ -1027,61 +1027,18 @@
     const cp = evalCoupon(subtotal);
     const grandTotal = Math.max(0, subtotal - cp.off);
 
-    // Sync real NPCI UPI deep-link for [REMOVED-UPI]
-    const upiVpa = "[REMOVED-UPI]";
-    const upiDraftRef = `AUR-${String(grandTotal)}-${new Date().getFullYear()}`;
-    const upiUrl = `upi://pay?pa=${encodeURIComponent(upiVpa)}&pn=${encodeURIComponent("Aura Store")}&tr=${encodeURIComponent(upiDraftRef)}&am=${encodeURIComponent(grandTotal.toFixed(2))}&cu=INR&tn=${encodeURIComponent("Aura Store Order " + upiDraftRef)}`;
-    const upiLinkEl = document.getElementById("upi-pay-link");
-    const upiAmtEl = document.getElementById("upi-amount-label");
-    if (upiLinkEl) upiLinkEl.href = upiUrl;
-    if (upiAmtEl) upiAmtEl.textContent = `Payable: ${fmt(grandTotal)}`;
-    const copyUpiBtn = document.getElementById("copy-upi-btn");
-    if (copyUpiBtn && !copyUpiBtn.dataset.bound) {
-      copyUpiBtn.dataset.bound = "1";
-      copyUpiBtn.addEventListener("click", () => {
-        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(upiVpa).catch(() => {});
-        showToast(`Copied UPI ID: ${upiVpa}`);
-      });
-    }
-
     summaryEl.innerHTML = `
       <h2 style="font-size:1.12rem;font-weight:700;margin-bottom:14px;">Order Summary</h2>
       ${couponWidgetHTML(subtotal)}
       <div style="display:grid;gap:9px;font-size:0.86rem;padding-bottom:14px;border-bottom:1px solid var(--hairline);">
         <div style="display:flex;justify-content:space-between;"><span>Total MRP</span><span>${fmt(totalMrp)}</span></div>
         <div style="display:flex;justify-content:space-between;color:var(--success);"><span>Discount on MRP</span><span>&minus;${fmt(savings)}</span></div>
-        ${cp.off > 0 ? `<div style="display:flex;justify-content:space-between;color:var(--success);"><span>Coupon (${cp.code})</span><span>&minus;${fmt(cp.off)}</span></div>` : ""}
-        <div style="display:flex;justify-content:space-between;"><span>Delivery Charges</span><span class="stock-ok">FREE</span></div>
+        ${cp.off > 0 ? `<div style="display:flex;justify-content:space-between;color:var(--success);"><span>Coupon (${esc(cp.code)})</span><span>&minus;${fmt(cp.off)}</span></div>` : ""}
+        <div style="display:flex;justify-content:space-between;"><span>Delivery Charges</span><span class="stock-ok">Calculated at checkout</span></div>
       </div>
-      <div style="display:flex;justify-content:space-between;font-size:1.22rem;font-weight:800;padding:14px 0;"><span>Total Amount</span><span>${fmt(grandTotal)}</span></div>
-      <button type="button" id="place-order-btn" class="btn btn-accent btn-full">Review &amp; Record Order &rarr;</button>
-      <p style="font-size:0.74rem;color:var(--ink-muted);text-align:center;margin-top:10px;">UPI deep-link ready for <strong>${upiVpa}</strong> &bull; Verification pending until confirmed.</p>`;
-
-    document.getElementById("place-order-btn")?.addEventListener("click", () => {
-      const ref = "AUR-2026-" + Math.floor(1000 + Math.random() * 9000);
-      const utr = (document.getElementById("upi-utr-input")?.value || "").trim();
-      const orders = readJSON(ORDERS_KEY, []);
-      orders.unshift({
-        ref,
-        date: new Date().toLocaleDateString("en-IN"),
-        total: grandTotal,
-        count: cart.reduce((s, i) => s + i.qty, 0),
-        paymentStatus: utr ? "UTR Submitted (Pending Verification)" : "Awaiting Payment Verification",
-        utr: utr || undefined
-      });
-      writeJSON(ORDERS_KEY, orders.slice(0, 10));
-      writeJSON(CART_KEY, []);
-      writeJSON(COUPON_KEY, "");
-      syncBadges();
-      renderDrawerCart();
-      renderFullCart();
-      const modal = document.getElementById("order-confirmed");
-      const msgEl = document.getElementById("confirmed-order-summary");
-      if (msgEl) {
-        msgEl.innerHTML = `Reference <strong>#${ref}</strong> &bull; Total <strong>${fmt(grandTotal)}</strong>.${utr ? `<br />UTR recorded: <strong>${esc(utr)}</strong> (pending manual verification).` : `<br />Saved to My Orders. Pay via UPI <strong>${upiVpa}</strong> if not yet completed.`}`;
-      }
-      if (modal) modal.classList.add("is-open");
-    });
+      <div style="display:flex;justify-content:space-between;font-size:1.22rem;font-weight:800;padding:14px 0;"><span>Estimated Total</span><span>${fmt(grandTotal)}</span></div>
+      <button type="button" id="place-order-btn" class="btn btn-primary btn-full" disabled>Checkout Unavailable &mdash; Connect Razorpay</button>
+      <p style="font-size:0.74rem;color:var(--ink-muted);text-align:center;margin-top:10px;">Final prices, coupons, and payment signatures are verified server-side via Supabase Edge Functions.</p>`;
   }
 
   function renderWishlistPage() {
@@ -1145,8 +1102,8 @@
     const renderAddresses = () => {
       const listEl = document.getElementById("saved-addresses-list");
       if (!listEl) return;
-      const addrs = readJSON(ADDR_KEY, [{ label: "Home", pin: "560038", line: "221B Indiranagar, Bengaluru, Karnataka" }]);
-      listEl.innerHTML = addrs.map((a, i) => `
+      const addrs = readJSON(ADDR_KEY, []);
+      listEl.innerHTML = !addrs.length ? `<p style="font-size:0.86rem;color:var(--ink-secondary);">No saved addresses yet. Add a delivery address below.</p>` : addrs.map((a, i) => `
         <div class="review-card" style="display:flex;justify-content:space-between;align-items:start;gap:12px;margin:0;">
           <div><span class="pill-tag" style="margin-bottom:6px;">${esc(a.label)}</span><p style="font-size:0.84rem;color:var(--ink-secondary);">${esc(a.line)} &bull; <strong>${esc(a.pin)}</strong></p></div>
           <button type="button" class="remove-btn" data-del-addr="${i}">Delete</button>
@@ -1156,7 +1113,7 @@
 
     document.getElementById("add-address-form")?.addEventListener("submit", (e) => {
       e.preventDefault();
-      const addrs = readJSON(ADDR_KEY, [{ label: "Home", pin: "560038", line: "221B Indiranagar, Bengaluru, Karnataka" }]);
+      const addrs = readJSON(ADDR_KEY, []);
       addrs.push({
         label: document.getElementById("ad-label").value.trim(),
         pin: document.getElementById("ad-pin").value.trim(),
@@ -1361,12 +1318,12 @@
         </p>
         <div class="offline-info-box">
           <div class="offline-info-row">
-            <span>Customer Service Number</span>
-            <a href="tel:+919305351193">+91 93053 51193</a>
+            <span>Connection Status</span>
+            <strong>Offline &mdash; Live checkout and account sync paused</strong>
           </div>
           <div class="offline-info-row">
-            <span>Registered Office &amp; Store Address</span>
-            <strong>Aura Store Retail Pvt. Ltd., 48 Residency Road, Shanthala Nagar, Ashok Nagar, Bengaluru, Karnataka &mdash; 560025</strong>
+            <span>Support</span>
+            <strong>Configure your store support email and phone via Supabase/site config</strong>
           </div>
           <div class="offline-info-row">
             <span>Support Hours</span>
@@ -1391,7 +1348,7 @@
         overlay.classList.remove("is-open");
         window.location.reload();
       } else if (typeof showToast === "function") {
-        showToast("Still offline — call +91 93053 51193 for assistance.");
+        showToast("Still offline — please check your internet connection.");
       }
     });
     document.getElementById("offline-dismiss-btn")?.addEventListener("click", () => {

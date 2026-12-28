@@ -51,65 +51,24 @@
 
         <section class="glass-panel">
           <h2 style="font-size:1.15rem;font-weight:700;margin-bottom:14px;">Delivery Address</h2>
-          <div class="field-row" style="margin-bottom:16px;">
-            <label class="review-card" style="cursor:pointer;margin:0;border-color:var(--accent-blue);">
-              <input type="radio" name="addr" checked /> <strong>Home &bull; Bengaluru</strong>
-              <p style="font-size:0.8rem;color:var(--ink-secondary);margin-top:4px;">221B Indiranagar, 100 Feet Road, Bengaluru 560038</p>
-            </label>
-            <label class="review-card" style="cursor:pointer;margin:0;">
-              <input type="radio" name="addr" /> <strong>Campus / Work</strong>
-              <p style="font-size:0.8rem;color:var(--ink-secondary);margin-top:4px;">42 Residency Road, Shanthala Nagar, Bengaluru 560025</p>
-            </label>
+          <div id="checkout-address-root" class="review-card" style="margin-bottom:16px;">
+            <p style="font-size:0.86rem;color:var(--ink-secondary);">
+              Sign in on <a href="account.html#addresses" style="color:var(--accent-blue);font-weight:600;">My Account &rarr; Manage Addresses</a> to select a saved shipping address.
+            </p>
           </div>
 
-          <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:12px;">Payment Method</h3>
-          <div class="tab-bar">
-            <label for="pay-upi" class="tab-pill">UPI</label>
-            <label for="pay-card" class="tab-pill">Card</label>
-            <label for="pay-nb" class="tab-pill">Net Banking</label>
-            <label for="pay-cod" class="tab-pill">Cash on Delivery</label>
-          </div>
-
-          <div class="tab-panel pp-upi">
-            <div class="upi-pay-box" id="upi-pay-box">
-              <div class="upi-pay-head">
-                <div>
-                  <strong style="font-size:0.92rem;">Direct UPI Payment</strong>
-                  <div style="font-size:0.78rem;color:var(--ink-secondary);margin-top:2px;">Pay directly via GPay, PhonePe, Paytm, BHIM, or FamPay</div>
-                </div>
-                <span class="upi-handle-chip">
-                  <span id="upi-merchant-vpa">[REMOVED-UPI]</span>
-                  <button type="button" id="copy-upi-btn" class="remove-btn" style="font-size:0.72rem;padding:2px 6px;">Copy</button>
-                </span>
+          <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:12px;">Payment Method (Razorpay Secure Checkout)</h3>
+          <div class="upi-pay-box" id="razorpay-checkout-box">
+            <div class="upi-pay-head">
+              <div>
+                <strong style="font-size:0.92rem;">UPI, Cards, Net Banking &amp; Wallets</strong>
+                <div style="font-size:0.78rem;color:var(--ink-secondary);margin-top:2px;">Processed securely via Razorpay server-side order creation &amp; signature verification</div>
               </div>
-              <div class="upi-actions-row">
-                <a id="upi-pay-link" href="upi://pay?pa=[REMOVED-UPI]&amp;pn=Aura%20Store&amp;cu=INR" class="btn btn-primary btn-sm">Open UPI App &rarr;</a>
-                <span id="upi-amount-label" style="font-size:0.84rem;font-weight:700;color:var(--ink-primary);"></span>
-              </div>
-              <div class="field" style="margin:0;">
-                <label for="upi-utr-input">12-Digit UTR / Transaction Reference (Optional)</label>
-                <input id="upi-utr-input" class="input" type="text" maxlength="22" placeholder="Enter UTR after completing payment in your UPI app" />
-              </div>
-              <p style="font-size:0.74rem;color:var(--ink-muted);line-height:1.45;">
-                Static storefront notice: launching the UPI app initiates a real NPCI intent to <strong>[REMOVED-UPI]</strong>, while automatic settlement verification requires server-side reconciliation or a payment gateway webhook.
-              </p>
+              <span class="pill-tag">Gateway Pending Setup</span>
             </div>
-          </div>
-          <div class="tab-panel pp-card">
-            <div class="field"><label for="cc">Card Number</label><input id="cc" class="input" type="text" placeholder="XXXX XXXX XXXX XXXX" /></div>
-            <div class="field-row">
-              <div class="field"><label>Expiry</label><input class="input" type="text" placeholder="MM / YY" /></div>
-              <div class="field"><label>CVV</label><input class="input" type="text" placeholder="CVV" /></div>
-            </div>
-          </div>
-          <div class="tab-panel pp-nb">
-            <div class="field">
-              <label>Select Bank</label>
-              <select class="input"><option>HDFC Bank</option><option>ICICI Bank</option><option>State Bank of India</option><option>Axis Bank</option></select>
-            </div>
-          </div>
-          <div class="tab-panel pp-cod">
-            <p style="font-size:0.86rem;color:var(--ink-secondary);">Pay via Cash or UPI QR upon delivery. Zero handling fee.</p>
+            <p style="font-size:0.78rem;color:var(--ink-muted);line-height:1.5;">
+              Direct manual UPI transfers and unverified UTR entries have been disabled for security. Configure Supabase Edge Function secrets (<code>RAZORPAY_KEY_ID</code>, <code>RAZORPAY_KEY_SECRET</code>, <code>RAZORPAY_WEBHOOK_SECRET</code>) to enable live checkout. No card details or CVVs are ever stored on Aura Store.
+            </p>
           </div>
         </section>
       </div>
@@ -121,16 +80,13 @@
       <div class="section-head" style="margin-bottom:8px;">
         <div>
           <div class="section-kicker">Order Fulfillment</div>
-          <h2>Delivery Progress</h2>
+          <h2>Order Tracking</h2>
         </div>
-        <span class="pill-tag success">Express Shipping</span>
       </div>
-      <div class="tracking-steps">
-        <div class="track-step done">&#10003; Order Placed</div>
-        <div class="track-step done">&#10003; Packed</div>
-        <div class="track-step done">&#10003; Shipped</div>
-        <div class="track-step">Out for Delivery</div>
-        <div class="track-step">Delivered</div>
+      <div id="order-tracking-root" class="review-card" style="margin:0;">
+        <p style="font-size:0.86rem;color:var(--ink-secondary);">
+          No active orders to track yet. Live tracking stages load directly from your authenticated Supabase order history once an order is placed.
+        </p>
       </div>
     </section>
   </main>

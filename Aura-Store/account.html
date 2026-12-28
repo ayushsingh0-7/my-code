@@ -74,6 +74,7 @@
 
           <div class="account-nav-group">
             <button type="button" class="account-nav-btn" data-acc-tab="auth"><span>&#128274; Login / Register</span><span>&rsaquo;</span></button>
+            <a href="admin.html" class="account-nav-btn"><span>&#9881; Staff / Admin Console</span><span>&rsaquo;</span></a>
             <a href="#logout-confirm" class="account-nav-btn" style="color:var(--danger);"><span>&#8592; Logout</span></a>
           </div>
         </nav>
@@ -115,7 +116,7 @@
             <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:12px;">+ Add a New Address</h3>
             <div class="field-row">
               <div class="field"><label for="ad-label">Label (Home / Work)</label><input id="ad-label" class="input" type="text" placeholder="Home" required /></div>
-              <div class="field"><label for="ad-pin">PIN Code</label><input id="ad-pin" class="input" type="text" pattern="[0-9]{6}" placeholder="560038" required /></div>
+              <div class="field"><label for="ad-pin">PIN Code</label><input id="ad-pin" class="input" type="text" pattern="[0-9]{6}" placeholder="6-digit PIN" required /></div>
             </div>
             <div class="field"><label for="ad-line">Full Address</label><input id="ad-line" class="input" type="text" placeholder="Street, Apartment, City, State" required /></div>
             <button type="submit" class="btn btn-accent btn-sm">Save Address</button>
@@ -133,9 +134,9 @@
         <div class="account-pane" data-acc-pane="pan">
           <h2 style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">PAN &amp; GST Information</h2>
           <p style="font-size:0.84rem;color:var(--ink-secondary);margin-bottom:16px;">Add optional business GSTIN details for itemized tax invoices.</p>
-          <form data-demo-auth-form data-success-msg="Tax details validated for this session.">
+          <form data-demo-auth-form data-success-msg="Tax invoice preferences require an active authenticated Supabase session.">
             <div class="auth-msg"></div>
-            <div class="field"><label for="gst-num">GSTIN (Optional)</label><input id="gst-num" class="input" type="text" placeholder="29ABCDE1234F1Z5" /></div>
+            <div class="field"><label for="gst-num">GSTIN (Optional)</label><input id="gst-num" class="input" type="text" placeholder="15-character GSTIN" /></div>
             <div class="field"><label for="gst-name">Company / Billing Name</label><input id="gst-name" class="input" type="text" placeholder="Full Name or Entity" /></div>
             <button type="submit" class="btn btn-primary btn-sm">Save Billing Details</button>
           </form>

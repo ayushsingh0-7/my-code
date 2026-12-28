@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Staff &amp; Admin Console — Aura Store</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="./" class="brand"><span class="brand-mark">A</span><span>Aura Console</span></a>
+      <div class="header-actions">
+        <a href="account.html" class="icon-btn">Account</a>
+        <a href="./" class="icon-btn dark">Storefront</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:36px 24px 72px;display:grid;gap:24px;">
+    <section class="glass-panel">
+      <div class="section-kicker">Role-Protected Operations</div>
+      <h1 style="font-size:1.65rem;font-weight:800;margin-bottom:6px;">Admin &amp; Manager Console</h1>
+      <p id="admin-access-status" style="font-size:0.88rem;color:var(--ink-secondary);">
+        Verifying your authenticated Supabase session and server-side role permissions...
+      </p>
+    </section>
+
+    <div id="admin-panels" style="display:none;gap:24px;">
+      <section class="glass-panel">
+        <h2 style="font-size:1.15rem;font-weight:700;margin-bottom:12px;">Order Fulfillment (Manager / Admin)</h2>
+        <form id="admin-order-status-form" class="field-row" style="align-items:end;">
+          <div class="field"><label for="adm-order-id">Order UUID</label><input id="adm-order-id" class="input" type="text" required placeholder="UUID from orders table" /></div>
+          <div class="field">
+            <label for="adm-order-status">New Status</label>
+            <select id="adm-order-status" class="input">
+              <option value="processing">Processing</option>
+              <option value="packed">Packed</option>
+              <option value="shipped">Shipped</option>
+              <option value="out_for_delivery">Out for Delivery</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="refunded">Refunded</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Update Status</button>
+        </form>
+        <div id="adm-order-msg" class="auth-msg" style="margin-top:10px;"></div>
+      </section>
+
+      <section class="glass-panel" id="admin-role-panel" style="display:none;">
+        <h2 style="font-size:1.15rem;font-weight:700;margin-bottom:12px;">Staff &amp; Role Management (Admin Only)</h2>
+        <form id="admin-role-form" class="field-row" style="align-items:end;">
+          <div class="field"><label for="adm-user-id">User UUID</label><input id="adm-user-id" class="input" type="text" required placeholder="auth.users UUID" /></div>
+          <div class="field">
+            <label for="adm-role">Role</label>
+            <select id="adm-role" class="input">
+              <option value="customer">Customer</option>
+              <option value="support">Support</option>
+              <option value="manager">Manager</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="adm-role-action">Action</label>
+            <select id="adm-role-action" class="input">
+              <option value="assign_role">Assign Role</option>
+              <option value="revoke_role">Revoke Role</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-accent btn-sm">Apply Role Change</button>
+        </form>
+        <div id="adm-role-msg" class="auth-msg" style="margin-top:10px;"></div>
+      </section>
+
+      <section class="glass-panel" id="admin-audit-panel" style="display:none;">
+        <h2 style="font-size:1.15rem;font-weight:700;margin-bottom:12px;">Immutable Audit Logs (Admin Only)</h2>
+        <div id="adm-audit-root" style="font-size:0.84rem;color:var(--ink-secondary);">Loading audit entries...</div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

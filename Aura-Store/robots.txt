@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /supabase/
+Sitemap: https://aura-store-tan.vercel.app/sitemap.xml

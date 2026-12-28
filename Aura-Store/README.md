@@ -1,35 +1,36 @@
 # Aura Store
 
-A modern, responsive e-commerce storefront featuring curated electronics, fashion, beauty, home appliances, and everyday essentials priced in Indian Rupees (`₹`).
+A modern, responsive e-commerce storefront featuring electronics, fashion, beauty, home appliances, and everyday essentials priced in Indian Rupees (`₹`).
 
 ## Live Links
-- **Website (Vercel):** https://aura-store-tan.vercel.app
-- **Mirror (GitHub Pages):** https://ayushsingh0-7.github.io/my-code/Aura-Store/
+- **Production (Vercel):** https://aura-store-tan.vercel.app
+- **Static Mirror (GitHub Pages):** https://ayushsingh0-7.github.io/my-code/Aura-Store/
 
-## Key Features
-- **20 Categories & 74+ Products** with INR (`₹`) pricing, MRP discounts, and real per-color product variants.
-- **Shopping Cart & Wishlist** with persistent browser storage, quantity controls, product comparison (up to 3 items), and coupons (`AURA10`, `FESTIVE500`, `WELCOME15`).
-- **Search & Filters** with live suggestions, removable filter chips, price slider, category/brand/rating filters, and sorting.
-- **Product Details & Delivery Check** with quick-view modal, specifications, stock status, and 6-digit Indian PIN code deliverability checker.
-- **Direct UPI Checkout** supporting `[REMOVED-UPI]` deep links and optional UTR reference tracking.
-- **Account & Auth Ready** with profile/address management, order history, offline customer care support (`+91 93053 51193`), and Supabase Auth / RLS / Edge Functions backend integration.
+## Architecture
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript (`Aura-Store/`)
+- **Auth & Database:** Supabase Auth (PKCE, Email Verification, Google OAuth, Password Recovery) + PostgreSQL with strict Row Level Security (RLS) across 21 normalized tables
+- **RBAC:** Guest, Customer, Support, Manager, Admin (enforced via `public.user_roles`, `app_private` helpers, and Edge Functions)
+- **Payments:** Razorpay server-side order creation, HMAC-SHA256 signature verification, and deduplicated webhooks via Supabase Edge Functions (zero manual UPI/UTR handling, zero card/CVV storage)
+- **Staff Console:** `admin.html` (role-gated, server-enforced via `admin-ops` Edge Function)
 
 ## Structure
 ```text
 Aura-Store/
 ├── ./ (index.html)       # Home storefront
-├── categories.html       # All 20 departments
+├── categories.html       # 20 departments
 ├── product.html          # Product details & PIN check
 ├── search.html           # Search & smart filters
-├── cart.html             # Cart, coupons & UPI checkout
-├── account.html          # Account, orders & auth
-├── assets/images/        # Studio & per-color product photos
-├── css/styles.css        # Design system & animations
-├── js/                   # Catalog, storefront logic & Supabase client
-└── supabase/             # SQL migrations, RLS policies & Edge Functions
+├── cart.html             # Cart, coupons & Razorpay checkout
+├── account.html          # Account, addresses, orders & auth
+├── admin.html            # Staff/Admin console (RBAC-protected)
+├── js/                   # Catalog, app, monitoring, Supabase auth & admin
+├── css/styles.css        # Design system & responsive layout
+├── assets/images/        # Studio & per-color product photography
+├── supabase/             # 4 migrations, RLS verification suite & 4 Edge Functions
+├── .env.example          # Variable names only
+├── robots.txt / sitemap.xml
+└── SUPABASE_SETUP.md     # Deployment & dashboard checklist
 ```
 
-## Tech Stack
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript
-- **Backend Architecture:** Supabase (PostgreSQL, Auth, RLS, Storage, Edge Functions)
-- **Hosting:** Vercel & GitHub Pages
+## Setup
+See [SUPABASE_SETUP.md](SUPABASE_SETUP.md) for migration, Auth provider, Edge Function deployment, and secret configuration steps.
