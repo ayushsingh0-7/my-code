@@ -1,10 +1,8 @@
 // Aura Store Edge Function: create-order
-// * Verifies authenticated Supabase user JWT
-// * Optional Cloudflare Turnstile verification
-// * Ignores client prices/totals — queries authoritative price_paise from product_variants
-// * Validates inventory availability & coupon rules server-side
-// * Enforces idempotency_key to prevent duplicate orders
-// * Creates Razorpay order using server-only RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET
+// * Verifies authenticated Supabase user JWT + optional Turnstile token
+// * Re-fetches authoritative variant prices & validates coupon server-side
+// * Reserves inventory atomically (app_private.reserve_inventory FOR UPDATE)
+// * Enforces idempotency_key & creates Razorpay order (ZERO manual UTR / raw UPI)
 
 import { getCorsHeaders, getServiceClient, json, requireUser, verifyTurnstileIfConfigured } from "../_shared/security.ts";
 
@@ -12,10 +10,19 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: getCorsHeaders(req) });
   if (req.method !== "POST") return json(req, { error: "Method not allowed" }, 405);
 
+  const reserved: { variant_id: string; qty: number }[] = [];
+  let admin: ReturnType<typeof getServiceClient> | null = null;
+
   try {
-    const admin = getServiceClient();
+    admin = getServiceClient();
     const user = await requireUser(req, admin);
     if (!user) return json(req, { error: "Authentication required" }, 401);
+
+    const rzId = Deno.env.get("RAZORPAY_KEY_ID");
+    const rzSecret = Deno.env.get("RAZORPAY_KEY_SECRET");
+    if (!rzId || !rzSecret) {
+      return json(req, { error: "Payment gateway is not configured on the server yet." }, 503);
+    }
 
     const body = await req.json();
     const turnstileOk = await verifyTurnstileIfConfigured(body?.turnstileToken, req.headers.get("cf-connecting-ip"));
@@ -26,16 +33,13 @@ Deno.serve(async (req: Request) => {
       return json(req, { error: "Valid idempotency key required (8-128 chars)" }, 400);
     }
 
-    // Idempotent replay check
     const { data: existingOrder } = await admin
       .from("orders")
       .select("id, order_number, total_paise, status, currency")
       .eq("idempotency_key", idempotencyKey)
       .eq("user_id", user.id)
       .maybeSingle();
-    if (existingOrder) {
-      return json(req, { order: existingOrder, idempotentReplay: true }, 200);
-    }
+    if (existingOrder) return json(req, { order: existingOrder, idempotentReplay: true }, 200);
 
     const items = Array.isArray(body?.items) ? body.items : [];
     if (!items.length || items.length > 25) return json(req, { error: "Provide 1-25 cart items" }, 400);
@@ -45,11 +49,10 @@ Deno.serve(async (req: Request) => {
       return json(req, { error: "Valid shipping address with 6-digit Indian PIN required" }, 400);
     }
 
-    // Authoritative lookup of variant prices and inventory
     const variantIds = items.map((i: { variant_id?: string }) => String(i.variant_id ?? "")).filter(Boolean);
     const { data: variants, error: varErr } = await admin
       .from("product_variants")
-      .select("id, sku, label, price_paise, is_active, products(name, is_active), inventory(stock_qty, reserved_qty)")
+      .select("id, sku, label, price_paise, is_active, products(name, is_active)")
       .in("id", variantIds);
     if (varErr || !variants?.length) return json(req, { error: "Invalid product variants" }, 400);
 
@@ -61,11 +64,13 @@ Deno.serve(async (req: Request) => {
       const v = variants.find((row: { id: string }) => row.id === reqItem.variant_id) as {
         id: string; sku: string; label: string; price_paise: number; is_active: boolean;
         products: { name: string; is_active: boolean };
-        inventory: { stock_qty: number; reserved_qty: number } | null;
       } | undefined;
       if (!v || !v.is_active || !v.products?.is_active) return json(req, { error: "Product unavailable" }, 400);
-      const avail = (v.inventory?.stock_qty ?? 0) - (v.inventory?.reserved_qty ?? 0);
-      if (avail < qty) return json(req, { error: `Insufficient stock for SKU ${v.sku}` }, 409);
+
+      // Atomic FOR UPDATE inventory reservation
+      const { data: ok } = await admin.schema("app_private").rpc("reserve_inventory", { p_variant_id: v.id, p_qty: qty });
+      if (!ok) return json(req, { error: `Insufficient stock for SKU ${v.sku}` }, 409);
+      reserved.push({ variant_id: v.id, qty });
 
       const lineTotal = Number(v.price_paise) * qty;
       subtotalPaise += lineTotal;
@@ -80,16 +85,15 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    // Server-side coupon validation
     let discountPaise = 0;
     let appliedCoupon: string | null = null;
     const rawCoupon = String(body?.couponCode ?? "").trim().toUpperCase();
     if (rawCoupon) {
       const { data: coupon } = await admin.from("coupons").select("*").eq("code", rawCoupon).eq("is_active", true).maybeSingle();
-      if (!coupon) return json(req, { error: "Invalid or inactive coupon code" }, 400);
-      if (coupon.expires_at && new Date(coupon.expires_at) < new Date()) return json(req, { error: "Coupon expired" }, 400);
-      if (coupon.usage_limit && coupon.used_count >= coupon.usage_limit) return json(req, { error: "Coupon usage limit reached" }, 400);
-      if (subtotalPaise < Number(coupon.min_order_paise)) return json(req, { error: "Order does not meet coupon minimum" }, 400);
+      if (!coupon) throw new Error("COUPON_INVALID");
+      if (coupon.expires_at && new Date(coupon.expires_at) < new Date()) throw new Error("COUPON_EXPIRED");
+      if (coupon.usage_limit && coupon.used_count >= coupon.usage_limit) throw new Error("COUPON_EXHAUSTED");
+      if (subtotalPaise < Number(coupon.min_order_paise)) throw new Error("COUPON_MIN");
       discountPaise = coupon.discount_type === "percent"
         ? Math.floor((subtotalPaise * Number(coupon.discount_value)) / 100)
         : Number(coupon.discount_value);
@@ -98,10 +102,20 @@ Deno.serve(async (req: Request) => {
       appliedCoupon = coupon.code;
     }
 
-    const shippingPaise = 0;
-    const totalPaise = subtotalPaise - discountPaise + shippingPaise;
+    const totalPaise = subtotalPaise - discountPaise;
     const randHex = Array.from(crypto.getRandomValues(new Uint8Array(3))).map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
     const orderNumber = `AUR-${new Date().getFullYear()}-${randHex}`;
+
+    const rzRes = await fetch("https://api.razorpay.com/v1/orders", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Basic " + btoa(`${rzId}:${rzSecret}`)
+      },
+      body: JSON.stringify({ amount: totalPaise, currency: "INR", receipt: orderNumber })
+    });
+    if (!rzRes.ok) throw new Error("RAZORPAY_ERROR");
+    const rzData = await rzRes.json();
 
     const { data: order, error: ordErr } = await admin
       .from("orders")
@@ -116,48 +130,25 @@ Deno.serve(async (req: Request) => {
           state: String(address.state ?? "").slice(0, 80),
           pin_code: String(address.pin_code)
         },
-        status: "pending_payment",
+        status: "payment_initiated",
         currency: "INR",
         subtotal_paise: subtotalPaise,
         discount_paise: discountPaise,
-        shipping_paise: shippingPaise,
+        shipping_paise: 0,
         total_paise: totalPaise,
         coupon_code: appliedCoupon,
         idempotency_key: idempotencyKey
       })
       .select()
       .single();
-    if (ordErr || !order) return json(req, { error: "Could not create order" }, 500);
+    if (ordErr || !order) throw new Error("ORDER_INSERT_ERROR");
 
     await admin.from("order_items").insert(orderItems.map((oi) => ({ ...oi, order_id: order.id })));
-
-    // Create Razorpay Order server-side if credentials are configured
-    const rzId = Deno.env.get("RAZORPAY_KEY_ID");
-    const rzSecret = Deno.env.get("RAZORPAY_KEY_SECRET");
-    let razorpayOrderId: string | null = null;
-    if (rzId && rzSecret) {
-      const rzRes = await fetch("https://api.razorpay.com/v1/orders", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Basic " + btoa(`${rzId}:${rzSecret}`)
-        },
-        body: JSON.stringify({
-          amount: totalPaise,
-          currency: "INR",
-          receipt: orderNumber
-        })
-      });
-      if (!rzRes.ok) return json(req, { error: "Payment provider unavailable" }, 502);
-      const rzData = await rzRes.json();
-      razorpayOrderId = rzData.id;
-    }
-
     await admin.from("payments").insert({
       order_id: order.id,
       user_id: user.id,
-      provider: razorpayOrderId ? "razorpay" : "upi_manual",
-      provider_order_id: razorpayOrderId,
+      provider: "razorpay",
+      provider_order_id: rzData.id,
       amount_paise: totalPaise,
       currency: "INR",
       status: "created"
@@ -173,9 +164,17 @@ Deno.serve(async (req: Request) => {
         currency: order.currency,
         status: order.status
       },
-      razorpay: razorpayOrderId ? { order_id: razorpayOrderId, key_id: rzId } : null
+      razorpay: { order_id: rzData.id, key_id: rzId }
     }, 201);
   } catch (err) {
+    if (admin && reserved.length) {
+      for (const r of reserved) {
+        await admin.schema("app_private").rpc("release_inventory", { p_variant_id: r.variant_id, p_qty: r.qty });
+      }
+    }
+    const msg = err instanceof Error ? err.message : "";
+    if (msg.startsWith("COUPON_")) return json(req, { error: "Coupon validation failed" }, 400);
+    if (msg === "RAZORPAY_ERROR") return json(req, { error: "Payment provider unavailable" }, 502);
     console.error("create-order error:", err);
     return json(req, { error: "Internal server error" }, 500);
   }
