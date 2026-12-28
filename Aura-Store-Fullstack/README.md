@@ -66,12 +66,40 @@ curl http://localhost:4000/api/health
 
 ---
 
-## Deploy Free on Render
+## Deploy Free on Vercel (Recommended)
 
-1. Push this repository to GitHub (already located in `Aura-Store-Fullstack/`).
-2. On [Render](https://render.com), create a **New Web Service** from `ayushsingh0-7/my-code`:
-   - **Root Directory:** `Aura-Store-Fullstack/server`
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
-   - **Environment Variables:** set `NODE_ENV=production`, `PUBLIC_BASE_URL=https://<your-app>.onrender.com`, `SESSION_SECRET`, `UPI_VPA=[REMOVED-UPI]`, and your Google/Microsoft OAuth variables.
-3. Update the OAuth redirect URIs in Google Cloud & Azure Portal to match your live Render HTTPS URL.
+This folder is pre-configured for **Vercel** with `vercel.json`, root `package.json`, `public/` static CDN output, and serverless Express entry point `api/index.js`.
+
+1. Push to GitHub (already located in `Aura-Store-Fullstack/` on `ayushsingh0-7/my-code`).
+2. Go to [vercel.com/new](https://vercel.com/new) and import `ayushsingh0-7/my-code`.
+3. Configure the project:
+   - **Root Directory:** `Aura-Store-Fullstack`
+   - **Framework Preset:** `Other`
+   - **Install Command:** `npm install` (default)
+   - **Output Directory:** `public` (also pinned in `vercel.json`)
+4. Add **Environment Variables** in Vercel Project Settings → *Environment Variables*:
+   - `NODE_ENV` = `production`
+   - `SESSION_SECRET` = a long random string
+   - `UPI_VPA` = `[REMOVED-UPI]`
+   - `UPI_PAYEE_NAME` = `Aura Store`
+   - `PUBLIC_BASE_URL` = `https://<your-project>.vercel.app`
+   - `GOOGLE_CLIENT_ID` = *(from Google Cloud Console)*
+   - `GOOGLE_CLIENT_SECRET` = *(from Google Cloud Console)*
+   - `MICROSOFT_CLIENT_ID` = *(from Microsoft Entra ID)*
+   - `MICROSOFT_CLIENT_SECRET` = *(from Microsoft Entra ID)*
+   - `MICROSOFT_TENANT` = `common`
+5. Click **Deploy**.
+6. Update your Google & Microsoft OAuth redirect URIs to:
+   - `https://<your-project>.vercel.app/auth/google/callback`
+   - `https://<your-project>.vercel.app/auth/microsoft/callback`
+
+> **Vercel persistence note:** On Vercel Serverless Functions, the filesystem is read-only except `/tmp` (which resets across cold starts). `server/server.js` automatically switches to `/tmp/aura-store-data` when `process.env.VERCEL` is set so UPI intent creation & UTR recording work without crashing; for permanent order storage across deployments, connect a database such as Vercel Postgres, Neon, Supabase, or MongoDB Atlas.
+
+---
+
+## Alternative: Deploy on Render
+
+1. Create a **New Web Service** on [Render](https://render.com) from `ayushsingh0-7/my-code`.
+2. **Root Directory:** `Aura-Store-Fullstack/server`
+3. **Build Command:** `npm install` | **Start Command:** `npm start`
+4. Add the same environment variables listed above and update your OAuth redirect URIs.

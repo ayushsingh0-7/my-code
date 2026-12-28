@@ -1,0 +1,19 @@
+{
+  "name": "aura-store-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aura Store fullstack deployment for Vercel (static storefront + Express serverless API for UPI & Google/Microsoft OAuth)",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "check": "node --check api/index.js && node --check server/server.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4"
+  }
+}

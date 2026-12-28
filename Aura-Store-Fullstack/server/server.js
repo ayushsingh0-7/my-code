@@ -2,6 +2,7 @@ require("dotenv").config();
 
 const crypto = require("crypto");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const express = require("express");
 const cookieParser = require("cookie-parser");
@@ -9,8 +10,10 @@ const QRCode = require("qrcode");
 
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
-const IS_PROD = process.env.NODE_ENV === "production";
-const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL || `http://localhost:${PORT}`).replace(/\/+$/, "");
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const IS_PROD = process.env.NODE_ENV === "production" || IS_VERCEL;
+const CONFIGURED_BASE_URL = (process.env.PUBLIC_BASE_URL || "").replace(/\/+$/, "");
+const FALLBACK_BASE_URL = CONFIGURED_BASE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : `http://localhost:${PORT}`);
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex");
 const UPI_VPA = process.env.UPI_VPA || "[REMOVED-UPI]";
 const UPI_PAYEE_NAME = process.env.UPI_PAYEE_NAME || "Aura Store";
@@ -21,14 +24,31 @@ const MICROSOFT_CLIENT_ID = (process.env.MICROSOFT_CLIENT_ID || "").trim();
 const MICROSOFT_CLIENT_SECRET = (process.env.MICROSOFT_CLIENT_SECRET || "").trim();
 const MICROSOFT_TENANT = (process.env.MICROSOFT_TENANT || "common").trim();
 
-const DATA_DIR = path.join(__dirname, "data");
+const DATA_DIR = IS_VERCEL ? path.join(os.tmpdir(), "aura-store-data") : path.join(__dirname, "data");
 const ORDERS_FILE = path.join(DATA_DIR, "orders.json");
 const PUBLIC_DIR = path.join(__dirname, "..", "public");
+
+function getBaseUrl(req) {
+  if (CONFIGURED_BASE_URL) return CONFIGURED_BASE_URL;
+  if (req && req.headers && req.headers.host) {
+    const proto = String(req.headers["x-forwarded-proto"] || (IS_PROD ? "https" : "http")).split(",")[0].trim();
+    return `${proto}://${req.headers.host}`;
+  }
+  return FALLBACK_BASE_URL;
+}
 
 const SESSION_COOKIE = "aura_session";
 const STATE_COOKIE = "aura_oauth_state";
 
-if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+function ensureDataDir() {
+  try {
+    if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+  } catch {
+    /* Handled gracefully on read-only environments */
+  }
+}
+
+ensureDataDir();
 
 app.use(express.json({ limit: "200kb" }));
 app.use(cookieParser());
@@ -97,6 +117,7 @@ function readOrders() {
 }
 
 function writeOrders(orders) {
+  ensureDataDir();
   fs.writeFileSync(ORDERS_FILE, JSON.stringify(orders, null, 2), "utf8");
 }
 
@@ -193,7 +214,7 @@ app.get("/auth/google", (req, res) => {
     return res.redirect("/account.html?auth_error=google_not_configured#auth");
   }
   const state = createOAuthState("google", res);
-  const redirectUri = `${PUBLIC_BASE_URL}/auth/google/callback`;
+  const redirectUri = `${getBaseUrl(req)}/auth/google/callback`;
   const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   authUrl.searchParams.set("client_id", GOOGLE_CLIENT_ID);
   authUrl.searchParams.set("redirect_uri", redirectUri);
@@ -219,7 +240,7 @@ app.get("/auth/google/callback", async (req, res) => {
         code,
         client_id: GOOGLE_CLIENT_ID,
         client_secret: GOOGLE_CLIENT_SECRET,
-        redirect_uri: `${PUBLIC_BASE_URL}/auth/google/callback`,
+        redirect_uri: `${getBaseUrl(req)}/auth/google/callback`,
         grant_type: "authorization_code"
       })
     });
@@ -258,7 +279,7 @@ app.get("/auth/microsoft", (req, res) => {
     return res.redirect("/account.html?auth_error=microsoft_not_configured#auth");
   }
   const state = createOAuthState("microsoft", res);
-  const redirectUri = `${PUBLIC_BASE_URL}/auth/microsoft/callback`;
+  const redirectUri = `${getBaseUrl(req)}/auth/microsoft/callback`;
   const authUrl = new URL(`https://login.microsoftonline.com/${MICROSOFT_TENANT}/oauth2/v2.0/authorize`);
   authUrl.searchParams.set("client_id", MICROSOFT_CLIENT_ID);
   authUrl.searchParams.set("response_type", "code");
@@ -284,7 +305,7 @@ app.get("/auth/microsoft/callback", async (req, res) => {
         client_id: MICROSOFT_CLIENT_ID,
         client_secret: MICROSOFT_CLIENT_SECRET,
         code,
-        redirect_uri: `${PUBLIC_BASE_URL}/auth/microsoft/callback`,
+        redirect_uri: `${getBaseUrl(req)}/auth/microsoft/callback`,
         grant_type: "authorization_code",
         scope: "openid profile email User.Read"
       })
@@ -408,13 +429,19 @@ app.get("/api/orders", (req, res) => {
 });
 
 /* --------------------------------------------------------------------------
-   Static Frontend Hosting
+   Static Frontend Hosting (local Node mode; Vercel CDN serves public/ directly)
    -------------------------------------------------------------------------- */
-app.use(express.static(PUBLIC_DIR, { extensions: ["html"] }));
+if (!IS_VERCEL) {
+  app.use(express.static(PUBLIC_DIR, { extensions: ["html"] }));
+}
 
-app.listen(PORT, () => {
-  console.log(`Aura Store Fullstack running on ${PUBLIC_BASE_URL}`);
-  console.log(`UPI payee configured: ${UPI_VPA}`);
-  console.log(`Google OAuth configured: ${Boolean(GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET)}`);
-  console.log(`Microsoft OAuth configured: ${Boolean(MICROSOFT_CLIENT_ID && MICROSOFT_CLIENT_SECRET)}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Aura Store Fullstack running on ${FALLBACK_BASE_URL}`);
+    console.log(`UPI payee configured: ${UPI_VPA}`);
+    console.log(`Google OAuth configured: ${Boolean(GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET)}`);
+    console.log(`Microsoft OAuth configured: ${Boolean(MICROSOFT_CLIENT_ID && MICROSOFT_CLIENT_SECRET)}`);
+  });
+}
+
+module.exports = app;
