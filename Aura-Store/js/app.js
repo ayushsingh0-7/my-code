@@ -520,7 +520,7 @@
           <button type="button" class="close-btn" data-close-overlay="aura-cart-drawer" aria-label="Close cart">&times;</button>
         </div>
         <div id="aura-drawer-body" style="flex:1;overflow-y:auto;padding:16px 22px;"></div>
-        <div id="aura-drawer-foot" style="padding:16px 22px;border-top:1px solid var(--hairline);background:rgba(255,255,255,0.72);"></div>
+        <div id="aura-drawer-foot" style="padding:16px 22px;border-top:1px solid var(--hairline);"></div>
       </aside>`;
     document.body.appendChild(wrap);
   }

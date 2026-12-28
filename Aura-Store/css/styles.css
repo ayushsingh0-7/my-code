@@ -3974,3 +3974,302 @@ h1, h2, h3 {
     transition: background-color 0.22s ease, border-color 0.22s ease, color 0.18s ease, transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-spring);
   }
 }
+
+
+/* ==========================================================================
+   20. SURGICAL CONTRAST AUDIT FIXES (BOTH LIGHT MODE & DARK MODE)
+   Fixes dark-on-dark headings inside banners, un-overridden white chips/pills,
+   form controls, dropdowns, accordions, disabled/hover/selected states.
+   ========================================================================== */
+
+/* A. Always-dark promotional banners (LIGHT & DARK MODE) */
+.dark-banner,
+.dark-banner h1,
+.dark-banner h2,
+.dark-banner h3,
+.dark-banner h4,
+.dark-banner strong,
+.flash-banner,
+.flash-banner h1,
+.flash-banner h2,
+.flash-banner h3,
+.flash-banner h4,
+.flash-banner strong {
+  color: #f4f2ed;
+}
+
+.dark-banner p,
+.dark-banner .section-kicker,
+.flash-banner p,
+.flash-banner .section-kicker {
+  color: rgba(244, 242, 237, 0.8);
+}
+
+.top-strip,
+.top-strip span,
+.top-strip a {
+  color: rgba(244, 242, 237, 0.92);
+}
+
+.top-strip a:hover {
+  color: #ffffff;
+}
+
+/* Keep product cards inside dark flash banner readable in BOTH themes */
+.flash-banner .product-card {
+  color: var(--ink-primary);
+}
+
+.flash-banner .product-card h3,
+.flash-banner .product-card .card-title,
+.flash-banner .product-card .price-now {
+  color: var(--ink-primary);
+}
+
+.flash-banner .product-card p,
+.flash-banner .product-card .card-desc {
+  color: var(--ink-secondary);
+}
+
+/* B. Light-mode product cards inside dark banners keep crisp dark text */
+html:not([data-theme="dark"]) .flash-banner .product-card {
+  background: #ffffff;
+  color: #0e0f12;
+}
+
+html:not([data-theme="dark"]) .flash-banner .product-card h3,
+html:not([data-theme="dark"]) .flash-banner .product-card .card-title,
+html:not([data-theme="dark"]) .flash-banner .product-card .price-now {
+  color: #0e0f12;
+}
+
+html:not([data-theme="dark"]) .flash-banner .product-card .card-desc,
+html:not([data-theme="dark"]) .flash-banner .product-card .card-brand {
+  color: #484b54;
+}
+
+/* C. Brand mark & primary buttons always maintain inverted contrast */
+.brand-mark {
+  color: #f6f5f1;
+}
+
+[data-theme="dark"] .brand-mark {
+  color: #121417;
+}
+
+.btn-primary,
+.icon-btn.dark {
+  color: #f6f5f1;
+}
+
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .icon-btn.dark {
+  color: #121417;
+}
+
+.btn-accent {
+  color: #ffffff;
+}
+
+/* D. Un-overridden hardcoded white surfaces in DARK MODE */
+[data-theme="dark"] .brand-card {
+  background: #1b1e24;
+  border-color: var(--hairline);
+  color: var(--ink-primary);
+}
+
+[data-theme="dark"] .brand-card:hover {
+  background: #252934;
+  border-color: var(--accent-blue);
+  color: var(--ink-primary);
+}
+
+[data-theme="dark"] .variant-pill,
+[data-theme="dark"] .variant-btn,
+[data-theme="dark"] .coupon-chip,
+[data-theme="dark"] .compare-chip,
+[data-theme="dark"] .track-step {
+  background: #232730;
+  border-color: var(--hairline-strong);
+  color: var(--ink-primary);
+}
+
+[data-theme="dark"] .variant-pill:hover,
+[data-theme="dark"] .variant-btn:hover:not(:disabled),
+[data-theme="dark"] .coupon-chip:hover,
+[data-theme="dark"] .compare-chip:hover {
+  background: #2c313d;
+  border-color: var(--accent-blue);
+  color: #f1f2f4;
+}
+
+[data-theme="dark"] .variant-btn.is-selected,
+[data-theme="dark"] .variant-pill.is-selected,
+[data-theme="dark"] .variant-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-blue);
+  color: var(--accent-indigo);
+}
+
+[data-theme="dark"] .variant-btn:disabled,
+[data-theme="dark"] .variant-pill:disabled {
+  background: #1a1d23;
+  color: #666c78;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .track-step.done {
+  background: var(--success-soft);
+  border-color: rgba(82, 196, 140, 0.35);
+  color: var(--success);
+}
+
+/* E. Product image studio mats — always bright neutral mat with dark overlay text if any */
+[data-theme="dark"] .hero-img-box,
+[data-theme="dark"] .qv-thumb,
+[data-theme="dark"] .thumb-label {
+  background: #f4f3ef;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #151619;
+}
+
+/* Keep wishlist heart button legible when sitting over bright product image mats */
+[data-theme="dark"] .product-card .wish-label {
+  background: rgba(22, 25, 30, 0.86);
+  color: #f1f2f4;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+[data-theme="dark"] .product-card .wish-label.is-active {
+  color: #f07b8a;
+}
+
+/* F. Headings, labels, tables, accordions, nav, search suggestions & footer in DARK MODE */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] strong,
+[data-theme="dark"] label,
+[data-theme="dark"] .brand,
+[data-theme="dark"] .card-title,
+[data-theme="dark"] .price-now,
+[data-theme="dark"] .suggest-item,
+[data-theme="dark"] .mega-link,
+[data-theme="dark"] .mobile-nav-list a,
+[data-theme="dark"] .account-nav-btn,
+[data-theme="dark"] .fk-cat-item,
+[data-theme="dark"] .pdp-accordion summary,
+[data-theme="dark"] .filter-accordion summary,
+[data-theme="dark"] .compare-table th,
+[data-theme="dark"] .spec-table td:first-child {
+  color: var(--ink-primary);
+}
+
+[data-theme="dark"] p,
+[data-theme="dark"] .card-desc,
+[data-theme="dark"] .card-brand,
+[data-theme="dark"] .suggest-item span,
+[data-theme="dark"] .footer-col a,
+[data-theme="dark"] .subnav-link,
+[data-theme="dark"] .pdp-accordion-body,
+[data-theme="dark"] .compare-table td,
+[data-theme="dark"] .spec-table td:last-child {
+  color: var(--ink-secondary);
+}
+
+[data-theme="dark"] .subnav-link.active,
+[data-theme="dark"] .subnav-link:hover,
+[data-theme="dark"] .footer-col a:hover {
+  color: #f1f2f4;
+}
+
+[data-theme="dark"] .suggest-label,
+[data-theme="dark"] .account-nav-title,
+[data-theme="dark"] .price-mrp,
+[data-theme="dark"] .section-kicker {
+  color: var(--ink-muted);
+}
+
+[data-theme="dark"] .hero-badge {
+  background: #232730;
+  border-color: var(--hairline-strong);
+  color: var(--ink-secondary);
+}
+
+[data-theme="dark"] .remove-btn {
+  color: var(--danger);
+}
+
+[data-theme="dark"] .fk-cat-item:hover {
+  background: var(--accent-soft);
+  color: var(--accent-indigo);
+}
+
+/* G. Focus, hover, and disabled states across both themes */
+[data-theme="dark"] input:disabled,
+[data-theme="dark"] select:disabled,
+[data-theme="dark"] button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+[data-theme="dark"] .search-submit {
+  color: var(--ink-primary);
+}
+
+[data-theme="dark"] .hero-copy p {
+  color: var(--ink-secondary);
+}
+
+[data-theme="dark"] .close-btn:hover {
+  background: #2e3340;
+  color: #ffffff;
+}
+
+/* Keep explicit hero-banner pill-tag dark text when placed on bright gradient pill */
+[data-theme="dark"] .dark-banner .pill-tag,
+[data-theme="dark"] .flash-banner .pill-tag {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f4f2ed;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .flash-banner .product-card .pill-tag.discount {
+  background: var(--accent-soft);
+  color: var(--accent-indigo);
+}
+
+/* H. Clean link & inline code contrast inside checkout/account/admin cards */
+[data-theme="dark"] code {
+  background: #14171c;
+  color: #d7d0e6;
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--hairline);
+}
+
+html:not([data-theme="dark"]) code {
+  background: #efede7;
+  color: #2b2935;
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+[data-theme="dark"] .flash-banner .btn-glass,
+.dark-banner .btn-glass {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f4f2ed;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+[data-theme="dark"] .flash-banner .btn-glass:hover,
+.dark-banner .btn-glass:hover {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+/* Keep .fk-mini hover text dark on its white mat in Dark Mode */
+[data-theme="dark"] .fk-mini:hover strong {
+  color: #0e0f12;
+}
