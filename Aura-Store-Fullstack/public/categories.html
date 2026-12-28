@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Categories — Aura Store</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="top">
+  <input class="state-input" type="checkbox" id="nav-toggle" />
+
+  <div class="top-strip">
+    <span>Explore all 20 departments with genuine INR (&#8377;) pricing &amp; persistent cart.</span>
+    <a href="search.html">Open Smart Filters &rarr;</a>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="index.html" class="brand"><span class="brand-mark">A</span><span>Aura</span></a>
+      <div class="search-shell">
+        <form class="search-form" action="search.html" method="get">
+          <input type="search" name="q" placeholder="Search Cetaphil, iPhone 17 Pro, Nike, Sony..." aria-label="Search categories" />
+          <button type="submit" class="search-submit" aria-label="Search">&#128269;</button>
+        </form>
+        <div class="search-suggestions"></div>
+      </div>
+      <div class="header-actions">
+        <a href="account.html" class="icon-btn hide-md">Account</a>
+        <a href="account.html#wishlist" class="icon-btn hide-md">Wishlist <span class="count-pill" data-wish-badge>0</span></a>
+        <button type="button" class="icon-btn dark" data-open-cart>Cart <span class="count-pill" data-cart-badge>0</span></button>
+        <label for="nav-toggle" class="hamburger-btn" aria-label="Open menu">&#9776;</label>
+      </div>
+    </div>
+    <div class="subnav-bar">
+      <div class="container subnav-inner">
+        <a href="index.html" class="subnav-link">Home</a>
+        <div class="mega-wrap">
+          <button type="button" class="subnav-link active" data-mega-toggle aria-expanded="false">All Categories &#9662;</button>
+          <div class="mega-menu" id="global-mega-menu"></div>
+        </div>
+        <a href="categories.html?cat=smartphones" class="subnav-link">Mobiles</a>
+        <a href="categories.html?cat=laptops" class="subnav-link">Computers</a>
+        <a href="categories.html?cat=audio" class="subnav-link">Audio</a>
+        <a href="categories.html?cat=fashion" class="subnav-link">Fashion</a>
+        <a href="categories.html?cat=footwear" class="subnav-link">Footwear</a>
+        <a href="categories.html?cat=beauty" class="subnav-link">Beauty</a>
+        <a href="categories.html?cat=kitchen" class="subnav-link">Kitchen</a>
+        <a href="categories.html?cat=sports" class="subnav-link">Sports</a>
+      </div>
+    </div>
+  </header>
+
+  <label for="nav-toggle" class="mobile-backdrop"></label>
+  <aside class="mobile-drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><span class="brand"><span class="brand-mark">A</span><span>Aura</span></span><label for="nav-toggle" class="close-btn">&times;</label></div>
+    <nav class="mobile-nav-list">
+      <a href="index.html">Home</a>
+      <a href="search.html">Search &amp; Filters</a>
+      <a href="cart.html">Cart &amp; Checkout</a>
+      <a href="account.html">Account &amp; Wishlist</a>
+    </nav>
+  </aside>
+
+  <main class="container" style="padding: 30px 24px 72px;">
+    <!-- Interactive Horizontal Category Switcher (loads one focused category view at a time!) -->
+    <div id="categories-pills" class="glass-panel cat-switcher-bar" role="tablist" aria-label="Switch category"></div>
+    <div id="categories-hero"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+      <div id="cat-view-count" style="font-size:0.86rem;font-weight:600;color:var(--ink-secondary);"></div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <label for="cat-sort-select" style="font-size:0.8rem;font-weight:600;color:var(--ink-muted);">Sort</label>
+        <select id="cat-sort-select" class="input" style="width:auto;border-radius:var(--r-pill);padding:7px 14px;">
+          <option value="popular">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+    <div id="categories-root" class="product-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:0;">
+      <span>&copy; 2026 Aura Store &mdash; All 20 Categories &bull; INR (&#8377;)</span>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
