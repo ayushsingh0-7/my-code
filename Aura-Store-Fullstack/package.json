@@ -1,19 +1,21 @@
 {
   "name": "aura-store-fullstack",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Aura Store fullstack deployment for Vercel (static storefront + Express serverless API for UPI & Google/Microsoft OAuth)",
+  "description": "Aura Store fullstack deployment on Vercel with Supabase Postgres, Firebase Auth (Google, Microsoft, Email), and NPCI UPI QR/intent ([REMOVED-UPI])",
   "engines": {
     "node": ">=18.0.0"
   },
   "scripts": {
     "start": "node server/server.js",
-    "check": "node --check api/index.js && node --check server/server.js"
+    "check": "node --check api/index.js && node --check server/server.js && node --check public/js/backend-bridge.js"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
     "cookie-parser": "^1.4.7",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
+    "firebase-admin": "^13.1.0",
     "qrcode": "^1.5.4"
   }
 }

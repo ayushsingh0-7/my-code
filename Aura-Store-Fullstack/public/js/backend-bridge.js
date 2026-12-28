@@ -1,78 +1,183 @@
-/* Aura Store Fullstack Bridge — connects account.html & cart.html to the Express backend */
+/* Aura Store Fullstack Bridge — Firebase Auth (Google, Microsoft, Email) + Supabase + UPI ([REMOVED-UPI]) */
 (function () {
   "use strict";
 
-  async function initOAuthUI() {
+  async function loadRuntimeConfig() {
+    try {
+      const res = await fetch("/api/config", { credentials: "same-origin" });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    }
+  }
+
+  async function syncFirebaseSession(idToken, name) {
+    const res = await fetch("/auth/firebase/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ idToken, name })
+    });
+    return await res.json();
+  }
+
+  function applySignedInUI(user, noticeEl) {
+    if (!user) return;
+    const greet = document.getElementById("acc-greeting-name");
+    const av = document.getElementById("acc-avatar");
+    if (greet) greet.textContent = user.name || user.email;
+    if (av) av.textContent = (user.name || "A").slice(0, 1).toUpperCase();
+    const fFirst = document.getElementById("prof-first");
+    const fEmail = document.getElementById("prof-email");
+    if (fFirst && !fFirst.value) fFirst.value = user.name || "";
+    if (fEmail && !fEmail.value) fEmail.value = user.email || "";
+
+    if (noticeEl) {
+      noticeEl.className = "auth-msg ok";
+      noticeEl.innerHTML = `Signed in as <strong>${user.email}</strong> via Firebase Auth &nbsp; <button type="button" id="fb-logout-btn" class="remove-btn" style="font-size:0.75rem;">Sign out</button>`;
+      document.getElementById("fb-logout-btn")?.addEventListener("click", async () => {
+        await fetch("/auth/logout", { method: "POST", credentials: "same-origin" });
+        window.location.href = "/account.html";
+      });
+    }
+  }
+
+  async function initFirebaseAuthUI(cfg) {
     const authPane = document.querySelector('[data-acc-pane="auth"]');
     if (!authPane) return;
 
-    const params = new URLSearchParams(window.location.search);
-    const authMsg = params.get("auth");
-    const authErr = params.get("auth_error");
-
     const notice = document.createElement("div");
-    notice.id = "oauth-status-banner";
+    notice.id = "firebase-auth-status";
     notice.style.marginBottom = "14px";
     authPane.prepend(notice);
-
-    const errMap = {
-      google_not_configured: "Google OAuth is not configured yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in server/.env.",
-      microsoft_not_configured: "Microsoft OAuth is not configured yet. Add MICROSOFT_CLIENT_ID and MICROSOFT_CLIENT_SECRET in server/.env.",
-      invalid_state: "Security check failed (state mismatch). Please try signing in again.",
-      google_token_failed: "Google token exchange failed. Check your redirect URI and credentials.",
-      microsoft_token_failed: "Microsoft token exchange failed. Check your redirect URI and credentials."
-    };
-
-    if (authErr) {
-      notice.className = "auth-msg err";
-      notice.textContent = errMap[authErr] || "Authentication could not be completed. Please try again.";
-    } else if (authMsg) {
-      notice.className = "auth-msg ok";
-      notice.textContent = `Signed in successfully via ${authMsg.startsWith("google") ? "Google" : "Microsoft"}.`;
-    }
 
     const oauthStack = document.createElement("div");
     oauthStack.className = "oauth-stack";
     oauthStack.innerHTML = `
-      <a href="/auth/google" class="oauth-btn" id="oauth-google-btn">
-        <span aria-hidden="true">&#9679;</span> Continue with Google
-      </a>
-      <a href="/auth/microsoft" class="oauth-btn" id="oauth-microsoft-btn">
-        <span aria-hidden="true">&#9632;</span> Continue with Microsoft
-      </a>
-      <div class="auth-divider">or use email</div>`;
+      <button type="button" class="oauth-btn" id="fb-google-btn"><span aria-hidden="true">&#9679;</span> Continue with Google</button>
+      <button type="button" class="oauth-btn" id="fb-microsoft-btn"><span aria-hidden="true">&#9632;</span> Continue with Microsoft</button>
+      <div class="auth-divider">or continue with email</div>`;
     notice.after(oauthStack);
 
+    // Check existing signed HTTP-only session first
     try {
-      const res = await fetch("/auth/me", { credentials: "same-origin" });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (data.user) {
-        const greet = document.getElementById("acc-greeting-name");
-        const av = document.getElementById("acc-avatar");
-        if (greet) greet.textContent = data.user.name || data.user.email;
-        if (av) av.textContent = (data.user.name || "A").slice(0, 1).toUpperCase();
-        const fFirst = document.getElementById("prof-first");
-        const fEmail = document.getElementById("prof-email");
-        if (fFirst && !fFirst.value) fFirst.value = data.user.name || "";
-        if (fEmail && !fEmail.value) fEmail.value = data.user.email || "";
-        const logoutBox = document.createElement("div");
-        logoutBox.className = "auth-msg ok";
-        logoutBox.innerHTML = `Signed in as <strong>${data.user.email}</strong> (${data.user.provider}) &nbsp; <button type="button" id="server-logout-btn" class="remove-btn" style="font-size:0.75rem;">Sign out</button>`;
-        notice.replaceWith(logoutBox);
-        document.getElementById("server-logout-btn")?.addEventListener("click", async () => {
-          await fetch("/auth/logout", { method: "POST", credentials: "same-origin" });
-          window.location.href = "/account.html";
-        });
+      const meRes = await fetch("/auth/me", { credentials: "same-origin" });
+      if (meRes.ok) {
+        const me = await meRes.json();
+        if (me.user) applySignedInUI(me.user, notice);
       }
-    } catch {
-      /* Static fallback when backend is not running */
+    } catch { /* ignore */ }
+
+    if (!cfg?.firebaseConfigured || !cfg.firebase) {
+      const warn = (e) => {
+        e.preventDefault();
+        notice.className = "auth-msg err";
+        notice.textContent = "Firebase Auth keys are not configured yet. Add FIREBASE_API_KEY, FIREBASE_AUTH_DOMAIN, FIREBASE_PROJECT_ID, and FIREBASE_APP_ID in Vercel Environment Variables.";
+      };
+      document.getElementById("fb-google-btn")?.addEventListener("click", warn);
+      document.getElementById("fb-microsoft-btn")?.addEventListener("click", warn);
+      return;
+    }
+
+    try {
+      const [{ initializeApp }, authMod] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js")
+      ]);
+      const fbApp = initializeApp(cfg.firebase);
+      const auth = authMod.getAuth(fbApp);
+
+      async function handlePopup(provider) {
+        notice.className = "auth-msg";
+        notice.textContent = "Opening sign-in window...";
+        try {
+          const cred = await authMod.signInWithPopup(auth, provider);
+          const token = await cred.user.getIdToken();
+          const data = await syncFirebaseSession(token, cred.user.displayName || "");
+          if (data.user) {
+            applySignedInUI(data.user, notice);
+          } else {
+            notice.className = "auth-msg err";
+            notice.textContent = data.error || "Could not create session.";
+          }
+        } catch (err) {
+          notice.className = "auth-msg err";
+          notice.textContent = err.message || "Sign-in was cancelled or failed.";
+        }
+      }
+
+      document.getElementById("fb-google-btn")?.addEventListener("click", () => {
+        handlePopup(new authMod.GoogleAuthProvider());
+      });
+      document.getElementById("fb-microsoft-btn")?.addEventListener("click", () => {
+        handlePopup(new authMod.OAuthProvider("microsoft.com"));
+      });
+
+      // Wire Email Login, Register, and Forgot Password forms to real Firebase Auth
+      const loginForm = authPane.querySelector(".ap-login");
+      const regForm = authPane.querySelector(".ap-register");
+      const forgotForm = authPane.querySelector(".ap-forgot");
+
+      loginForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const email = document.getElementById("li-em")?.value.trim();
+        const pw = document.getElementById("li-pw")?.value;
+        const msg = loginForm.querySelector(".auth-msg");
+        try {
+          const cred = await authMod.signInWithEmailAndPassword(auth, email, pw);
+          const token = await cred.user.getIdToken();
+          const data = await syncFirebaseSession(token, cred.user.displayName || "");
+          if (msg) { msg.className = "auth-msg ok"; msg.textContent = `Welcome back, ${email}!`; }
+          if (data.user) applySignedInUI(data.user, notice);
+        } catch (err) {
+          if (msg) { msg.className = "auth-msg err"; msg.textContent = err.message; }
+        }
+      }, true);
+
+      regForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const email = document.getElementById("rg-em")?.value.trim();
+        const pw = document.getElementById("rg-pw")?.value;
+        const msg = regForm.querySelector(".auth-msg");
+        try {
+          const cred = await authMod.createUserWithEmailAndPassword(auth, email, pw);
+          const token = await cred.user.getIdToken();
+          const data = await syncFirebaseSession(token, "");
+          if (msg) { msg.className = "auth-msg ok"; msg.textContent = "Account created successfully!"; }
+          if (data.user) applySignedInUI(data.user, notice);
+        } catch (err) {
+          if (msg) { msg.className = "auth-msg err"; msg.textContent = err.message; }
+        }
+      }, true);
+
+      forgotForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const email = document.getElementById("fp-em")?.value.trim();
+        const msg = forgotForm.querySelector(".auth-msg");
+        try {
+          await authMod.sendPasswordResetEmail(auth, email);
+          if (msg) { msg.className = "auth-msg ok"; msg.textContent = `Password reset email sent to ${email}.`; }
+        } catch (err) {
+          if (msg) { msg.className = "auth-msg err"; msg.textContent = err.message; }
+        }
+      }, true);
+    } catch (err) {
+      notice.className = "auth-msg err";
+      notice.textContent = `Firebase SDK load failed: ${err.message}`;
     }
   }
 
-  async function initUpiQrCheckout() {
+  async function initUpiQrCheckout(cfg) {
     const upiBox = document.getElementById("upi-pay-box");
     if (!upiBox) return;
+
+    const vpa = cfg?.upiVpa || "[REMOVED-UPI]";
+    const vpaEl = document.getElementById("upi-merchant-vpa");
+    if (vpaEl) vpaEl.textContent = vpa;
 
     const btn = document.createElement("button");
     btn.type = "button";
@@ -99,6 +204,7 @@
         const res = await fetch("/api/orders/upi-intent", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
           body: JSON.stringify({ amount, items: cart, coupon })
         });
         const data = await res.json();
@@ -111,6 +217,7 @@
               <div><strong>Order Ref:</strong> ${data.order.id}</div>
               <div><strong>Amount:</strong> &#8377;${Number(data.order.amount).toLocaleString("en-IN")}</div>
               <div><strong>UPI ID:</strong> ${data.order.upiVpa}</div>
+              <div><strong>Database:</strong> ${data.storage === "supabase" ? "Supabase Postgres" : "Temporary Storage"}</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
                 <a href="${data.order.upiUrl}" class="btn btn-primary btn-sm">Open UPI App</a>
                 <button type="button" id="submit-utr-server-btn" class="btn btn-accent btn-sm">Submit UTR</button>
@@ -125,13 +232,14 @@
           const uRes = await fetch(`/api/orders/${encodeURIComponent(data.order.id)}/utr`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
             body: JSON.stringify({ utr })
           });
           const uData = await uRes.json();
           if (st) {
             st.style.color = uRes.ok ? "var(--success)" : "var(--danger)";
             st.textContent = uRes.ok
-              ? `UTR ${uData.order.utr} recorded — status: ${uData.order.status}`
+              ? `UTR ${uData.order.utr} saved (${uData.storage}) — status: ${uData.order.status}`
               : (uData.error || "Could not record UTR.");
           }
         });
@@ -144,8 +252,9 @@
     });
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    initOAuthUI();
-    initUpiQrCheckout();
+  document.addEventListener("DOMContentLoaded", async () => {
+    const cfg = await loadRuntimeConfig();
+    initFirebaseAuthUI(cfg);
+    initUpiQrCheckout(cfg);
   });
 })();
