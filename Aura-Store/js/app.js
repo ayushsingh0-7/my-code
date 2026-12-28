@@ -792,7 +792,7 @@
     document.title = `${p.name} — Aura Store`;
     const cat = getCategory(p.category);
     const bc = document.getElementById("pdp-breadcrumb");
-    if (bc) bc.innerHTML = `<a href="index.html">Home</a> &rsaquo; <a href="categories.html?cat=${p.category}">${cat ? cat.name : p.category}</a> &rsaquo; <span>${p.name}</span>`;
+    if (bc) bc.innerHTML = `<a href="./">Home</a> &rsaquo; <a href="categories.html?cat=${p.category}">${cat ? cat.name : p.category}</a> &rsaquo; <span>${p.name}</span>`;
 
     const pct = calcDiscountPct(p.price, p.mrp);
     const wish = getWishlist().includes(p.id);
@@ -1210,7 +1210,7 @@
     if (!document.querySelector(".mobile-dock")) {
       const dock = document.createElement("nav");
       dock.className = "mobile-dock"; dock.setAttribute("aria-label", "Mobile navigation");
-      dock.innerHTML = `<a href="index.html"><span>&#8962;</span><span>Home</span></a><a href="categories.html"><span>&#9776;</span><span>Browse</span></a><a href="search.html"><span>&#128269;</span><span>Search</span></a><a href="account.html#wishlist"><span>&#9825;</span><span>Saved</span></a><button type="button" data-open-cart><span>&#128722;</span><span>Cart</span></button>`;
+      dock.innerHTML = `<a href="./"><span>&#8962;</span><span>Home</span></a><a href="categories.html"><span>&#9776;</span><span>Browse</span></a><a href="search.html"><span>&#128269;</span><span>Search</span></a><a href="account.html#wishlist"><span>&#9825;</span><span>Saved</span></a><button type="button" data-open-cart><span>&#128722;</span><span>Cart</span></button>`;
       document.body.appendChild(dock);
     }
   }
