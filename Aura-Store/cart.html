@@ -71,7 +71,29 @@
           </div>
 
           <div class="tab-panel pp-upi">
-            <div class="field"><label for="upi">Enter UPI ID</label><input id="upi" class="input" type="text" placeholder="name@okaxis" /></div>
+            <div class="upi-pay-box" id="upi-pay-box">
+              <div class="upi-pay-head">
+                <div>
+                  <strong style="font-size:0.92rem;">Direct UPI Payment</strong>
+                  <div style="font-size:0.78rem;color:var(--ink-secondary);margin-top:2px;">Pay directly via GPay, PhonePe, Paytm, BHIM, or FamPay</div>
+                </div>
+                <span class="upi-handle-chip">
+                  <span id="upi-merchant-vpa">[REMOVED-UPI]</span>
+                  <button type="button" id="copy-upi-btn" class="remove-btn" style="font-size:0.72rem;padding:2px 6px;">Copy</button>
+                </span>
+              </div>
+              <div class="upi-actions-row">
+                <a id="upi-pay-link" href="upi://pay?pa=[REMOVED-UPI]&amp;pn=Aura%20Store&amp;cu=INR" class="btn btn-primary btn-sm">Open UPI App &rarr;</a>
+                <span id="upi-amount-label" style="font-size:0.84rem;font-weight:700;color:var(--ink-primary);"></span>
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="upi-utr-input">12-Digit UTR / Transaction Reference (Optional)</label>
+                <input id="upi-utr-input" class="input" type="text" maxlength="22" placeholder="Enter UTR after completing payment in your UPI app" />
+              </div>
+              <p style="font-size:0.74rem;color:var(--ink-muted);line-height:1.45;">
+                Static storefront notice: launching the UPI app initiates a real NPCI intent to <strong>[REMOVED-UPI]</strong>, while automatic settlement verification requires server-side reconciliation or a payment gateway webhook.
+              </p>
+            </div>
           </div>
           <div class="tab-panel pp-card">
             <div class="field"><label for="cc">Card Number</label><input id="cc" class="input" type="text" placeholder="XXXX XXXX XXXX XXXX" /></div>

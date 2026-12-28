@@ -1,48 +1,49 @@
 /* ==========================================================================
-   AURA — Premium Modern E-Commerce Design System
-   Pure HTML5 & CSS3 (Strictly ZERO JavaScript)
-   Inspiration: Apple Store × Linear/Stripe SaaS × macOS/iOS × Amazon UX
+   AURA — Curated Technology & Everyday Essentials Design System
+   Palette: Warm Off-White (#F4F2ED) x Charcoal (#101114) x Muted Pastel Lavender
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
    1. DESIGN TOKENS (CSS Variables)
    -------------------------------------------------------------------------- */
 :root {
-  /* Color Palette: Royal Purple × Soft Lilac × Frosted SaaS Glass */
-  --bg-canvas: #f5f1ff;
-  --bg-elevated: #ffffff;
-  --bg-dark: #1b0f33;
-  --bg-dark-card: rgba(30, 16, 56, 0.82);
+  /* Palette: Warm Off-White (#F4F2ED) × Charcoal (#101114) × Muted Pastel Lavender */
+  --bg-canvas: #f4f2ed;
+  --bg-elevated: #faf9f6;
+  --bg-subtle: #ece9e2;
+  --bg-dark: #151619;
+  --bg-dark-card: #1d1e22;
 
-  --glass-surface: rgba(255, 255, 255, 0.72);
-  --glass-surface-strong: rgba(255, 255, 255, 0.88);
-  --glass-surface-soft: rgba(245, 240, 255, 0.56);
-  --glass-border: rgba(216, 180, 254, 0.55);
-  --hairline: rgba(109, 40, 217, 0.1);
-  --hairline-strong: rgba(109, 40, 217, 0.2);
+  --glass-surface: rgba(250, 249, 246, 0.92);
+  --glass-surface-strong: rgba(255, 255, 255, 0.96);
+  --glass-surface-soft: rgba(244, 242, 237, 0.78);
+  --glass-border: rgba(16, 17, 20, 0.09);
+  --hairline: rgba(16, 17, 20, 0.08);
+  --hairline-strong: rgba(16, 17, 20, 0.16);
 
-  --ink-primary: #1a102e;
-  --ink-secondary: #4c3d6b;
-  --ink-muted: #70628c;
-  --ink-light: #faf5ff;
+  --ink-primary: #101114;
+  --ink-secondary: #4a4d55;
+  --ink-muted: #6e727c;
+  --ink-light: #f4f2ed;
 
-  --accent-blue: #7c3aed;
-  --accent-indigo: #6d28d9;
-  --accent-violet: #a855f7;
-  --accent-cyan: #c084fc;
-  --accent-gradient: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 52%, #c084fc 100%);
-  --accent-soft: rgba(139, 92, 246, 0.13);
+  /* Restrained, low-contrast pastel purple accent */
+  --accent-blue: #6e6385;
+  --accent-indigo: #635879;
+  --accent-violet: #8b80a3;
+  --accent-cyan: #b5adc6;
+  --accent-gradient: linear-gradient(135deg, #5e5473 0%, #7d7294 100%);
+  --accent-soft: rgba(125, 114, 148, 0.11);
 
-  --success: #15803d;
-  --success-soft: rgba(22, 163, 74, 0.12);
-  --danger: #be123c;
-  --danger-soft: rgba(225, 29, 72, 0.1);
-  --warning: #b45309;
-  --star: #f59e0b;
+  --success: #1f6b45;
+  --success-soft: rgba(31, 107, 69, 0.1);
+  --danger: #9f293c;
+  --danger-soft: rgba(159, 41, 60, 0.09);
+  --warning: #92600e;
+  --star: #b8862b;
 
   /* Typography */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
-  --container: 1320px;
+  --container: 1280px;
 
   /* Spacing Scale */
   --sp-1: 4px;
@@ -56,27 +57,27 @@
   --sp-12: 48px;
   --sp-16: 64px;
 
-  /* Radii */
-  --r-xs: 8px;
-  --r-sm: 12px;
-  --r-md: 18px;
-  --r-lg: 24px;
-  --r-xl: 30px;
+  /* Standardised Radii */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 22px;
   --r-pill: 999px;
 
-  /* Layered Lilac-Tinted Shadows */
-  --shadow-xs: 0 2px 8px rgba(76, 29, 149, 0.05);
-  --shadow-sm: 0 10px 28px rgba(76, 29, 149, 0.08), 0 1px 2px rgba(76, 29, 149, 0.05);
-  --shadow-md: 0 20px 48px rgba(76, 29, 149, 0.14), 0 4px 14px rgba(109, 40, 217, 0.08);
-  --shadow-lg: 0 32px 80px rgba(46, 16, 101, 0.24), 0 8px 24px rgba(109, 40, 217, 0.12);
-  --glow-card: 0 24px 52px rgba(124, 58, 237, 0.18), 0 0 0 1px rgba(168, 85, 247, 0.34);
-  --glow-btn: 0 12px 30px rgba(124, 58, 237, 0.34);
+  /* Subtle Editorial Shadows */
+  --shadow-xs: 0 1px 3px rgba(16, 17, 20, 0.04);
+  --shadow-sm: 0 4px 16px rgba(16, 17, 20, 0.05);
+  --shadow-md: 0 12px 32px rgba(16, 17, 20, 0.08);
+  --shadow-lg: 0 24px 60px rgba(16, 17, 20, 0.14);
+  --glow-card: 0 14px 32px rgba(16, 17, 20, 0.09), 0 0 0 1px rgba(110, 99, 133, 0.22);
+  --glow-btn: 0 6px 18px rgba(94, 84, 115, 0.2);
 
   /* Animation Timings */
-  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --t-fast: 0.22s;
-  --t-mid: 0.4s;
-  --t-slow: 0.56s;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 0.2s;
+  --t-mid: 0.34s;
+  --t-slow: 0.48s;
 }
 
 /* --------------------------------------------------------------------------
@@ -101,10 +102,8 @@ body {
   color: var(--ink-primary);
   background-color: var(--bg-canvas);
   background-image:
-    radial-gradient(ellipse 80% 55% at 12% 4%, rgba(168, 85, 247, 0.2), transparent 60%),
-    radial-gradient(ellipse 68% 50% at 90% 10%, rgba(124, 58, 237, 0.18), transparent 58%),
-    radial-gradient(ellipse 72% 55% at 78% 88%, rgba(216, 180, 254, 0.32), transparent 60%),
-    radial-gradient(ellipse 58% 45% at 10% 86%, rgba(192, 132, 252, 0.2), transparent 58%);
+    radial-gradient(ellipse 75% 45% at 15% 0%, rgba(181, 173, 198, 0.22), transparent 60%),
+    radial-gradient(ellipse 65% 42% at 88% 4%, rgba(214, 209, 224, 0.24), transparent 58%);
   background-attachment: fixed;
   line-height: 1.5;
   min-height: 100vh;
@@ -253,7 +252,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   place-items: center;
   font-size: 0.95rem;
   font-weight: 800;
-  box-shadow: 0 6px 16px rgba(94, 92, 230, 0.28);
+  box-shadow: 0 6px 16px rgba(110, 99, 133, 0.24);
 }
 
 /* Search Bar with Pure CSS :focus-within Suggestions */
@@ -280,7 +279,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 .search-form:focus-within {
   border-color: var(--accent-blue);
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.14);
+  box-shadow: 0 0 0 4px rgba(110, 99, 133, 0.14);
 }
 
 .search-form input {
@@ -696,7 +695,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 
 .btn-accent:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 34px rgba(94, 92, 230, 0.36);
+  box-shadow: 0 16px 34px rgba(94, 84, 115, 0.24);
 }
 
 .btn-glass {
@@ -908,7 +907,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   height: 4px;
   width: 100%;
   border-radius: 4px;
-  background: linear-gradient(90deg, rgba(94, 92, 230, 0.12) 0%, rgba(0, 113, 227, 0.45) 50%, rgba(94, 92, 230, 0.12) 100%);
+  background: linear-gradient(90deg, rgba(110, 99, 133, 0.10) 0%, rgba(110, 99, 133, 0.32) 50%, rgba(110, 99, 133, 0.10) 100%);
   background-size: 200% 100%;
   animation: shimmerBar 3.2s linear infinite;
   margin-top: 10px;
@@ -973,7 +972,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 .cat-tile:hover {
   transform: translateY(-4px);
   box-shadow: var(--glow-card);
-  border-color: rgba(94, 92, 230, 0.25);
+  border-color: rgba(110, 99, 133, 0.22);
 }
 
 .cat-tile-icon {
@@ -1056,7 +1055,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   transform: translateY(-7px) scale(1.012);
   background: var(--glass-surface-strong);
   box-shadow: var(--glow-card);
-  border-color: rgba(94, 92, 230, 0.3);
+  border-color: rgba(110, 99, 133, 0.26);
 }
 
 /* Strict 4:3 Aligned Image Stage */
@@ -1667,7 +1666,7 @@ body:has(#sb-sony:checked) .filterable:not([data-brand="sony"]) {
 .input:focus {
   outline: none;
   border-color: var(--accent-blue);
-  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+  box-shadow: 0 0 0 3px rgba(110, 99, 133, 0.14);
 }
 
 .field-row {
@@ -2131,8 +2130,8 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
 /* Restrained, ultra-smooth 3D lift & shadow depth (no shiny glare sweep) */
 .product-card:hover {
   transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px) scale(1.012);
-  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(94, 92, 230, 0.22);
-  border-color: rgba(94, 92, 230, 0.28);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(110, 99, 133, 0.18);
+  border-color: rgba(110, 99, 133, 0.24);
 }
 
 .product-card .card-media {
@@ -2156,7 +2155,7 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
 
 .hero-card:hover {
   transform: perspective(1100px) translateY(-5px) translateZ(8px);
-  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(94, 92, 230, 0.2);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(110, 99, 133, 0.16);
 }
 
 /* Smooth staggered card reveal animation */
@@ -2214,7 +2213,7 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
 }
 
 .swatch-btn.is-selected {
-  box-shadow: 0 0 0 2.5px var(--accent-blue), 0 4px 12px rgba(0, 113, 227, 0.3);
+  box-shadow: 0 0 0 2.5px var(--accent-blue), 0 4px 12px rgba(110, 99, 133, 0.22);
   transform: scale(1.08);
 }
 
@@ -2252,9 +2251,9 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
 
 .variant-btn.is-selected {
   border-color: var(--accent-blue);
-  background: rgba(0, 113, 227, 0.1);
+  background: rgba(110, 99, 133, 0.09);
   color: var(--accent-blue);
-  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.16);
+  box-shadow: 0 4px 12px rgba(110, 99, 133, 0.14);
 }
 
 .variant-btn:disabled {
@@ -2328,7 +2327,7 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
 }
 
 .pdp-accordion[open] {
-  border-color: rgba(94, 92, 230, 0.25);
+  border-color: rgba(110, 99, 133, 0.22);
   background: rgba(255, 255, 255, 0.8);
 }
 
@@ -2533,8 +2532,8 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
 
 /* Apply Coupon Box */
 .coupon-box {
-  background: rgba(94, 92, 230, 0.05);
-  border: 1px dashed rgba(94, 92, 230, 0.35);
+  background: rgba(110, 99, 133, 0.05);
+  border: 1px dashed rgba(110, 99, 133, 0.30);
   border-radius: var(--r-md);
   padding: 14px;
   margin-bottom: 16px;
@@ -2560,7 +2559,7 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
 .coupon-chip {
   padding: 4px 10px;
   border-radius: var(--r-pill);
-  border: 1px solid rgba(94, 92, 230, 0.28);
+  border: 1px solid rgba(110, 99, 133, 0.24);
   background: #fff;
   color: var(--accent-indigo);
   font-size: 0.72rem;
@@ -2617,11 +2616,11 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
   gap: 6px;
   padding: 5px 11px;
   border-radius: var(--r-pill);
-  background: rgba(0, 113, 227, 0.1);
+  background: rgba(110, 99, 133, 0.09);
   color: var(--accent-blue);
   font-size: 0.76rem;
   font-weight: 700;
-  border: 1px solid rgba(0, 113, 227, 0.22);
+  border: 1px solid rgba(110, 99, 133, 0.18);
   cursor: pointer;
   animation: cardReveal 0.26s var(--ease-spring);
 }
@@ -2755,13 +2754,13 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
 }
 
 .account-nav-btn:hover {
-  background: rgba(0, 113, 227, 0.06);
+  background: rgba(110, 99, 133, 0.06);
   color: var(--accent-blue);
   padding-left: 20px;
 }
 
 .account-nav-btn.is-active {
-  background: rgba(0, 113, 227, 0.11);
+  background: rgba(110, 99, 133, 0.10);
   color: var(--accent-blue);
   border-left: 3px solid var(--accent-blue);
 }
@@ -2782,7 +2781,7 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
   gap: 12px;
   padding: 16px;
   border-radius: var(--r-md);
-  border: 1px dashed rgba(94, 92, 230, 0.35);
+  border: 1px dashed rgba(110, 99, 133, 0.30);
   background: rgba(255, 255, 255, 0.8);
   margin-bottom: 12px;
 }
@@ -2797,11 +2796,11 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
 }
 
 /* ==========================================================================
-   16. PURPLE & LILAC THEME, FLASH SALES, FLIPKART STRIP & PIN CHECKER
+   16. PASTEL LAVENDER REFINEMENTS, FEATURED OFFERS, CATEGORY STRIP & PIN CHECKER
    ========================================================================== */
 @keyframes pulseLilac {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.45); }
-  50% { box-shadow: 0 0 0 8px rgba(168, 85, 247, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(125, 114, 148, 0.30); }
+  50% { box-shadow: 0 0 0 8px rgba(125, 114, 148, 0); }
 }
 
 @keyframes gradientShift {
@@ -2810,49 +2809,48 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
   100% { background-position: 0% 50%; }
 }
 
-/* Override Brand Mark & Dark Banner to Royal Lilac/Plum */
+/* Override Brand Mark & Dark Banner to Restrained Charcoal + Pastel Lavender */
 .brand-mark {
-  background: linear-gradient(135deg, #4c1d95 0%, #8b5cf6 55%, #c084fc 100%);
-  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.36);
+  background: #151619;
+  color: #f4f2ed;
+  box-shadow: 0 4px 12px rgba(16, 17, 20, 0.16);
 }
 
 .top-strip {
-  background: linear-gradient(90deg, #2e1065 0%, #5b21b6 50%, #7e22ce 100%);
-  background-size: 200% 200%;
-  animation: gradientShift 10s ease infinite;
+  background: #151619;
+  color: rgba(244, 242, 237, 0.9);
+  animation: none;
 }
 
 .dark-banner {
-  background: linear-gradient(135deg, #1e1136 0%, #4c1d95 55%, #7e22ce 100%);
+  background: linear-gradient(135deg, #151619 0%, #23212c 100%);
 }
 
-/* Hero Ambient Lilac Orbs */
+/* Subtle, calm ambient tones */
 .hero-orb.one {
-  background: radial-gradient(circle, rgba(192, 132, 252, 0.72) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(181, 173, 198, 0.34) 0%, transparent 70%);
 }
 
 .hero-orb.two {
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.55) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(214, 209, 224, 0.3) 0%, transparent 70%);
 }
 
-/* Flipkart-Style Quick Category Icon Strip */
+/* Quick Category Icon Strip */
 .fk-cat-strip {
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 .fk-cat-inner {
-  background: var(--glass-surface-strong);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
+  background: var(--bg-elevated);
+  border: 1px solid var(--hairline);
   border-radius: var(--r-lg);
   padding: 14px 16px;
   display: flex;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   overflow-x: auto;
   scrollbar-width: none;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-xs);
 }
 
 .fk-cat-inner::-webkit-scrollbar { display: none; }
@@ -2867,39 +2865,38 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
   padding: 8px 6px;
   border-radius: var(--r-sm);
   font-size: 0.76rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-primary);
   text-align: center;
   transition: transform var(--t-fast) var(--ease-spring), background var(--t-fast), color var(--t-fast);
 }
 
 .fk-cat-item:hover {
-  transform: translateY(-4px);
-  background: rgba(139, 92, 246, 0.12);
+  transform: translateY(-2px);
+  background: var(--accent-soft);
   color: var(--accent-indigo);
 }
 
 .fk-cat-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
-  border: 1px solid rgba(192, 132, 252, 0.45);
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #efedf4;
+  border: 1px solid rgba(110, 99, 133, 0.16);
   display: grid;
   place-items: center;
-  font-size: 1.4rem;
-  box-shadow: 0 6px 14px rgba(124, 58, 237, 0.1);
+  font-size: 1.35rem;
+  box-shadow: none;
 }
 
-/* Flash Sales Banner & Progress Bars */
+/* Limited-Time Offers Banner (Refined Charcoal + Muted Lavender) */
 .flash-banner {
-  background: linear-gradient(135deg, #3b0764 0%, #6d28d9 52%, #a855f7 100%);
-  background-size: 200% 200%;
-  animation: gradientShift 9s ease infinite;
-  color: #fff;
+  background: linear-gradient(135deg, #18171e 0%, #2a2636 100%);
+  animation: none;
+  color: #f4f2ed;
   border-radius: var(--r-xl);
-  padding: 28px 30px;
-  box-shadow: 0 24px 54px rgba(76, 29, 149, 0.25);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
 }
 
 .flash-head {
@@ -2917,24 +2914,25 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
   gap: 8px;
   padding: 7px 14px;
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(244, 242, 237, 0.1);
+  border: 1px solid rgba(244, 242, 237, 0.2);
   font-size: 0.82rem;
-  font-weight: 700;
-  animation: pulseLilac 2.4s ease-in-out infinite;
+  font-weight: 600;
+  color: #f4f2ed;
+  animation: none;
 }
 
 .flash-progress {
   margin-top: 8px;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--accent-indigo);
 }
 
 .flash-track {
-  height: 6px;
+  height: 5px;
   border-radius: var(--r-pill);
-  background: rgba(139, 92, 246, 0.18);
+  background: rgba(110, 99, 133, 0.16);
   overflow: hidden;
   margin-top: 4px;
 }
@@ -2942,10 +2940,10 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
 .flash-fill {
   height: 100%;
   border-radius: var(--r-pill);
-  background: linear-gradient(90deg, #7c3aed 0%, #d946ef 100%);
+  background: #7d7294;
 }
 
-/* Flipkart-Style SaaS Multi-Box Bento Row */
+/* Curated Multi-Category Bento Grid */
 .fk-bento-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2996,7 +2994,7 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
 
 .fk-mini:hover {
   transform: translateY(-3px);
-  border-color: rgba(139, 92, 246, 0.45);
+  border-color: rgba(110, 99, 133, 0.36);
 }
 
 .fk-mini img {
@@ -3042,8 +3040,8 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
 }
 
 .pin-checker {
-  background: rgba(139, 92, 246, 0.08);
-  border: 1px solid rgba(168, 85, 247, 0.28);
+  background: rgba(125, 114, 148, 0.08);
+  border: 1px solid rgba(110, 99, 133, 0.22);
   border-radius: var(--r-md);
   padding: 14px;
   margin: 14px 0;
@@ -3098,4 +3096,103 @@ body:has(#p-wish-main:checked) label[for="p-wish-main"] {
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .dark-banner { padding: 28px 22px; }
   .cart-item-row { grid-template-columns: 78px 1fr; }
+}
+
+
+/* UPI Payment & OAuth Controls */
+.upi-pay-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.upi-pay-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.upi-handle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-soft);
+  color: var(--ink-primary);
+  border: 1px solid rgba(110, 99, 133, 0.24);
+  border-radius: var(--r-pill);
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.upi-actions-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.upi-qr-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.upi-qr-img {
+  width: 132px;
+  height: 132px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--hairline);
+  background: #ffffff;
+  padding: 6px;
+  object-fit: contain;
+}
+.oauth-stack {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.oauth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--hairline-strong);
+  background: #ffffff;
+  color: var(--ink-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease-spring), border-color var(--t-fast), box-shadow var(--t-fast);
+  text-decoration: none;
+}
+.oauth-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-blue);
+  box-shadow: var(--shadow-sm);
+}
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+}
+.product-card .card-media {
+  background: #ffffff;
 }

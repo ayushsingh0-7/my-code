@@ -5,7 +5,7 @@
  * - Click + Hover Interactive "All Categories" Mega-Menu
  * - Focused Single-Category Switcher on categories.html (URL synced)
  * - Live Search Query Banner, Highlighted Matches, Removable Filter Chips, Price Slider
- * - Flipkart-Style Account Dashboard with Saved Profile, Addresses & Order History
+ * - Account Dashboard with Saved Profile, Addresses & Order History
  * - Restrained 3D Card Tilt (respects prefers-reduced-motion) & Mobile Bottom Dock
  */
 
@@ -1017,6 +1017,23 @@
     const cp = evalCoupon(subtotal);
     const grandTotal = Math.max(0, subtotal - cp.off);
 
+    // Sync real NPCI UPI deep-link for [REMOVED-UPI]
+    const upiVpa = "[REMOVED-UPI]";
+    const upiDraftRef = `AUR-${String(grandTotal)}-${new Date().getFullYear()}`;
+    const upiUrl = `upi://pay?pa=${encodeURIComponent(upiVpa)}&pn=${encodeURIComponent("Aura Store")}&tr=${encodeURIComponent(upiDraftRef)}&am=${encodeURIComponent(grandTotal.toFixed(2))}&cu=INR&tn=${encodeURIComponent("Aura Store Order " + upiDraftRef)}`;
+    const upiLinkEl = document.getElementById("upi-pay-link");
+    const upiAmtEl = document.getElementById("upi-amount-label");
+    if (upiLinkEl) upiLinkEl.href = upiUrl;
+    if (upiAmtEl) upiAmtEl.textContent = `Payable: ${fmt(grandTotal)}`;
+    const copyUpiBtn = document.getElementById("copy-upi-btn");
+    if (copyUpiBtn && !copyUpiBtn.dataset.bound) {
+      copyUpiBtn.dataset.bound = "1";
+      copyUpiBtn.addEventListener("click", () => {
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(upiVpa).catch(() => {});
+        showToast(`Copied UPI ID: ${upiVpa}`);
+      });
+    }
+
     summaryEl.innerHTML = `
       <h2 style="font-size:1.12rem;font-weight:700;margin-bottom:14px;">Order Summary</h2>
       ${couponWidgetHTML(subtotal)}
@@ -1027,13 +1044,21 @@
         <div style="display:flex;justify-content:space-between;"><span>Delivery Charges</span><span class="stock-ok">FREE</span></div>
       </div>
       <div style="display:flex;justify-content:space-between;font-size:1.22rem;font-weight:800;padding:14px 0;"><span>Total Amount</span><span>${fmt(grandTotal)}</span></div>
-      <button type="button" id="place-order-btn" class="btn btn-accent btn-full">Review &amp; Confirm Order &rarr;</button>
-      <p style="font-size:0.74rem;color:var(--ink-muted);text-align:center;margin-top:10px;">Preview checkout &mdash; no payment is charged.</p>`;
+      <button type="button" id="place-order-btn" class="btn btn-accent btn-full">Review &amp; Record Order &rarr;</button>
+      <p style="font-size:0.74rem;color:var(--ink-muted);text-align:center;margin-top:10px;">UPI deep-link ready for <strong>${upiVpa}</strong> &bull; Verification pending until confirmed.</p>`;
 
     document.getElementById("place-order-btn")?.addEventListener("click", () => {
       const ref = "AUR-2026-" + Math.floor(1000 + Math.random() * 9000);
+      const utr = (document.getElementById("upi-utr-input")?.value || "").trim();
       const orders = readJSON(ORDERS_KEY, []);
-      orders.unshift({ ref, date: new Date().toLocaleDateString("en-IN"), total: grandTotal, count: cart.reduce((s, i) => s + i.qty, 0) });
+      orders.unshift({
+        ref,
+        date: new Date().toLocaleDateString("en-IN"),
+        total: grandTotal,
+        count: cart.reduce((s, i) => s + i.qty, 0),
+        paymentStatus: utr ? "UTR Submitted (Pending Verification)" : "Awaiting Payment Verification",
+        utr: utr || undefined
+      });
       writeJSON(ORDERS_KEY, orders.slice(0, 10));
       writeJSON(CART_KEY, []);
       writeJSON(COUPON_KEY, "");
@@ -1042,7 +1067,9 @@
       renderFullCart();
       const modal = document.getElementById("order-confirmed");
       const msgEl = document.getElementById("confirmed-order-summary");
-      if (msgEl) msgEl.innerHTML = `Reference <strong>#${ref}</strong> &bull; Total <strong>${fmt(grandTotal)}</strong>. Saved to My Orders.`;
+      if (msgEl) {
+        msgEl.innerHTML = `Reference <strong>#${ref}</strong> &bull; Total <strong>${fmt(grandTotal)}</strong>.${utr ? `<br />UTR recorded: <strong>${utr}</strong> (pending manual verification).` : `<br />Saved to My Orders. Pay via UPI <strong>${upiVpa}</strong> if not yet completed.`}`;
+      }
       if (modal) modal.classList.add("is-open");
     });
   }
@@ -1147,7 +1174,7 @@
     if (ordEl) {
       const orders = readJSON(ORDERS_KEY, []);
       ordEl.innerHTML = orders.length
-        ? orders.map((o) => `<div class="review-card" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>#${o.ref}</strong><div style="font-size:0.8rem;color:var(--ink-secondary);">${o.date} &bull; ${o.count} item${o.count > 1 ? "s" : ""}</div></div><strong>${fmt(o.total)}</strong></div>`).join("")
+        ? orders.map((o) => `<div class="review-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;"><div><strong>#${o.ref}</strong><div style="font-size:0.8rem;color:var(--ink-secondary);">${o.date} &bull; ${o.count} item${o.count > 1 ? "s" : ""}${o.paymentStatus ? ` &bull; ${o.paymentStatus}` : ""}${o.utr ? ` (UTR: ${o.utr})` : ""}</div></div><strong>${fmt(o.total)}</strong></div>`).join("")
         : `<p style="font-size:0.86rem;color:var(--ink-secondary);">No orders placed yet in this browser.</p>`;
     }
   }
