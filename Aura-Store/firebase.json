@@ -1,4 +1,18 @@
 {
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Aura Store",
+        "supportEmail": "itzayushsingh2007@gmail.com",
+        "authorizedRedirectUris": [
+          "https://aura-store-web-07-e2cc1.firebaseapp.com/__/auth/handler",
+          "https://aura-store-tan.vercel.app",
+          "https://ayushsingh0-7.github.io"
+        ]
+      }
+    }
+  },
   "firestore": {
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"

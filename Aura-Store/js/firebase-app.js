@@ -73,46 +73,6 @@
     });
   }
 
-  function bindFreeNewsletterEndpoint() {
-    var form = document.getElementById("newsletter-form");
-    if (!form) return;
-    var endpoint = FUNCTIONS_BASE ? FUNCTIONS_BASE + "/subscribeNewsletter" : "/api/newsletter";
-    form.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      var emailInput = form.querySelector('input[type="email"]');
-      var consentEl = document.getElementById("newsletter-consent");
-      var btn = form.querySelector('button[type="submit"]');
-      var msg = form.querySelector(".auth-msg");
-      var email = String(emailInput && emailInput.value || "").trim().toLowerCase();
-      if (!consentEl || !consentEl.checked) {
-        showMsg(msg, "err", "Please tick the consent box to receive promotional emails.");
-        return;
-      }
-      btn.disabled = true;
-      var prev = btn.textContent;
-      btn.textContent = "Subscribing...";
-      try {
-        var res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: email, consentGiven: true })
-        });
-        var data = await res.json();
-        if (res.ok) {
-          showMsg(msg, "ok", data.message || "Confirmation email sent. Check your inbox!");
-          form.reset();
-        } else {
-          showMsg(msg, "err", data.error || "Could not complete subscription.");
-        }
-      } catch {
-        showMsg(msg, "err", "Unable to reach the subscription service right now.");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = prev;
-      }
-    });
-  }
-
   function showSubscriptionBannerFromUrl() {
     var params = new URLSearchParams(window.location.search);
     var subState = params.get("subscription");
@@ -127,8 +87,8 @@
     showSubscriptionBannerFromUrl();
 
     if (!CONFIGURED) {
+      bindUnconfiguredNewsletter();
       bindUnconfiguredAuth();
-      bindFreeNewsletterEndpoint();
       return;
     }
 
@@ -181,8 +141,7 @@
         var prevLabel = btn.textContent;
         btn.textContent = "Subscribing...";
         try {
-          var targetEndpoint = FUNCTIONS_BASE ? FUNCTIONS_BASE + "/subscribeNewsletter" : "/api/newsletter";
-          var res = await fetch(targetEndpoint, {
+          var res = await fetch(FUNCTIONS_BASE + "/subscribeNewsletter", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email: email, consentGiven: true })
@@ -211,6 +170,27 @@
     statusBanner.id = "fb-live-session-banner";
     statusBanner.style.marginBottom = "12px";
     authPane.prepend(statusBanner);
+
+    var oauthWrap = document.createElement("div");
+    oauthWrap.className = "oauth-stack";
+    oauthWrap.innerHTML =
+      '<button type="button" class="oauth-btn" id="fb-google-signin-btn"><span aria-hidden="true">&#9679;</span> Continue with Google</button>' +
+      '<div class="auth-divider">or continue with email</div>';
+    statusBanner.after(oauthWrap);
+
+    document.getElementById("fb-google-signin-btn")?.addEventListener("click", async function () {
+      try {
+        var provider = new mods[1].GoogleAuthProvider();
+        var cred = await mods[1].signInWithPopup(auth, provider);
+        await mods[2].setDoc(mods[2].doc(db, "users", cred.user.uid), {
+          fullName: String(cred.user.displayName || cred.user.email.split("@")[0]).slice(0, 120),
+          newsletterOptIn: false,
+          updatedAt: mods[2].serverTimestamp()
+        }, { merge: true });
+      } catch (err) {
+        showMsg(statusBanner, "err", mapAuthError(err));
+      }
+    });
 
     mods[1].onAuthStateChanged(auth, function (user) {
       var greet = document.getElementById("acc-greeting-name");
