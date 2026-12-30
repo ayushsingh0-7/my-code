@@ -1,36 +1,42 @@
 # Aura Store
 
-A modern, responsive e-commerce storefront featuring electronics, fashion, beauty, home appliances, and everyday essentials priced in Indian Rupees (`₹`).
+A responsive e-commerce storefront for electronics, audio, fashion, beauty, home appliances, and everyday essentials priced in Indian Rupees (`₹`).
 
 ## Live Links
-- **Production (Vercel):** https://aura-store-tan.vercel.app
-- **Static Mirror (GitHub Pages):** https://ayushsingh0-7.github.io/my-code/Aura-Store/
+- **Production (Vercel):** https://aura-store-tan.vercel.app/
+- **Mirror (GitHub Pages):** https://ayushsingh0-7.github.io/my-code/Aura-Store/
 
-## Architecture
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript (`Aura-Store/`)
-- **Auth & Database:** Supabase Auth (PKCE, Email Verification, Google OAuth, Password Recovery) + PostgreSQL with strict Row Level Security (RLS) across 21 normalized tables
-- **RBAC:** Guest, Customer, Support, Manager, Admin (enforced via `public.user_roles`, `app_private` helpers, and Edge Functions)
-- **Payments:** Razorpay server-side order creation, HMAC-SHA256 signature verification, and deduplicated webhooks via Supabase Edge Functions (zero manual UPI/UTR handling, zero card/CVV storage)
-- **Staff Console:** `admin.html` (role-gated, server-enforced via `admin-ops` Edge Function)
+## Features
+- **Catalogue & Categories:** 20 departments with 74 products in INR (`₹`), variant selectors (colour, storage, size), stock indicators, and PIN code delivery checks.
+- **Search, Filters & Sorting:** Live suggestions, category/brand/price/rating filters, removable filter chips, and sorting (`Featured`, `Price`, `Discount`, `Rating`).
+- **Cart, Wishlist & Compare:** Persistent browser cart and wishlist, quantity steppers, coupon engine (`AURA10`, `FESTIVE500`, `WELCOME15`), and side-by-side comparison (up to 3 items).
+- **Light & Dark Mode:** Zero-flash theme switcher with system preference detection, `localStorage` persistence, and contrast-checked palettes across every page.
+- **Authentication & Backend Config:** Firebase Auth (`aura-store-web-07-e2cc1`) with Email/Password & Google Sign-In, Firestore Security Rules, Cloud Functions v2 for double opt-in newsletter emails, plus Supabase PostgreSQL migrations, RLS policies, and Razorpay Edge Functions.
 
 ## Structure
 ```text
 Aura-Store/
-├── ./ (index.html)       # Home storefront
-├── categories.html       # 20 departments
-├── product.html          # Product details & PIN check
-├── search.html           # Search & smart filters
-├── cart.html             # Cart, coupons & Razorpay checkout
+├── index.html            # Home storefront
+├── categories.html       # Category browser
+├── product.html          # Product detail & PIN checker
+├── search.html           # Search & filters
+├── cart.html             # Cart, coupons & checkout
 ├── account.html          # Account, addresses, orders & auth
-├── admin.html            # Staff/Admin console (RBAC-protected)
-├── js/                   # Catalog, app, monitoring, Supabase auth & admin
-├── css/styles.css        # Design system & responsive layout
-├── assets/images/        # Studio & per-color product photography
-├── supabase/             # 4 migrations, RLS verification suite & 4 Edge Functions
-├── .env.example          # Variable names only
+├── admin.html            # Role-gated staff console
+├── order-success.html    # Order confirmation view
+├── css/styles.css        # Design system, Light & Dark modes
+├── js/                   # Catalog, app, theme, Firebase, Supabase, admin
+├── assets/images/        # Studio & per-colour product images
+├── functions/            # Firebase Cloud Functions (newsletter & admin)
+├── supabase/             # SQL migrations, RLS tests & Edge Functions
+├── firestore.rules       # Least-privilege Firestore security rules
+├── vercel.json           # Clean URLs, redirects & HTTP security headers
 ├── robots.txt / sitemap.xml
-└── SUPABASE_SETUP.md     # Deployment & dashboard checklist
+├── FIREBASE_SETUP.md     # Firebase deployment & secrets checklist
+└── SUPABASE_SETUP.md     # Supabase deployment & secrets checklist
 ```
 
-## Setup
-See [SUPABASE_SETUP.md](SUPABASE_SETUP.md) for migration, Auth provider, Edge Function deployment, and secret configuration steps.
+## Tech Stack
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript
+- **Auth & Data:** Firebase Auth & Firestore (`aura-store-web-07-e2cc1`), Supabase SQL/RLS templates
+- **Hosting:** Vercel & GitHub Pages
