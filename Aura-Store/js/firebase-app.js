@@ -229,20 +229,31 @@
     var regForm = authPane.querySelector(".ap-register");
     regForm?.addEventListener("submit", async function (e) {
       e.preventDefault();
+      var fullName = String((document.getElementById("rg-name") || {}).value || "").trim().slice(0, 120);
       var email = document.getElementById("rg-em").value.trim().toLowerCase();
       var pwEl = document.getElementById("rg-pw");
+      var pw2El = document.getElementById("rg-pw2");
       var pw = pwEl.value;
       var msg = regForm.querySelector(".auth-msg");
+      if (!fullName) {
+        showMsg(msg, "err", "Please enter your full name.");
+        return;
+      }
       if (!isStrongPassword(pw)) {
         showMsg(msg, "err", "Password must be at least 8 characters and include letters and numbers.");
+        return;
+      }
+      if (pw2El && pw !== pw2El.value) {
+        showMsg(msg, "err", "Passwords do not match.");
         return;
       }
       try {
         var cred = await mods[1].createUserWithEmailAndPassword(auth, email, pw);
         pwEl.value = "";
+        if (pw2El) pw2El.value = "";
         await mods[1].sendEmailVerification(cred.user);
         await mods[2].setDoc(mods[2].doc(db, "users", cred.user.uid), {
-          fullName: email.split("@")[0].slice(0, 120),
+          fullName: fullName || email.split("@")[0].slice(0, 120),
           newsletterOptIn: false,
           createdAt: mods[2].serverTimestamp(),
           updatedAt: mods[2].serverTimestamp()

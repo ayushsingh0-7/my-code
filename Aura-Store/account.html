@@ -202,8 +202,10 @@
           </form>
           <form class="tab-panel ap-register">
             <div class="auth-msg"></div>
+            <div class="field"><label for="rg-name">Full Name</label><input id="rg-name" class="input" type="text" maxlength="120" autocomplete="name" required /></div>
             <div class="field"><label for="rg-em">Email</label><input id="rg-em" class="input" type="email" autocomplete="email" required /></div>
             <div class="field"><label for="rg-pw">Password</label><input id="rg-pw" class="input" type="password" minlength="8" autocomplete="new-password" required /><span style="font-size:0.73rem;color:var(--ink-muted);">Minimum 8 characters with letters and numbers.</span></div>
+            <div class="field"><label for="rg-pw2">Confirm Password</label><input id="rg-pw2" class="input" type="password" minlength="8" autocomplete="new-password" required /></div>
             <button type="submit" class="btn btn-accent btn-full">Create Account</button>
           </form>
           <form class="tab-panel ap-forgot">

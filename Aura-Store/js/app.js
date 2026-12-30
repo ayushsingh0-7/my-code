@@ -676,28 +676,9 @@
 
   function renderHomeGrids() {
     const bind = (id, list) => { const el = document.getElementById(id); if (el) el.innerHTML = list.map((p) => productCardHTML(p)).join(""); };
-    bind("home-flash-grid", PRODUCTS.filter((p) => p.flashSale).slice(0, 4));
     bind("home-trending-grid", PRODUCTS.filter((p) => p.featured === "trending").slice(0, 4));
-    bind("home-deals-grid", PRODUCTS.filter((p) => p.featured === "deals").slice(0, 4));
-    bind("home-recommended-grid", PRODUCTS.filter((p) => p.featured === "recommended").slice(0, 4));
-    bind("home-bestsellers-grid", PRODUCTS.filter((p) => p.featured === "bestseller").slice(0, 4));
+    bind("home-flash-grid", PRODUCTS.filter((p) => p.flashSale).slice(0, 4));
     bind("home-new-arrivals-grid", PRODUCTS.filter((p) => p.featured === "new").slice(0, 4));
-
-    const renderBento = (id, catIds) => {
-      const box = document.getElementById(id);
-      if (!box) return;
-      const items = PRODUCTS.filter((p) => catIds.includes(p.category)).slice(0, 4);
-      box.innerHTML = items.map((p) => `
-        <a href="product.html?id=${encodeURIComponent(p.id)}" class="fk-mini">
-          <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
-          <strong>${p.brand}</strong>
-          <span>${calcDiscountPct(p.price, p.mrp) > 0 ? `Up to ${calcDiscountPct(p.price, p.mrp)}% off` : fmt(p.price)}</span>
-        </a>`).join("");
-    };
-    renderBento("fk-bento-electronics", ["smartphones", "laptops", "cameras", "gaming"]);
-    renderBento("fk-bento-beauty", ["beauty", "personal-care"]);
-    renderBento("fk-bento-home", ["appliances", "furniture", "kitchen", "sports"]);
-
     renderRecentSection("home-recent-root");
     initFlashTimer();
   }
@@ -931,7 +912,10 @@
         if (calcDiscountPct(p.price, p.mrp) < minDisc) return false;
         if ((p.rating || 0) < minRating) return false;
         if (inStockOnly && p.stock && p.stock !== "In Stock") return false;
-        if (q) return `${p.name} ${p.brand} ${p.category} ${p.desc}`.toLowerCase().includes(q);
+        if (q) {
+          const specText = Object.entries(p.specs || {}).map(([k, v]) => `${k} ${v}`).join(" ");
+          return `${p.name} ${p.brand} ${p.category} ${p.desc} ${specText}`.toLowerCase().includes(q);
+        }
         return true;
       });
 
@@ -1049,7 +1033,7 @@
     el.innerHTML = `<div class="field-row">${ids.map((id) => {
       const p = getProduct(id);
       if (!p) return "";
-      return `<div class="review-card" style="display:flex;align-items:center;gap:12px;margin:0;justify-content:space-between;"><a href="product.html?id=${encodeURIComponent(p.id)}" style="display:flex;align-items:center;gap:10px;min-width:0;"><img src="${p.image}" alt="${p.name}" style="width:52px;height:40px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;flex-shrink:0;" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" /><div style="min-width:0;"><strong style="font-size:0.82rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</strong><span style="font-size:0.76rem;color:var(--ink-secondary);">${fmt(p.price)}</span></div></a><button type="button" class="remove-btn" data-wish-btn="${p.id}">Remove</button></div>`;
+      return `<div class="review-card" style="display:flex;align-items:center;gap:12px;margin:0;justify-content:space-between;flex-wrap:wrap;"><a href="product.html?id=${encodeURIComponent(p.id)}" style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;"><img src="${p.image}" alt="${p.name}" style="width:52px;height:40px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;flex-shrink:0;" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" /><div style="min-width:0;"><strong style="font-size:0.82rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</strong><span style="font-size:0.76rem;color:var(--ink-secondary);">${fmt(p.price)}</span></div></a><div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">${p.stock === "Out of Stock" ? `<span class="stock-out" style="font-size:0.74rem;">Out of stock</span>` : `<button type="button" class="btn btn-primary btn-sm" data-add-cart="${p.id}">Move to Cart</button>`}<button type="button" class="remove-btn" data-wish-btn="${p.id}">Remove</button></div></div>`;
     }).join("")}</div>`;
   }
 
