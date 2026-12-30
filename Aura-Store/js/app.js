@@ -382,7 +382,7 @@
             <span>${isOut ? "Restocking soon" : (p.delivery || "Free Delivery")}</span>
           </div>
           ${p.flashSale ? `<div class="flash-progress">${p.flashClaimed || 70}% claimed<div class="flash-track"><div class="flash-fill" style="width:${p.flashClaimed || 70}%;"></div></div></div>` : ""}
-          <div class="card-hover-hint">${p.warranty || "Official manufacturer warranty"}</div>
+          <div class="card-hover-hint">${p.warranty || "View details & specifications"}</div>
           <div class="card-actions" style="${p.flashSale ? "margin-top:10px;" : ""}">
             ${isOut
               ? `<button type="button" class="add-btn" disabled>Sold Out</button>`
