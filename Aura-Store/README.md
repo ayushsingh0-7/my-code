@@ -15,26 +15,6 @@ A responsive e-commerce storefront for electronics, audio, fashion, beauty, home
 
 ## Structure
 ```text
-Aura-Store/
-├── index.html            # Home storefront
-├── categories.html       # Category browser
-├── product.html          # Product detail & PIN checker
-├── search.html           # Search & filters
-├── cart.html             # Cart, coupons & checkout
-├── account.html          # Account, addresses, orders & auth
-├── admin.html            # Role-gated staff console
-├── order-success.html    # Order confirmation view
-├── css/styles.css        # Design system, Light & Dark modes
-├── js/                   # Catalog, app, theme, Firebase, Supabase, admin
-├── assets/images/        # Studio & per-colour product images
-├── functions/            # Firebase Cloud Functions (newsletter & admin)
-├── supabase/             # SQL migrations, RLS tests & Edge Functions
-├── firestore.rules       # Least-privilege Firestore security rules
-├── vercel.json           # Clean URLs, redirects & HTTP security headers
-├── robots.txt / sitemap.xml
-├── FIREBASE_SETUP.md     # Firebase deployment & secrets checklist
-└── SUPABASE_SETUP.md     # Supabase deployment & secrets checklist
-```
 
 ## Tech Stack
 - **Frontend:** HTML5, CSS3, Vanilla JavaScript
